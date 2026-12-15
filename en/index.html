@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pomostix: a tiny friend at the bottom of your screen</title>
+  <meta name="description" content="A Pomostix companion lives at the bottom of your screen and types on its own mini keyboard along with you. It has 50+ moods: it cheers, daydreams and reminds you to take a break. Free for Windows.">
+  <meta property="og:title" content="Pomostix: a tiny friend at the bottom of your screen">
+  <meta property="og:description" content="A Pomostix companion lives at the bottom of your screen and types on its own mini keyboard along with you. It has 50+ moods: it cheers, daydreams and reminds you to take a break. Free for Windows.">
+  <link rel="icon" href="../icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=1797377546">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../en/">Pomostix</a>
+    <nav>
+      <a href="#what">Features</a>
+      <a href="#who">Characters</a>
+      <a href="#install">Install</a>
+      <a class="acc" href="../en/login/" data-acc="../en/account/" data-acc-label="My account">Sign in</a>
+      <a class="lang" href="../">RU</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>You type. It taps along.</h1>
+        <p class="lead">A Pomostix peeks up from the bottom of your screen with its own tiny keyboard and mouse and copies everything you do. Your desk just got a little less lonely.</p>
+        <div class="cta">
+          <a class="btn primary dl" href="https://github.com/Adyshmady/pomogashki-releases/releases/latest">Download for Windows</a>
+          <span class="small">Free <span class="ver"></span></span>
+        </div>
+      </div>
+
+      <div class="monitor" aria-label="A live Pomostix copying your keyboard and mouse">
+        <div class="cam">
+        <div class="screen">
+          <div class="win w1"><i></i><i></i><i></i></div>
+          <div class="win w2"><i></i><i></i><i></i></div>
+          <div class="pet" id="pet"></div>
+          <div class="bubble" id="bubble"></div>
+          <div class="combo" id="combo" hidden>Combo <b>0</b></div>
+          <div class="taskbar"></div>
+        </div>
+        <div class="stand"></div>
+        <p class="see">There is no window around it: only your companion lives on your screen</p>
+        </div>
+        <p class="try">Press <kbd>A</kbd> <kbd>L</kbd> and move your mouse. Then press <kbd>Space</kbd> to see other companions.</p>
+        <div class="test">
+          <b>Temper test: press keys without pausing</b>
+          <ol>
+            <li data-n="20"><span>20</span>switches to turbo mode</li>
+            <li data-n="50"><span>50</span>the keyboard starts to smoke</li>
+            <li data-n="100"><span>100</span>runs out of steam and asks for a break</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="series" class="series">
+      <h2>The first two series are ready</h2>
+      <p class="sub">105 Mikas and 105 Dumplings, every one different: own temper, own look, own birth number. No repeats, even among the free ones. You can claim yours soon.</p>
+      <div class="series-nav" role="tablist" data-pick="Pick me!">
+        <button class="sw prev" type="button" aria-label="←">‹</button>
+        <button class="stab" type="button" role="tab" aria-selected="true" data-i="0" data-hero="mika">Mika S1</button>
+        <button class="stab" type="button" role="tab" aria-selected="false" data-i="1" data-hero="pelmeshek">Dumplings S1</button>
+        <button class="sw next" type="button" aria-label="→">›</button>
+      </div>
+      <div class="series-view"><div class="series-track">
+      <div class="series-card" data-series="mik">
+        <div class="series-text">
+          <h3>Mika S1</h3>
+          <p>Chibi girls in eared hoodies. Cat ears, and for the rarest ones bunny, bear, fox ears and even horns.</p>
+          <ul class="tiers">
+            <li><b>50</b><span>Base</span></li>
+            <li><b>30</b><span>Pro</span></li>
+            <li><b>15</b><span>Elite</span></li>
+            <li><b>5</b><span>Exclusive</span></li>
+            <li><b>5</b><span>Epic</span></li>
+          </ul>
+          <div class="series-pics">
+            <figure class="pick" data-skin="mika-s1/mik-s1-bas-01" data-tier="Base" data-name="Tehi" tabindex="0" role="button"><img src="../series/mika-s1/mik-s1-bas-01.png?v=1797377546" alt="Tehi, Base" loading="lazy"><figcaption><b>Tehi</b><span>Base</span></figcaption></figure>
+            <figure class="pick" data-skin="mika-s1/mik-s1-bas-03" data-tier="Base" data-name="Meitemi" tabindex="0" role="button"><img src="../series/mika-s1/mik-s1-bas-03.png?v=1797377546" alt="Meitemi, Base" loading="lazy"><figcaption><b>Meitemi</b><span>Base</span></figcaption></figure>
+            <figure class="pick" data-skin="mika-s1/mik-s1-pro-01" data-tier="Pro" data-name="Rakona" tabindex="0" role="button"><img src="../series/mika-s1/mik-s1-pro-01.png?v=1797377546" alt="Rakona, Pro" loading="lazy"><figcaption><b>Rakona</b><span>Pro</span></figcaption></figure>
+            <figure class="pick" data-skin="mika-s1/mik-s1-elt-01" data-tier="Elite" data-name="Mamei" tabindex="0" role="button"><img src="../series/mika-s1/mik-s1-elt-01.png?v=1797377546" alt="Mamei, Elite" loading="lazy"><figcaption><b>Mamei</b><span>Elite</span></figcaption></figure>
+            <figure class="pick locked" data-skin="mika-s1/mik-s1-exc-01" data-tier="Exclusive" data-name="Timo" tabindex="0" role="button"><img src="../series/mika-s1/mik-s1-exc-01.png?v=1797377546" alt="Timo, Exclusive" loading="lazy"><figcaption><b>Timo</b><span>Exclusive</span></figcaption></figure>
+            <figure class="pick epic" data-epic="mika-s1/epic-silhouette.png" data-tier="Epic" data-name="???" tabindex="0" role="button"><div class="q" aria-hidden="true">?</div><figcaption><b>Epic</b><span>revealed later</span></figcaption></figure>
+          </div>
+        </div>
+        <div class="stage"><div class="s-pet"></div><div class="s-front"></div><div class="s-paws"></div><div class="stage-plate" aria-live="polite"><b></b><span></span></div><span class="lock" hidden>🔒 unlocks later</span></div>
+      </div>
+      <div class="series-card" data-series="plm">
+        <div class="series-text">
+          <h3>Dumplings S1</h3>
+          <p>Chubby dumplings with a sprig on top. Different doughs, hats, glasses and favourite drinks.</p>
+          <ul class="tiers">
+            <li><b>50</b><span>Base</span></li>
+            <li><b>30</b><span>Pro</span></li>
+            <li><b>15</b><span>Elite</span></li>
+            <li><b>5</b><span>Exclusive</span></li>
+            <li><b>5</b><span>Epic</span></li>
+          </ul>
+          <div class="series-pics">
+            <figure class="pick" data-skin="pelmeshki-s1/plm-s1-bas-01" data-tier="Base" data-name="Gorbushka" tabindex="0" role="button"><img src="../series/pelmeshki-s1/plm-s1-bas-01.png?v=1797377546" alt="Gorbushka, Base" loading="lazy"><figcaption><b>Gorbushka</b><span>Base</span></figcaption></figure>
+            <figure class="pick" data-skin="pelmeshki-s1/plm-s1-bas-03" data-tier="Base" data-name="Svyokolka" tabindex="0" role="button"><img src="../series/pelmeshki-s1/plm-s1-bas-03.png?v=1797377546" alt="Svyokolka, Base" loading="lazy"><figcaption><b>Svyokolka</b><span>Base</span></figcaption></figure>
+            <figure class="pick" data-skin="pelmeshki-s1/plm-s1-pro-01" data-tier="Pro" data-name="Tvorozhok" tabindex="0" role="button"><img src="../series/pelmeshki-s1/plm-s1-pro-01.png?v=1797377546" alt="Tvorozhok, Pro" loading="lazy"><figcaption><b>Tvorozhok</b><span>Pro</span></figcaption></figure>
+            <figure class="pick" data-skin="pelmeshki-s1/plm-s1-elt-01" data-tier="Elite" data-name="Dymok" tabindex="0" role="button"><img src="../series/pelmeshki-s1/plm-s1-elt-01.png?v=1797377546" alt="Dymok, Elite" loading="lazy"><figcaption><b>Dymok</b><span>Elite</span></figcaption></figure>
+            <figure class="pick locked" data-skin="pelmeshki-s1/plm-s1-exc-01" data-tier="Exclusive" data-name="Tminchik" tabindex="0" role="button"><img src="../series/pelmeshki-s1/plm-s1-exc-01.png?v=1797377546" alt="Tminchik, Exclusive" loading="lazy"><figcaption><b>Tminchik</b><span>Exclusive</span></figcaption></figure>
+            <figure class="pick epic" data-epic="pelmeshki-s1/epic-silhouette.png" data-tier="Epic" data-name="???" tabindex="0" role="button"><div class="q" aria-hidden="true">?</div><figcaption><b>Epic</b><span>revealed later</span></figcaption></figure>
+          </div>
+        </div>
+        <div class="stage"><div class="s-pet"></div><div class="s-front"></div><div class="s-paws"></div><div class="stage-plate" aria-live="polite"><b></b><span></span></div><span class="lock" hidden>🔒 unlocks later</span></div>
+      </div>
+      </div></div>
+      <div class="series-foot">
+        <p class="small">Your first Base is free on every account. Exclusives unlock once the rest are claimed, and Epics after the Exclusives.</p>
+        <a class="btn primary" href="../en/login/">Create an account to be first</a>
+      </div>
+    </section>
+
+    <section id="moods" class="moods">
+      <h2>More than 50 moods</h2>
+      <p class="lead-m">Companions do more than copy your keyboard. They live next to you: they get absorbed, surprised, dreamy, and notice when you need a rest.</p>
+      <div class="mood-grid">
+        <figure class="mood"><img src="../moods/focus.png?v=1797377546" alt="" loading="lazy" width="316" height="234"><figcaption><b>Hyperfocus</b><span>In the zone, better not disturb</span></figcaption></figure>
+        <figure class="mood"><img src="../moods/surprised.png?v=1797377546" alt="" loading="lazy" width="316" height="234"><figcaption><b>Surprised</b><span>Wait, what did you just press?</span></figcaption></figure>
+        <figure class="mood"><img src="../moods/dreamy.png?v=1797377546" alt="" loading="lazy" width="316" height="234"><figcaption><b>Dreamy</b><span>Off in the clouds for a minute</span></figcaption></figure>
+        <figure class="mood"><img src="../moods/cozy.png?v=1797377546" alt="" loading="lazy" width="316" height="234"><figcaption><b>Cozy</b><span>Evening, blanket, no rush</span></figcaption></figure>
+        <figure class="mood"><img src="../moods/humming.png?v=1797377546" alt="" loading="lazy" width="316" height="234"><figcaption><b>Humming</b><span>When everything works out</span></figcaption></figure>
+        <figure class="mood"><img src="../moods/movie.png?v=1797377546" alt="" loading="lazy" width="316" height="234"><figcaption><b>Movie time</b><span>You rest, so does she</span></figcaption></figure>
+      </div>
+      <h3 class="ty-h">And when you work together</h3>
+      <div class="mood-grid type-grid">
+        <figure class="mood type-card" data-face="eyesOpen,mouthHappy" data-speed="260"><div class="type-stage"></div><figcaption><b>Warming up</b><span>Calmly typing along</span></figcaption></figure>
+        <figure class="mood type-card" data-face="eyesFocus,mouthFocus" data-speed="150"><div class="type-stage"></div><figcaption><b>Flow</b><span>Focused, keys flying</span></figcaption></figure>
+        <figure class="mood type-card" data-face="eyesDetermined,mouthGrin" data-speed="85" data-accent="accentSparkles"><div class="type-stage"></div><figcaption><b>Turbo</b><span>You speed up, so does she</span></figcaption></figure>
+      </div>
+      <p class="mood-more">…and a few dozen more, some of them very rare. You will find them yourself.</p>
+      <ul class="feats mood-feats">
+        <li><b>Character from birth</b><span>Each one has its own temperament, habits and talent, so no two companions ever behave the same.</span></li>
+        <li><b>Little rituals</b><span>Before serious work she might tie on a headband and stretch her paws.</span></li>
+        <li><b>Never tired of you</b><span>Fast typing only gets her going. She gets tired only from long work without a break.</span></li>
+      </ul>
+      <p class="mood-soon">The new moods arrive in the next app update.</p>
+    </section>
+
+    <section id="what" class="what">
+      <h2>What it does</h2>
+      <ul class="feats">
+        <li><b>Copies you</b><span>Left-side keys get the left paw, right-side keys the right one, Space gets both. Its mouse moves with yours and its eyes follow your cursor.</span></li>
+        <li><b>Has moods</b><span>Work together and its drive grows. Sit too long without a break and it gets tired. Step away and it falls asleep.</span></li>
+        <li><b>Looks after you</b><span>Reminds you to drink water and stretch, and now and then just says something kind.</span></li>
+        <li><b>Stays out of the way</b><span>Clicks pass right through it. Press 👁 and it turns see-through for a few seconds.</span></li>
+        <li><b>Sits where you like</b><span>Any corner of the screen in one click, any size. Or hold ⚙ and drag it.</span></li>
+        <li><b>Updates itself</b><span>New versions arrive on their own. Install once and forget about it.</span></li>
+      </ul>
+    </section>
+
+    <section id="privacy" class="privacy">
+      <div class="priv-card">
+        <h2>Copies you, never snoops</h2>
+        <p class="priv-sub">Your companion needs your moves, not your data.</p>
+        <div class="priv-cols">
+          <div class="priv-yes">
+            <h3>What it notices</h3>
+            <ul><li>That a key was pressed, and on which side of the keyboard</li><li>Where your mouse moves</li><li>Your daily routine: when you usually start work and take breaks. That way it fits in with you, like a real companion</li></ul>
+          </div>
+          <div class="priv-no">
+            <h3>What it never knows</h3>
+            <ul><li>Which letters and words you type</li><li>What is on your screen: no screenshots, no reading windows</li><li>Your passwords, messages or files</li></ul>
+          </div>
+        </div>
+        <p class="priv-foot"><b>It all stays with you.</b> It works out your routine by itself, with simple logic right on your computer. Everything stays there and never goes online.</p>
+        <p class="priv-foot"><b>Lightweight.</b> It's a few pictures on top of your screen, no video and no heavy computing, so it won't get in the way of work or games.</p>
+      </div>
+    </section>
+
+    <section id="who" class="who">
+      <h2>Meet them</h2>
+      <p class="sub">Every Pomostix has a name and a birth number. Press “Put on screen” and it moves into the monitor above.</p>
+      <div class="chars">
+        <article class="char" data-skin="mika">
+          <div class="mini"></div>
+          <div class="plate"><b>Mika</b><span>26-12-13-A002</span></div>
+          <p>A chibi girl in a cat-ear hoodie. Loves strawberry milk and types loudly. Keeps the mouse in her left hand.</p>
+          <button class="btn ghost seat" data-skin="mika">Put on screen</button>
+        </article>
+        <article class="char" data-skin="pelmeshek">
+          <div class="mini"></div>
+          <div class="plate"><b>Pelmeshek</b><span>26-12-13-A001</span></div>
+          <p>A kind little dumpling with a sprig of dill on top. Calm and hard-working; when tired, he gets a drop of sweat and sleepy eyes.</p>
+          <button class="btn ghost seat" data-skin="pelmeshek">Put on screen</button>
+        </article>
+      </div>
+      <p class="soon">New series are coming: each Pomostix will have its own personality, habits and number in the Pomostix Book.</p>
+    </section>
+
+    <section id="install" class="install">
+      <h2>How to install</h2>
+      <ol class="steps">
+        <li><b>Download the installer</b><span>The button below downloads the latest POMOGASHKI-Setup.exe.</span></li>
+        <li><b>Run it</b><span>If Windows shows a blue warning, click “More info”, then “Run anyway”. We don’t have a paid code-signing certificate yet.</span></li>
+        <li><b>Say hi</b><span>Your Pomostix appears at the bottom of the screen. Hover over it: ⚙ opens settings and your collection.</span></li>
+      </ol>
+      <a class="btn primary dl" href="https://github.com/Adyshmady/pomogashki-releases/releases/latest">Download for Windows</a>
+      <div class="orig">
+        <div class="orig-seal" aria-hidden="true">✓</div>
+        <div>
+          <h3>Originals only here</h3>
+          <p>Download Pomostix only from this site, using the button above. Copies from other sites, torrents or chats may be fakes with a virus inside. The real installer updates itself, never charges for the download and never asks you to turn off your antivirus.</p>
+          <p class="orig-soon"><span class="tag">Coming with the store</span> every companion will arrive with a certificate of authenticity in your inbox and an activation code. Anyone can use the code to check in the Companion Book that it is genuine and whose it is.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2>Questions</h2>
+      <details><summary>Does it read what I type?</summary><p>No. It only knows that a key was pressed and on which side of the keyboard, so it taps with the right paw. It never sees or records the text itself. The only thing it remembers is your rhythm (when you usually work and rest), and that stays on your computer.</p></details>
+      <details><summary>How much does it cost?</summary><p>The app and the first characters are free. Rare series and accessories will come later.</p></details>
+      <details><summary>How do I uninstall it?</summary><p>Right-click the icon next to the clock and choose “Uninstall”, or go to Windows Settings → Apps → POMOGASHKI → Uninstall.</p></details>
+      <details><summary>Mac or phone?</summary><p>Windows only for now. Mac and a phone app are planned.</p></details>
+    </section>
+  </main>
+  <a class="back" href="#who" hidden>↓ Back to characters</a>
+
+    <footer class="legal-foot">
+    <div class="f-top"><b>Pomostix</b><span>Tiny friends for your desktop</span></div>
+    <nav class="f-links"><a href="../en/terms/">Terms</a><a href="../en/privacy/">Privacy</a><a href="../en/refunds/">Refunds</a></nav>
+  </footer>
+
+  <script>window.SITE = { fx: ["Grr! Back to work!", "The keyboard is smoking!", "Phew... I'm out of steam. Break?"], root: '../', lang: 'en', v: '1797377546' };</script>
+  <script src="../site.js?v=1797377546"></script>
+</body>
+</html>

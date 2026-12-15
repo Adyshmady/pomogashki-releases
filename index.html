@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Помогашки: маленький друг внизу экрана</title>
+  <meta name="description" content="Помогашка живёт внизу твоего экрана и печатает на своей мини-клавиатуре вместе с тобой. У неё больше 50 настроений, она радуется, мечтает и напоминает сделать перерыв. Бесплатно для Windows.">
+  <meta property="og:title" content="Помогашки: маленький друг внизу экрана">
+  <meta property="og:description" content="Помогашка живёт внизу твоего экрана и печатает на своей мини-клавиатуре вместе с тобой. У неё больше 50 настроений, она радуется, мечтает и напоминает сделать перерыв. Бесплатно для Windows.">
+  <link rel="icon" href="./icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=1797377546">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="./">Помогашки</a>
+    <nav>
+      <a href="#what">Что умеет</a>
+      <a href="#who">Персонажи</a>
+      <a href="#install">Установка</a>
+      <a class="acc" href="./login/" data-acc="./account/" data-acc-label="Мой аккаунт">Войти</a>
+      <a class="lang" href="./en/">EN</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Ты печатаешь, помогашка стучит вместе с тобой</h1>
+        <p class="lead">Помогашка выглядывает снизу экрана, держит свою мини-клавиатуру и мышку и повторяет всё, что ты делаешь. Чтобы за компом было не так одиноко.</p>
+        <div class="cta">
+          <a class="btn primary dl" href="https://github.com/Adyshmady/pomogashki-releases/releases/latest">Скачать для Windows</a>
+          <span class="small">Бесплатно <span class="ver"></span></span>
+        </div>
+      </div>
+
+      <div class="monitor" aria-label="Живая помогашка: повторяет твою клавиатуру и мышку">
+        <div class="cam">
+        <div class="screen">
+          <div class="win w1"><i></i><i></i><i></i></div>
+          <div class="win w2"><i></i><i></i><i></i></div>
+          <div class="pet" id="pet"></div>
+          <div class="bubble" id="bubble"></div>
+          <div class="combo" id="combo" hidden>Комбо <b>0</b></div>
+          <div class="taskbar"></div>
+        </div>
+        <div class="stand"></div>
+        <p class="see">На самом деле окна нет: на твоём экране живёт только помогашка</p>
+        </div>
+        <p class="try">Понажимай <kbd>A</kbd> <kbd>L</kbd> и подвигай мышкой. Потом нажми <kbd>пробел</kbd>, чтобы посмотреть других помогашек.</p>
+        <div class="test">
+          <b>Тест на характер: жми клавиши без пауз</b>
+          <ol>
+            <li data-n="20"><span>20</span>входит в турбо-режим</li>
+            <li data-n="50"><span>50</span>клавиатура начинает дымиться</li>
+            <li data-n="100"><span>100</span>выдыхается и просит перерыв</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="series" class="series">
+      <h2>Первые две серии готовы</h2>
+      <p class="sub">105 Мик и 105 Пельмешков, и все разные: у каждого свой характер, своя внешность и свой номер рождения. Повторов нет даже среди бесплатных. Скоро их можно будет забрать себе.</p>
+      <div class="series-nav" role="tablist" data-pick="Выбери меня!">
+        <button class="sw prev" type="button" aria-label="←">‹</button>
+        <button class="stab" type="button" role="tab" aria-selected="true" data-i="0" data-hero="mika">Мика S1</button>
+        <button class="stab" type="button" role="tab" aria-selected="false" data-i="1" data-hero="pelmeshek">Пельмешки S1</button>
+        <button class="sw next" type="button" aria-label="→">›</button>
+      </div>
+      <div class="series-view"><div class="series-track">
+      <div class="series-card" data-series="mik">
+        <div class="series-text">
+          <h3>Мика S1</h3>
+          <p>Чиби-девочки в худи с ушками. Кошачьи, а у самых редких заячьи, медвежьи, лисьи и даже рожки.</p>
+          <ul class="tiers">
+            <li><b>50</b><span>Base</span></li>
+            <li><b>30</b><span>Pro</span></li>
+            <li><b>15</b><span>Elite</span></li>
+            <li><b>5</b><span>Exclusive</span></li>
+            <li><b>5</b><span>Epic</span></li>
+          </ul>
+          <div class="series-pics">
+            <figure class="pick" data-skin="mika-s1/mik-s1-bas-01" data-tier="Base" data-name="Тэхи" tabindex="0" role="button"><img src="./series/mika-s1/mik-s1-bas-01.png?v=1797377546" alt="Тэхи, Base" loading="lazy"><figcaption><b>Тэхи</b><span>Base</span></figcaption></figure>
+            <figure class="pick" data-skin="mika-s1/mik-s1-bas-03" data-tier="Base" data-name="Мэйтэми" tabindex="0" role="button"><img src="./series/mika-s1/mik-s1-bas-03.png?v=1797377546" alt="Мэйтэми, Base" loading="lazy"><figcaption><b>Мэйтэми</b><span>Base</span></figcaption></figure>
+            <figure class="pick" data-skin="mika-s1/mik-s1-pro-01" data-tier="Pro" data-name="Ракона" tabindex="0" role="button"><img src="./series/mika-s1/mik-s1-pro-01.png?v=1797377546" alt="Ракона, Pro" loading="lazy"><figcaption><b>Ракона</b><span>Pro</span></figcaption></figure>
+            <figure class="pick" data-skin="mika-s1/mik-s1-elt-01" data-tier="Elite" data-name="Мамэй" tabindex="0" role="button"><img src="./series/mika-s1/mik-s1-elt-01.png?v=1797377546" alt="Мамэй, Elite" loading="lazy"><figcaption><b>Мамэй</b><span>Elite</span></figcaption></figure>
+            <figure class="pick locked" data-skin="mika-s1/mik-s1-exc-01" data-tier="Exclusive" data-name="Тимо" tabindex="0" role="button"><img src="./series/mika-s1/mik-s1-exc-01.png?v=1797377546" alt="Тимо, Exclusive" loading="lazy"><figcaption><b>Тимо</b><span>Exclusive</span></figcaption></figure>
+            <figure class="pick epic" data-epic="mika-s1/epic-silhouette.png" data-tier="Epic" data-name="???" tabindex="0" role="button"><div class="q" aria-hidden="true">?</div><figcaption><b>Epic</b><span>покажем позже</span></figcaption></figure>
+          </div>
+        </div>
+        <div class="stage"><div class="s-pet"></div><div class="s-front"></div><div class="s-paws"></div><div class="stage-plate" aria-live="polite"><b></b><span></span></div><span class="lock" hidden>🔒 откроется позже</span></div>
+      </div>
+      <div class="series-card" data-series="plm">
+        <div class="series-text">
+          <h3>Пельмешки S1</h3>
+          <p>Пухлые пельмешки с веточкой на макушке. Разное тесто, шапочки, очки и любимые напитки.</p>
+          <ul class="tiers">
+            <li><b>50</b><span>Base</span></li>
+            <li><b>30</b><span>Pro</span></li>
+            <li><b>15</b><span>Elite</span></li>
+            <li><b>5</b><span>Exclusive</span></li>
+            <li><b>5</b><span>Epic</span></li>
+          </ul>
+          <div class="series-pics">
+            <figure class="pick" data-skin="pelmeshki-s1/plm-s1-bas-01" data-tier="Base" data-name="Горбушка" tabindex="0" role="button"><img src="./series/pelmeshki-s1/plm-s1-bas-01.png?v=1797377546" alt="Горбушка, Base" loading="lazy"><figcaption><b>Горбушка</b><span>Base</span></figcaption></figure>
+            <figure class="pick" data-skin="pelmeshki-s1/plm-s1-bas-03" data-tier="Base" data-name="Свёколка" tabindex="0" role="button"><img src="./series/pelmeshki-s1/plm-s1-bas-03.png?v=1797377546" alt="Свёколка, Base" loading="lazy"><figcaption><b>Свёколка</b><span>Base</span></figcaption></figure>
+            <figure class="pick" data-skin="pelmeshki-s1/plm-s1-pro-01" data-tier="Pro" data-name="Творожок" tabindex="0" role="button"><img src="./series/pelmeshki-s1/plm-s1-pro-01.png?v=1797377546" alt="Творожок, Pro" loading="lazy"><figcaption><b>Творожок</b><span>Pro</span></figcaption></figure>
+            <figure class="pick" data-skin="pelmeshki-s1/plm-s1-elt-01" data-tier="Elite" data-name="Дымок" tabindex="0" role="button"><img src="./series/pelmeshki-s1/plm-s1-elt-01.png?v=1797377546" alt="Дымок, Elite" loading="lazy"><figcaption><b>Дымок</b><span>Elite</span></figcaption></figure>
+            <figure class="pick locked" data-skin="pelmeshki-s1/plm-s1-exc-01" data-tier="Exclusive" data-name="Тминчик" tabindex="0" role="button"><img src="./series/pelmeshki-s1/plm-s1-exc-01.png?v=1797377546" alt="Тминчик, Exclusive" loading="lazy"><figcaption><b>Тминчик</b><span>Exclusive</span></figcaption></figure>
+            <figure class="pick epic" data-epic="pelmeshki-s1/epic-silhouette.png" data-tier="Epic" data-name="???" tabindex="0" role="button"><div class="q" aria-hidden="true">?</div><figcaption><b>Epic</b><span>покажем позже</span></figcaption></figure>
+          </div>
+        </div>
+        <div class="stage"><div class="s-pet"></div><div class="s-front"></div><div class="s-paws"></div><div class="stage-plate" aria-live="polite"><b></b><span></span></div><span class="lock" hidden>🔒 откроется позже</span></div>
+      </div>
+      </div></div>
+      <div class="series-foot">
+        <p class="small">Первая Base для каждого аккаунта бесплатная. Exclusive открываются, когда разберут остальные, а Epic — после Exclusive.</p>
+        <a class="btn primary" href="./login/">Создать аккаунт, чтобы успеть</a>
+      </div>
+    </section>
+
+    <section id="moods" class="moods">
+      <h2>Больше 50 настроений</h2>
+      <p class="lead-m">Помогашки не просто повторяют клавиатуру. Они живут рядом: увлекаются, удивляются, мечтают и замечают, когда тебе пора отдохнуть.</p>
+      <div class="mood-grid">
+        <figure class="mood"><img src="./moods/focus.png?v=1797377546" alt="" loading="lazy" width="316" height="234"><figcaption><b>Гиперфокус</b><span>Работа пошла, лучше не отвлекать</span></figcaption></figure>
+        <figure class="mood"><img src="./moods/surprised.png?v=1797377546" alt="" loading="lazy" width="316" height="234"><figcaption><b>Удивилась</b><span>Что это ты там нажал?</span></figcaption></figure>
+        <figure class="mood"><img src="./moods/dreamy.png?v=1797377546" alt="" loading="lazy" width="316" height="234"><figcaption><b>Мечтательность</b><span>Улетела в облака на минутку</span></figcaption></figure>
+        <figure class="mood"><img src="./moods/cozy.png?v=1797377546" alt="" loading="lazy" width="316" height="234"><figcaption><b>Уют</b><span>Вечер, плед и никуда не спешим</span></figcaption></figure>
+        <figure class="mood"><img src="./moods/humming.png?v=1797377546" alt="" loading="lazy" width="316" height="234"><figcaption><b>Напевает</b><span>Когда всё получается</span></figcaption></figure>
+        <figure class="mood"><img src="./moods/movie.png?v=1797377546" alt="" loading="lazy" width="316" height="234"><figcaption><b>Смотрит кино</b><span>Ты отдыхаешь, и она тоже</span></figcaption></figure>
+      </div>
+      <h3 class="ty-h">А когда вы работаете вместе</h3>
+      <div class="mood-grid type-grid">
+        <figure class="mood type-card" data-face="eyesOpen,mouthHappy" data-speed="260"><div class="type-stage"></div><figcaption><b>Разогрев</b><span>Спокойно печатает рядом</span></figcaption></figure>
+        <figure class="mood type-card" data-face="eyesFocus,mouthFocus" data-speed="150"><div class="type-stage"></div><figcaption><b>Поток</b><span>Сосредоточилась, клавиши так и мелькают</span></figcaption></figure>
+        <figure class="mood type-card" data-face="eyesDetermined,mouthGrin" data-speed="85" data-accent="accentSparkles"><div class="type-stage"></div><figcaption><b>Турбо</b><span>Ты разогнался, и она тоже</span></figcaption></figure>
+      </div>
+      <p class="mood-more">…и ещё несколько десятков, некоторые очень редкие. Их ты найдёшь сам.</p>
+      <ul class="feats mood-feats">
+        <li><b>Характер с рождения</b><span>Темперамент, привычки и талант у каждой свои, поэтому две помогашки никогда не ведут себя одинаково.</span></li>
+        <li><b>Маленькие ритуалы</b><span>Перед важной работой она может повязать повязку и размять лапки.</span></li>
+        <li><b>Не устаёт от тебя</b><span>Быстрая печать её только заводит. Устаёт она только от долгой работы без перерыва.</span></li>
+      </ul>
+      <p class="mood-soon">Новые настроения приедут в следующем обновлении приложения.</p>
+    </section>
+
+    <section id="what" class="what">
+      <h2>Что умеет помогашка</h2>
+      <ul class="feats">
+        <li><b>Повторяет за тобой</b><span>Левые клавиши жмёт левой лапкой, правые правой, пробел обеими. Мышка ездит вместе с твоей, а глаза следят за курсором.</span></li>
+        <li><b>Живёт своим настроением</b><span>Работаешь вместе, и у неё растёт драйв. Засиделся без перерыва, и она устаёт. Ушёл, и она засыпает.</span></li>
+        <li><b>Заботится о тебе</b><span>Напоминает попить воды и потянуться, иногда просто говорит что-нибудь доброе.</span></li>
+        <li><b>Не мешает работать</b><span>Клики проходят сквозь неё. Нажми 👁, и она на пару секунд станет прозрачной.</span></li>
+        <li><b>Ставится куда удобно</b><span>Любой угол экрана в один клик, любой размер. Или зажми ⚙ и перетащи мышкой.</span></li>
+        <li><b>Обновляется сама</b><span>Новые версии приходят сами. Ставишь один раз и забываешь.</span></li>
+      </ul>
+    </section>
+
+    <section id="privacy" class="privacy">
+      <div class="priv-card">
+        <h2>Повторяет, но не подсматривает</h2>
+        <p class="priv-sub">Помогашке нужны твои движения, а не твои данные.</p>
+        <div class="priv-cols">
+          <div class="priv-yes">
+            <h3>Что она замечает</h3>
+            <ul><li>Что клавиша нажата и с какой стороны клавиатуры</li><li>Куда двигается мышка</li><li>Твой распорядок дня: когда ты обычно садишься за работу и отдыхаешь. Так она лучше подстраивается под тебя, как настоящий компаньон</li></ul>
+          </div>
+          <div class="priv-no">
+            <h3>Чего она не знает</h3>
+            <ul><li>Какие буквы и слова ты печатаешь</li><li>Что у тебя на экране: она не делает снимков и не читает окна</li><li>Пароли, переписку и файлы</li></ul>
+          </div>
+        </div>
+        <p class="priv-foot"><b>Всё остаётся у тебя.</b> Распорядок она высчитывает сама, простой логикой прямо на твоём компьютере. Всё хранится там же и в интернет не уходит.</p>
+        <p class="priv-foot"><b>Лёгкая.</b> Это несколько картинок поверх экрана, без видео и тяжёлых вычислений, поэтому работе и играм она не мешает.</p>
+      </div>
+    </section>
+
+    <section id="who" class="who">
+      <h2>Знакомься</h2>
+      <p class="sub">У каждой помогашки есть имя и номер рождения. Нажми «Посадить на экран», и она появится в мониторе выше.</p>
+      <div class="chars">
+        <article class="char" data-skin="mika">
+          <div class="mini"></div>
+          <div class="plate"><b>Мика</b><span>26-12-13-A002</span></div>
+          <p>Чиби-девочка в худи с кошачьими ушками. Обожает клубничное молоко и громко стучит по клавишам. Мышку держит левой рукой.</p>
+          <button class="btn ghost seat" data-skin="mika">Посадить на экран</button>
+        </article>
+        <article class="char" data-skin="pelmeshek">
+          <div class="mini"></div>
+          <div class="plate"><b>Пельмешек</b><span>26-12-13-A001</span></div>
+          <p>Добрый пельмень с веточкой укропа на макушке. Спокойный, старательный, а когда устаёт, у него капелька пота и глаза-щёлочки.</p>
+          <button class="btn ghost seat" data-skin="pelmeshek">Посадить на экран</button>
+        </article>
+      </div>
+      <p class="soon">Скоро новые серии: у каждой помогашки будет свой характер, привычки и номер в Книге Помогашек.</p>
+    </section>
+
+    <section id="install" class="install">
+      <h2>Как установить</h2>
+      <ol class="steps">
+        <li><b>Скачай установщик</b><span>Кнопка ниже скачает свежий POMOGASHKI-Setup.exe.</span></li>
+        <li><b>Запусти его</b><span>Если Windows покажет синее окно, нажми «Подробнее», потом «Выполнить в любом случае». У нас пока нет платной подписи.</span></li>
+        <li><b>Знакомься</b><span>Помогашка появится внизу экрана. Наведи на неё мышку: ⚙ откроет настройки и коллекцию.</span></li>
+      </ol>
+      <a class="btn primary dl" href="https://github.com/Adyshmady/pomogashki-releases/releases/latest">Скачать для Windows</a>
+      <div class="orig">
+        <div class="orig-seal" aria-hidden="true">✓</div>
+        <div>
+          <h3>Оригиналы только здесь</h3>
+          <p>Скачивай Помогашек только с pomogashki.com, по кнопке выше. Копии с других сайтов, торрентов и из чатов могут быть подделкой со встроенным вирусом. Настоящий установщик обновляется сам, не просит денег за скачивание и не просит отключать антивирус.</p>
+          <p class="orig-soon"><span class="tag">Скоро, вместе с магазином</span> каждая помогашка будет приходить с сертификатом подлинности на твою почту и кодом активации. По коду любой сможет проверить в Книге Помогашек, что она настоящая и чья.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2>Вопросы</h2>
+      <details><summary>Она читает, что я печатаю?</summary><p>Нет. Помогашка видит только, что клавиша нажата и с какой стороны клавиатуры, чтобы стукнуть нужной лапкой. Сам текст она не видит и не записывает. Запоминает только ритм (когда ты обычно работаешь и отдыхаешь), и это хранится только на твоём компьютере.</p></details>
+      <details><summary>Сколько это стоит?</summary><p>Программа и первые помогашки бесплатные. Позже появятся редкие серии и аксессуары.</p></details>
+      <details><summary>Как удалить?</summary><p>Правый клик по значку возле часов, потом «Удалить программу». Или Параметры Windows → Приложения → Помогашки → Удалить.</p></details>
+      <details><summary>А на Mac или телефоне?</summary><p>Пока только Windows. Mac и приложение для телефона в планах.</p></details>
+    </section>
+  </main>
+  <a class="back" href="#who" hidden>↓ Назад к выбору</a>
+
+    <footer class="legal-foot">
+    <div class="f-top"><b>Помогашки</b><span>Маленькие друзья для твоего рабочего стола</span></div>
+    <nav class="f-links"><a href="./terms/">Условия</a><a href="./privacy/">Конфиденциальность</a><a href="./refunds/">Возвраты</a></nav>
+  </footer>
+
+  <script>window.SITE = { fx: ["Грр! Работаем!", "Клавиатура дымится!", "Уф... я без сил. Перерывчик?"], root: './', lang: 'ru', v: '1797377546' };</script>
+  <script src="./site.js?v=1797377546"></script>
+</body>
+</html>

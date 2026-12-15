@@ -1,0 +1,222 @@
+{
+  "id": "mik-s1-exc-01",
+  "name": "Тимо",
+  "author": "POMOGASHKI",
+  "version": "1.0.0",
+  "canvas": [
+    320,
+    240
+  ],
+  "mouseHand": "left",
+  "layers": {
+    "body": "body.svg",
+    "eyesOpen": "eyes-open.svg",
+    "eyesClosed": "eyes-closed.svg",
+    "eyesTired": "eyes-tired.svg",
+    "eyesAngry": "eyes-angry.svg",
+    "mouthHappy": "mouth-happy.svg",
+    "mouthTired": "mouth-tired.svg",
+    "mouthAngry": "mouth-angry.svg",
+    "mouthSleep": "mouth-sleep.svg",
+    "desk": "desk.svg",
+    "mouse": "mouse.svg",
+    "pawLeftUp": "paw-left-up.svg",
+    "pawLeftDown": "paw-left-down.svg",
+    "pawRightUp": "paw-right-up.svg",
+    "pawRightDown": "paw-right-down.svg",
+    "pawMouse": "paw-mouse.svg",
+    "drink": "cup.svg",
+    "eyesDetermined": "eyes-determined.svg",
+    "eyesSparkle": "eyes-sparkle.svg",
+    "eyesFocus": "eyes-focus.svg",
+    "eyesChill": "eyes-chill.svg",
+    "eyesBlank": "eyes-blank.svg",
+    "eyesScroll": "eyes-scroll.svg",
+    "mouthSmile": "mouth-smile.svg",
+    "mouthOpen": "mouth-open.svg",
+    "mouthFocus": "mouth-focus.svg",
+    "mouthO": "mouth-o.svg",
+    "mouthFlat": "mouth-flat.svg",
+    "mouthGrin": "mouth-grin.svg"
+  },
+  "mouseArea": {
+    "w": 40,
+    "h": 4
+  },
+  "eyeLook": 3,
+  "anchors": {
+    "keyboard": [
+      222,
+      172
+    ],
+    "mouse": [
+      74,
+      186
+    ],
+    "head": [
+      170,
+      70
+    ],
+    "sweat": [
+      232,
+      112
+    ],
+    "drink": [
+      25,
+      100
+    ]
+  },
+  "phrases": [
+    "Ты молодец!",
+    "Тимо за тебя болеет!",
+    "Улыбнись :)",
+    "Печатаем дальше! ✨",
+    "Я рядом, работаем!",
+    "Сегодня всё получится!"
+  ],
+  "texts": {
+    "drink": [
+      "Попей водички или чайку! 🍵",
+      "Глоточек? Я уже налила 💧",
+      "Клубничное молочко-пауза! 🍓"
+    ],
+    "stretch": [
+      "Потянись! Ты давно сидишь 🙆",
+      "Встань, разомнись чуть-чуть!",
+      "Глазки устали? Посмотри в окно 👀"
+    ],
+    "tired": [
+      "Уф... я устала",
+      "Может, перерывчик?..",
+      "Я без сил... 😵‍💫",
+      "Пять минуток отдыха?"
+    ],
+    "angry": [
+      "ДА СКОЛЬКО МОЖНО ПЕЧАТАТЬ!",
+      "Клавиатура дымится!",
+      "Грр! Работаем!",
+      "Я злая и продуктивная 😤"
+    ],
+    "back": [
+      "О, ты вернулся! 🎉",
+      "Я соскучилась!",
+      "Отдохнули? Погнали!"
+    ]
+  },
+  "faces": {
+    "warm": [
+      "eyesDetermined",
+      "mouthGrin"
+    ],
+    "work": [
+      "eyesOpen",
+      "mouthHappy"
+    ],
+    "fire": [
+      "eyesDetermined",
+      "mouthOpen"
+    ],
+    "inspired": [
+      "eyesSparkle",
+      "mouthOpen"
+    ],
+    "focus": [
+      "eyesFocus",
+      "mouthFocus"
+    ],
+    "turbo": [
+      "eyesFocus",
+      "mouthGrin"
+    ],
+    "chill": [
+      "eyesChill",
+      "mouthSmile"
+    ],
+    "zoneout": [
+      "eyesBlank",
+      "mouthO"
+    ],
+    "scroll": [
+      "eyesScroll",
+      "mouthFlat"
+    ],
+    "tired": [
+      "eyesTired",
+      "mouthTired"
+    ],
+    "exhausted": [
+      "eyesTired",
+      "mouthTired"
+    ],
+    "angry": [
+      "eyesAngry",
+      "mouthAngry"
+    ],
+    "sleep": [
+      "eyesClosed",
+      "mouthSleep"
+    ]
+  },
+  "name_en": "Timo",
+  "names": {
+    "ru": "Тимо",
+    "en": "Timo"
+  },
+  "pomogashka": {
+    "collection_id": "MIK-S1-EXC-01/5-G",
+    "birth_id": "26-12-17-A001",
+    "tier": "Exclusive",
+    "number": 1,
+    "run": 5,
+    "price": "$50",
+    "intel": "G",
+    "title": "Зайка-Сахарок",
+    "title_en": "Sugar Bunny",
+    "mental_age": "Старичок",
+    "look": {
+      "hoodie": "Ваниль",
+      "hair": "Розовые",
+      "eyes": "Малиновые",
+      "skin": "Светлая",
+      "ear_inner": "Розовые ушки",
+      "clip": "Сердечко",
+      "clip_color": "Розовая",
+      "drink": "Клубничное молоко",
+      "desk": "Белый стол",
+      "keyboard": "Розовая клавиатура",
+      "mouse": "Розовая мышка",
+      "pattern": "Горошек",
+      "strings": "Розовые шнурки",
+      "ears": "bunny",
+      "accessories": [
+        "Бантик на ушке",
+        "Звёздочки на щеках"
+      ],
+      "eyes2": null,
+      "pad": "Розовый коврик",
+      "pad_print": "Сердечки"
+    },
+    "character": {
+      "temperament": "Меланхолик",
+      "scales": {
+        "Болтливость": 8,
+        "Общительность": 6,
+        "Сила": 1,
+        "Выносливость": 1,
+        "Трудолюбие": 9,
+        "Энтузиазм": 4
+      },
+      "talents": [
+        "Психолог",
+        "Философ"
+      ],
+      "quirk": "делает вид, что не спит",
+      "favorite_food": "мандарины",
+      "favorite_drink": "Клубничное молоко",
+      "allergy": "орехи"
+    },
+    "style": "Чиби-аниме (Мика)",
+    "series": "S1",
+    "seed": 2026
+  }
+}

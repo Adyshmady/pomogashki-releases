@@ -1,0 +1,218 @@
+{
+  "id": "mik-s1-bas-01",
+  "name": "Тэхи",
+  "author": "POMOGASHKI",
+  "version": "1.0.0",
+  "canvas": [
+    320,
+    240
+  ],
+  "mouseHand": "left",
+  "layers": {
+    "body": "body.svg",
+    "eyesOpen": "eyes-open.svg",
+    "eyesClosed": "eyes-closed.svg",
+    "eyesTired": "eyes-tired.svg",
+    "eyesAngry": "eyes-angry.svg",
+    "mouthHappy": "mouth-happy.svg",
+    "mouthTired": "mouth-tired.svg",
+    "mouthAngry": "mouth-angry.svg",
+    "mouthSleep": "mouth-sleep.svg",
+    "desk": "desk.svg",
+    "mouse": "mouse.svg",
+    "pawLeftUp": "paw-left-up.svg",
+    "pawLeftDown": "paw-left-down.svg",
+    "pawRightUp": "paw-right-up.svg",
+    "pawRightDown": "paw-right-down.svg",
+    "pawMouse": "paw-mouse.svg",
+    "drink": "cup.svg",
+    "eyesDetermined": "eyes-determined.svg",
+    "eyesSparkle": "eyes-sparkle.svg",
+    "eyesFocus": "eyes-focus.svg",
+    "eyesChill": "eyes-chill.svg",
+    "eyesBlank": "eyes-blank.svg",
+    "eyesScroll": "eyes-scroll.svg",
+    "mouthSmile": "mouth-smile.svg",
+    "mouthOpen": "mouth-open.svg",
+    "mouthFocus": "mouth-focus.svg",
+    "mouthO": "mouth-o.svg",
+    "mouthFlat": "mouth-flat.svg",
+    "mouthGrin": "mouth-grin.svg"
+  },
+  "mouseArea": {
+    "w": 40,
+    "h": 4
+  },
+  "eyeLook": 3,
+  "anchors": {
+    "keyboard": [
+      222,
+      172
+    ],
+    "mouse": [
+      74,
+      186
+    ],
+    "head": [
+      170,
+      70
+    ],
+    "sweat": [
+      232,
+      112
+    ],
+    "drink": [
+      25,
+      100
+    ]
+  },
+  "phrases": [
+    "Ты молодец!",
+    "Тэхи за тебя болеет!",
+    "Улыбнись :)",
+    "Печатаем дальше! ✨",
+    "Я рядом, работаем!",
+    "Сегодня всё получится!"
+  ],
+  "texts": {
+    "drink": [
+      "Попей водички или чайку! 🍵",
+      "Глоточек? Я уже налила 💧",
+      "Клубничное молочко-пауза! 🍓"
+    ],
+    "stretch": [
+      "Потянись! Ты давно сидишь 🙆",
+      "Встань, разомнись чуть-чуть!",
+      "Глазки устали? Посмотри в окно 👀"
+    ],
+    "tired": [
+      "Уф... я устала",
+      "Может, перерывчик?..",
+      "Я без сил... 😵‍💫",
+      "Пять минуток отдыха?"
+    ],
+    "angry": [
+      "ДА СКОЛЬКО МОЖНО ПЕЧАТАТЬ!",
+      "Клавиатура дымится!",
+      "Грр! Работаем!",
+      "Я злая и продуктивная 😤"
+    ],
+    "back": [
+      "О, ты вернулся! 🎉",
+      "Я соскучилась!",
+      "Отдохнули? Погнали!"
+    ]
+  },
+  "faces": {
+    "warm": [
+      "eyesDetermined",
+      "mouthGrin"
+    ],
+    "work": [
+      "eyesOpen",
+      "mouthHappy"
+    ],
+    "fire": [
+      "eyesDetermined",
+      "mouthOpen"
+    ],
+    "inspired": [
+      "eyesSparkle",
+      "mouthOpen"
+    ],
+    "focus": [
+      "eyesFocus",
+      "mouthFocus"
+    ],
+    "turbo": [
+      "eyesFocus",
+      "mouthGrin"
+    ],
+    "chill": [
+      "eyesChill",
+      "mouthSmile"
+    ],
+    "zoneout": [
+      "eyesBlank",
+      "mouthO"
+    ],
+    "scroll": [
+      "eyesScroll",
+      "mouthFlat"
+    ],
+    "tired": [
+      "eyesTired",
+      "mouthTired"
+    ],
+    "exhausted": [
+      "eyesTired",
+      "mouthTired"
+    ],
+    "angry": [
+      "eyesAngry",
+      "mouthAngry"
+    ],
+    "sleep": [
+      "eyesClosed",
+      "mouthSleep"
+    ]
+  },
+  "name_en": "Tehi",
+  "names": {
+    "ru": "Тэхи",
+    "en": "Tehi"
+  },
+  "pomogashka": {
+    "collection_id": "MIK-S1-BAS-01/50-F",
+    "birth_id": "26-12-16-A006",
+    "tier": "Base",
+    "number": 1,
+    "run": 50,
+    "price": "$2 (первый бесплатно)",
+    "intel": "F",
+    "title": null,
+    "title_en": null,
+    "mental_age": "Подросток",
+    "look": {
+      "hoodie": "Зефир",
+      "hair": "Пшеничные",
+      "eyes": "Янтарные",
+      "skin": "Персиковая",
+      "ear_inner": "Белые ушки",
+      "clip": "Звёздочка",
+      "clip_color": "Белая",
+      "drink": "Черничное молоко",
+      "desk": "Небесный стол",
+      "keyboard": "Тёмная клавиатура",
+      "mouse": "Белая мышка",
+      "pattern": null,
+      "strings": "Белые шнурки",
+      "ears": "cat",
+      "accessories": [],
+      "eyes2": null,
+      "pad": "Тёмный коврик",
+      "pad_print": null
+    },
+    "character": {
+      "temperament": "Меланхолик",
+      "scales": {
+        "Болтливость": 1,
+        "Общительность": 1,
+        "Сила": 1,
+        "Выносливость": 5,
+        "Трудолюбие": 3,
+        "Энтузиазм": 4
+      },
+      "talents": [
+        "Художник"
+      ],
+      "quirk": "напевает, когда ты печатаешь",
+      "favorite_food": "рисовые крекеры",
+      "favorite_drink": "Черничное молоко",
+      "allergy": null
+    },
+    "style": "Чиби-аниме (Мика)",
+    "series": "S1",
+    "seed": 2026
+  }
+}

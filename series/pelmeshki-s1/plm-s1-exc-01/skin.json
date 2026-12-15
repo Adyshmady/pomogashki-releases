@@ -1,0 +1,287 @@
+{
+  "id": "plm-s1-exc-01",
+  "name": "Тминчик (EXC 01/5)",
+  "author": "POMOGASHKI",
+  "version": "1.0.0",
+  "canvas": [
+    320,
+    240
+  ],
+  "layers": {
+    "body": "body.svg",
+    "eyesOpen": "eyes-open.svg",
+    "eyesClosed": "eyes-closed.svg",
+    "eyesTired": "eyes-tired.svg",
+    "eyesAngry": "eyes-angry.svg",
+    "mouthHappy": "mouth-happy.svg",
+    "mouthTired": "mouth-tired.svg",
+    "mouthAngry": "mouth-angry.svg",
+    "mouthSleep": "mouth-sleep.svg",
+    "desk": "desk.svg",
+    "mouse": "mouse.svg",
+    "pawLeftUp": "paw-left-up.svg",
+    "pawLeftDown": "paw-left-down.svg",
+    "pawRightUp": "paw-right-up.svg",
+    "pawRightDown": "paw-right-down.svg",
+    "pawMouse": "paw-mouse.svg",
+    "drink": "cup.svg",
+    "eyesDetermined": "eyes-determined.svg",
+    "eyesSparkle": "eyes-sparkle.svg",
+    "eyesFocus": "eyes-focus.svg",
+    "eyesChill": "eyes-chill.svg",
+    "eyesBlank": "eyes-blank.svg",
+    "eyesScroll": "eyes-scroll.svg",
+    "eyesThinking": "eyes-thinking.svg",
+    "eyesSurprised": "eyes-surprised.svg",
+    "eyesProud": "eyes-proud.svg",
+    "eyesSleepy": "eyes-sleepy.svg",
+    "eyesBored": "eyes-bored.svg",
+    "eyesHearts": "eyes-hearts.svg",
+    "eyesArc": "eyes-arc.svg",
+    "mouthSmile": "mouth-smile.svg",
+    "mouthGrin": "mouth-grin.svg",
+    "mouthOpen": "mouth-open.svg",
+    "mouthFocus": "mouth-focus.svg",
+    "mouthO": "mouth-o.svg",
+    "mouthFlat": "mouth-flat.svg",
+    "mouthSurprised": "mouth-surprised.svg",
+    "mouthYawn": "mouth-yawn.svg",
+    "mouthProud": "mouth-proud.svg",
+    "mouthThinking": "mouth-thinking.svg",
+    "mouthBored": "mouth-bored.svg",
+    "mouthGiggle": "mouth-giggle.svg",
+    "accentBlush": "accent-blush.svg",
+    "accentSweat": "accent-sweat.svg",
+    "accentNotes": "accent-notes.svg",
+    "accentQuestion": "accent-question.svg",
+    "accentExclaim": "accent-exclaim.svg",
+    "accentDream": "accent-dream.svg",
+    "accentConfetti": "accent-confetti.svg",
+    "accentSparkles": "accent-sparkles.svg",
+    "accentDots": "accent-dots.svg",
+    "accentHearts": "accent-hearts.svg",
+    "accentPawChin": "accent-paw-chin.svg",
+    "accentPawMouth": "accent-paw-mouth.svg",
+    "accentPawCheek": "accent-paw-cheek.svg",
+    "accentPawsChest": "accent-paws-chest.svg",
+    "accentHeadband": "accent-headband.svg"
+  },
+  "mouseArea": {
+    "w": 44,
+    "h": 10
+  },
+  "eyeLook": 3,
+  "anchors": {
+    "keyboard": [
+      126,
+      186
+    ],
+    "mouse": [
+      254,
+      186
+    ],
+    "head": [
+      160,
+      92
+    ],
+    "sweat": [
+      222,
+      112
+    ],
+    "drink": [
+      39,
+      150
+    ]
+  },
+  "phrases": [
+    "Ты молодец!",
+    "Пельмешек верит в тебя!",
+    "Улыбнись :)",
+    "Ты печатаешь как профи!",
+    "Я рядом, работаем!",
+    "Сегодня всё получится!"
+  ],
+  "description": "Пельмешек — добрый пельмень с веточкой укропа на макушке. Спокойный, но очень старательный.",
+  "traits": [
+    "Мышка под правой рукой",
+    "Пьёт сок из бутылочки и напоминает тебе попить",
+    "Устаёт смешно: глаза-щёлочки и капелька пота"
+  ],
+  "faces": {
+    "warm": [
+      "eyesDetermined",
+      "mouthGrin"
+    ],
+    "work": [
+      "eyesOpen",
+      "mouthHappy"
+    ],
+    "fire": [
+      "eyesDetermined",
+      "mouthOpen"
+    ],
+    "inspired": [
+      "eyesSparkle",
+      "mouthOpen"
+    ],
+    "focus": [
+      "eyesFocus",
+      "mouthFocus"
+    ],
+    "turbo": [
+      "eyesFocus",
+      "mouthGrin"
+    ],
+    "thinking": [
+      "eyesThinking",
+      "mouthThinking"
+    ],
+    "zoneout": [
+      "eyesBlank",
+      "mouthO"
+    ],
+    "distracted": [
+      "eyesBored",
+      "mouthSmile"
+    ],
+    "waiting": [
+      "eyesOpen",
+      "mouthSmile"
+    ],
+    "chill": [
+      "eyesChill",
+      "mouthSmile"
+    ],
+    "scroll": [
+      "eyesScroll",
+      "mouthFlat"
+    ],
+    "movie": [
+      "eyesOpen",
+      "mouthO"
+    ],
+    "snack": [
+      "eyesChill",
+      "mouthOpen"
+    ],
+    "bored": [
+      "eyesBored",
+      "mouthBored"
+    ],
+    "sleepy": [
+      "eyesSleepy",
+      "mouthFlat"
+    ],
+    "tired": [
+      "eyesTired",
+      "mouthTired"
+    ],
+    "exhausted": [
+      "eyesTired",
+      "mouthTired"
+    ],
+    "sleep": [
+      "eyesClosed",
+      "mouthSleep"
+    ],
+    "surprised": [
+      "eyesSurprised",
+      "mouthSurprised"
+    ],
+    "proud": [
+      "eyesProud",
+      "mouthProud"
+    ],
+    "yawn": [
+      "eyesSleepy",
+      "mouthYawn"
+    ],
+    "stretch": [
+      "eyesProud",
+      "mouthO"
+    ],
+    "giggle": [
+      "eyesChill",
+      "mouthGiggle"
+    ],
+    "angry": [
+      "eyesAngry",
+      "mouthAngry"
+    ],
+    "joy": [
+      "eyesArc",
+      "mouthOpen"
+    ],
+    "cute": [
+      "eyesArc",
+      "mouthSmile"
+    ],
+    "love": [
+      "eyesHearts",
+      "mouthSmile"
+    ]
+  },
+  "accents": {
+    "inspired": [
+      "accentSparkles"
+    ],
+    "fire": [
+      "accentSparkles"
+    ],
+    "thinking": [
+      "accentPawChin",
+      "accentQuestion"
+    ],
+    "zoneout": [
+      "accentDots"
+    ],
+    "chill": [
+      "accentNotes"
+    ],
+    "bored": [
+      "accentPawCheek"
+    ],
+    "tired": [
+      "accentSweat"
+    ],
+    "exhausted": [
+      "accentSweat"
+    ],
+    "surprised": [
+      "accentExclaim"
+    ],
+    "proud": [
+      "accentSparkles",
+      "accentConfetti"
+    ],
+    "giggle": [
+      "accentPawMouth",
+      "accentBlush"
+    ],
+    "cute": [
+      "accentBlush",
+      "accentPawsChest"
+    ],
+    "love": [
+      "accentHearts",
+      "accentBlush"
+    ],
+    "joy": [
+      "accentConfetti"
+    ],
+    "focusStart": [
+      "accentHeadband"
+    ],
+    "dream": [
+      "accentDream"
+    ]
+  },
+  "names": {
+    "ru": "Тминчик",
+    "en": "Tminchik"
+  },
+  "series": "PLM-S1",
+  "tier": "Exclusive",
+  "collectionId": "PLM-S1-EXC-01/5-G",
+  "birthId": "26-12-15-A096"
+}

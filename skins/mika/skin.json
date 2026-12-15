@@ -1,0 +1,646 @@
+{
+  "id": "mika",
+  "name": "Мика",
+  "author": "POMOGASHKI",
+  "version": "1.10.0",
+  "canvas": [
+    320,
+    240
+  ],
+  "mouseHand": "left",
+  "layers": {
+    "body": "body.svg",
+    "eyesOpen": "eyes-open.svg",
+    "eyesClosed": "eyes-closed.svg",
+    "eyesTired": "eyes-tired.svg",
+    "eyesAngry": "eyes-angry.svg",
+    "mouthHappy": "mouth-happy.svg",
+    "mouthTired": "mouth-tired.svg",
+    "mouthAngry": "mouth-angry.svg",
+    "mouthSleep": "mouth-sleep.svg",
+    "desk": "desk.svg",
+    "mouse": "mouse.svg",
+    "pawLeftUp": "paw-left-up.svg",
+    "pawLeftDown": "paw-left-down.svg",
+    "pawRightUp": "paw-right-up.svg",
+    "pawRightDown": "paw-right-down.svg",
+    "pawMouse": "paw-mouse.svg",
+    "drink": "cup.svg",
+    "eyesDetermined": "eyes-determined.svg",
+    "eyesSparkle": "eyes-sparkle.svg",
+    "eyesFocus": "eyes-focus.svg",
+    "eyesChill": "eyes-chill.svg",
+    "eyesBlank": "eyes-blank.svg",
+    "eyesScroll": "eyes-scroll.svg",
+    "mouthSmile": "mouth-smile.svg",
+    "mouthOpen": "mouth-open.svg",
+    "mouthFocus": "mouth-focus.svg",
+    "mouthO": "mouth-o.svg",
+    "mouthFlat": "mouth-flat.svg",
+    "mouthGrin": "mouth-grin.svg",
+    "accentBlush": "accent-blush.svg",
+    "accentCloud": "accent-cloud.svg",
+    "accentConfetti": "accent-confetti.svg",
+    "accentExclaim": "accent-exclaim.svg",
+    "accentHearts": "accent-hearts.svg",
+    "accentNotes": "accent-notes.svg",
+    "accentQuestion": "accent-question.svg",
+    "accentSparkles": "accent-sparkles.svg",
+    "eyesBored": "eyes-bored.svg",
+    "eyesDreamy": "eyes-dreamy.svg",
+    "eyesGiggle": "eyes-giggle.svg",
+    "eyesHearts": "eyes-hearts.svg",
+    "eyesProud": "eyes-proud.svg",
+    "eyesSad": "eyes-sad.svg",
+    "eyesSleepy": "eyes-sleepy.svg",
+    "eyesSurprised": "eyes-surprised.svg",
+    "eyesThink": "eyes-think.svg",
+    "mouthCat": "mouth-cat.svg",
+    "mouthSad": "mouth-sad.svg",
+    "mouthTongue": "mouth-tongue.svg",
+    "mouthWavy": "mouth-wavy.svg",
+    "mouthYawn": "mouth-yawn.svg",
+    "poseChest": "pose-chest.svg",
+    "poseChin": "pose-chin.svg",
+    "poseEye": "pose-eye.svg",
+    "poseFist": "pose-fist.svg",
+    "poseHeadband": "pose-headband.svg",
+    "poseMouth": "pose-mouth.svg",
+    "posePhone": "pose-phone.svg",
+    "propBlanket": "prop-blanket.svg",
+    "propCookie": "prop-cookie.svg",
+    "propPhoto": "prop-photo.svg",
+    "propPopcorn": "prop-popcorn.svg"
+  },
+  "mouseArea": {
+    "w": 40,
+    "h": 4
+  },
+  "eyeLook": 3,
+  "anchors": {
+    "keyboard": [
+      222,
+      172
+    ],
+    "mouse": [
+      74,
+      186
+    ],
+    "head": [
+      170,
+      70
+    ],
+    "sweat": [
+      232,
+      112
+    ],
+    "drink": [
+      25,
+      100
+    ]
+  },
+  "phrases": [
+    "Ты молодец!",
+    "Мика за тебя болеет!",
+    "Улыбнись :)",
+    "Печатаем дальше! ✨",
+    "Я рядом, работаем!",
+    "Сегодня всё получится!"
+  ],
+  "texts": {
+    "drink": [
+      "Попей водички или чайку! 🍵",
+      "Глоточек? Я уже налила 💧",
+      "Клубничное молочко-пауза! 🍓"
+    ],
+    "stretch": [
+      "Потянись! Ты давно сидишь 🙆",
+      "Встань, разомнись чуть-чуть!",
+      "Глазки устали? Посмотри в окно 👀"
+    ],
+    "tired": [
+      "Уф... я устала",
+      "Может, перерывчик?..",
+      "Я без сил... 😵‍💫",
+      "Пять минуток отдыха?"
+    ],
+    "angry": [
+      "ДА СКОЛЬКО МОЖНО ПЕЧАТАТЬ!",
+      "Клавиатура дымится!",
+      "Грр! Работаем!",
+      "Я злая и продуктивная 😤"
+    ],
+    "back": [
+      "О, ты вернулся! 🎉",
+      "Я соскучилась!",
+      "Отдохнули? Погнали!"
+    ]
+  },
+  "faces": {
+    "warm": [
+      "eyesDetermined",
+      "mouthGrin"
+    ],
+    "work": [
+      "eyesOpen",
+      "mouthHappy"
+    ],
+    "fire": [
+      "eyesDetermined",
+      "mouthOpen"
+    ],
+    "inspired": [
+      "eyesSparkle",
+      "mouthOpen"
+    ],
+    "focus": [
+      "eyesFocus",
+      "mouthFocus"
+    ],
+    "turbo": [
+      "eyesFocus",
+      "mouthGrin"
+    ],
+    "chill": [
+      "eyesChill",
+      "mouthSmile"
+    ],
+    "zoneout": [
+      "eyesBlank",
+      "mouthO"
+    ],
+    "scroll": [
+      "eyesScroll",
+      "mouthFlat"
+    ],
+    "tired": [
+      "eyesTired",
+      "mouthTired"
+    ],
+    "exhausted": [
+      "eyesTired",
+      "mouthTired"
+    ],
+    "angry": [
+      "eyesAngry",
+      "mouthAngry"
+    ],
+    "sleep": [
+      "eyesClosed",
+      "mouthSleep"
+    ],
+    "thinking": [
+      "eyesThink",
+      "mouthFlat"
+    ],
+    "surprised": [
+      "eyesSurprised",
+      "mouthO"
+    ],
+    "proud": [
+      "eyesProud",
+      "mouthGrin"
+    ],
+    "sleepy": [
+      "eyesSleepy",
+      "mouthTired"
+    ],
+    "yawn": [
+      "eyesClosed",
+      "mouthYawn"
+    ],
+    "giggle": [
+      "eyesGiggle",
+      "mouthSmile"
+    ],
+    "bored": [
+      "eyesBored",
+      "mouthFlat"
+    ],
+    "waiting": [
+      "eyesBored",
+      "mouthSmile"
+    ],
+    "hyperfocus": [
+      "eyesFocus",
+      "mouthFocus"
+    ],
+    "secondwind": [
+      "eyesDetermined",
+      "mouthGrin"
+    ],
+    "zen": [
+      "eyesChill",
+      "mouthSmile"
+    ],
+    "excitement": [
+      "eyesDetermined",
+      "mouthTongue"
+    ],
+    "resolve": [
+      "eyesDetermined",
+      "mouthFlat"
+    ],
+    "careless": [
+      "eyesThink",
+      "mouthWavy"
+    ],
+    "distracted": [
+      "eyesThink",
+      "mouthO"
+    ],
+    "confused": [
+      "eyesBlank",
+      "mouthWavy"
+    ],
+    "dreamy": [
+      "eyesDreamy",
+      "mouthSmile"
+    ],
+    "pensive": [
+      "eyesThink",
+      "mouthSmile"
+    ],
+    "nostalgia": [
+      "eyesChill",
+      "mouthSmile"
+    ],
+    "sad": [
+      "eyesSad",
+      "mouthSad"
+    ],
+    "cozy": [
+      "eyesChill",
+      "mouthCat"
+    ],
+    "grateful": [
+      "eyesChill",
+      "mouthOpen"
+    ],
+    "missed": [
+      "eyesSparkle",
+      "mouthOpen"
+    ],
+    "delight": [
+      "eyesSparkle",
+      "mouthOpen"
+    ],
+    "anticipation": [
+      "eyesProud",
+      "mouthCat"
+    ],
+    "mischief": [
+      "eyesThink",
+      "mouthTongue"
+    ],
+    "shy": [
+      "eyesGiggle",
+      "mouthWavy"
+    ],
+    "adore": [
+      "eyesHearts",
+      "mouthCat"
+    ],
+    "good": [
+      "eyesOpen",
+      "mouthSmile"
+    ],
+    "joy": [
+      "eyesChill",
+      "mouthOpen"
+    ],
+    "cute": [
+      "eyesOpen",
+      "mouthCat"
+    ],
+    "hum": [
+      "eyesChill",
+      "mouthO"
+    ],
+    "dance": [
+      "eyesChill",
+      "mouthOpen"
+    ],
+    "content": [
+      "eyesChill",
+      "mouthCat"
+    ],
+    "morning": [
+      "eyesChill",
+      "mouthOpen"
+    ],
+    "movie": [
+      "eyesOpen",
+      "mouthO"
+    ],
+    "snack": [
+      "eyesChill",
+      "mouthCat"
+    ],
+    "phone": [
+      "eyesScroll",
+      "mouthFlat"
+    ],
+    "ritualHeadbandOff": [
+      "eyesChill",
+      "mouthGrin"
+    ],
+    "ritualRubEyes": [
+      "eyesClosed",
+      "mouthTired"
+    ]
+  },
+  "moods": {
+    "thinking": {
+      "eyes": "eyesThink",
+      "mouth": "mouthFlat",
+      "pose": "poseChin"
+    },
+    "surprised": {
+      "eyes": "eyesSurprised",
+      "mouth": "mouthO",
+      "accents": [
+        "accentExclaim"
+      ]
+    },
+    "proud": {
+      "eyes": "eyesProud",
+      "mouth": "mouthGrin",
+      "accents": [
+        "accentSparkles"
+      ]
+    },
+    "sleepy": {
+      "eyes": "eyesSleepy",
+      "mouth": "mouthTired",
+      "pose": "poseEye"
+    },
+    "yawn": {
+      "eyes": "eyesClosed",
+      "mouth": "mouthYawn"
+    },
+    "giggle": {
+      "eyes": "eyesGiggle",
+      "mouth": "mouthSmile",
+      "pose": "poseMouth"
+    },
+    "bored": {
+      "eyes": "eyesBored",
+      "mouth": "mouthFlat",
+      "pose": "poseChin"
+    },
+    "waiting": {
+      "eyes": "eyesBored",
+      "mouth": "mouthSmile"
+    },
+    "hyperfocus": {
+      "eyes": "eyesFocus",
+      "mouth": "mouthFocus"
+    },
+    "secondwind": {
+      "eyes": "eyesDetermined",
+      "mouth": "mouthGrin",
+      "accents": [
+        "accentSparkles"
+      ],
+      "pose": "poseFist"
+    },
+    "zen": {
+      "eyes": "eyesChill",
+      "mouth": "mouthSmile"
+    },
+    "excitement": {
+      "eyes": "eyesDetermined",
+      "mouth": "mouthTongue"
+    },
+    "resolve": {
+      "eyes": "eyesDetermined",
+      "mouth": "mouthFlat",
+      "pose": "poseFist"
+    },
+    "careless": {
+      "eyes": "eyesThink",
+      "mouth": "mouthWavy"
+    },
+    "distracted": {
+      "eyes": "eyesThink",
+      "mouth": "mouthO"
+    },
+    "confused": {
+      "eyes": "eyesBlank",
+      "mouth": "mouthWavy",
+      "accents": [
+        "accentQuestion"
+      ]
+    },
+    "dreamy": {
+      "eyes": "eyesDreamy",
+      "mouth": "mouthSmile",
+      "accents": [
+        "accentCloud"
+      ]
+    },
+    "pensive": {
+      "eyes": "eyesThink",
+      "mouth": "mouthSmile",
+      "pose": "poseChin"
+    },
+    "nostalgia": {
+      "eyes": "eyesChill",
+      "mouth": "mouthSmile",
+      "prop": "propPhoto"
+    },
+    "sad": {
+      "eyes": "eyesSad",
+      "mouth": "mouthSad"
+    },
+    "cozy": {
+      "eyes": "eyesChill",
+      "mouth": "mouthCat",
+      "prop": "propBlanket"
+    },
+    "grateful": {
+      "eyes": "eyesChill",
+      "mouth": "mouthOpen",
+      "accents": [
+        "accentHearts"
+      ],
+      "pose": "poseChest"
+    },
+    "missed": {
+      "eyes": "eyesSparkle",
+      "mouth": "mouthOpen",
+      "accents": [
+        "accentHearts"
+      ]
+    },
+    "delight": {
+      "eyes": "eyesSparkle",
+      "mouth": "mouthOpen",
+      "accents": [
+        "accentConfetti"
+      ]
+    },
+    "anticipation": {
+      "eyes": "eyesProud",
+      "mouth": "mouthCat",
+      "accents": [
+        "accentSparkles"
+      ]
+    },
+    "mischief": {
+      "eyes": "eyesThink",
+      "mouth": "mouthTongue"
+    },
+    "shy": {
+      "eyes": "eyesGiggle",
+      "mouth": "mouthWavy",
+      "accents": [
+        "accentBlush"
+      ]
+    },
+    "adore": {
+      "eyes": "eyesHearts",
+      "mouth": "mouthCat",
+      "accents": [
+        "accentBlush"
+      ]
+    },
+    "good": {
+      "eyes": "eyesOpen",
+      "mouth": "mouthSmile"
+    },
+    "joy": {
+      "eyes": "eyesChill",
+      "mouth": "mouthOpen"
+    },
+    "cute": {
+      "eyes": "eyesOpen",
+      "mouth": "mouthCat",
+      "accents": [
+        "accentBlush"
+      ]
+    },
+    "hum": {
+      "eyes": "eyesChill",
+      "mouth": "mouthO",
+      "accents": [
+        "accentNotes"
+      ]
+    },
+    "dance": {
+      "eyes": "eyesChill",
+      "mouth": "mouthOpen",
+      "accents": [
+        "accentNotes"
+      ]
+    },
+    "content": {
+      "eyes": "eyesChill",
+      "mouth": "mouthCat"
+    },
+    "morning": {
+      "eyes": "eyesChill",
+      "mouth": "mouthOpen",
+      "accents": [
+        "accentSparkles"
+      ]
+    },
+    "movie": {
+      "eyes": "eyesOpen",
+      "mouth": "mouthO",
+      "prop": "propPopcorn"
+    },
+    "snack": {
+      "eyes": "eyesChill",
+      "mouth": "mouthCat",
+      "prop": "propCookie"
+    },
+    "phone": {
+      "eyes": "eyesScroll",
+      "mouth": "mouthFlat",
+      "pose": "posePhone"
+    },
+    "ritualHeadbandOff": {
+      "eyes": "eyesChill",
+      "mouth": "mouthGrin",
+      "pose": "poseHeadband"
+    },
+    "ritualRubEyes": {
+      "eyes": "eyesClosed",
+      "mouth": "mouthTired",
+      "pose": "poseEye"
+    }
+  },
+  "accents": [
+    "accentBlush",
+    "accentCloud",
+    "accentConfetti",
+    "accentExclaim",
+    "accentHearts",
+    "accentNotes",
+    "accentQuestion",
+    "accentSparkles"
+  ],
+  "poses": {
+    "poseChest": {
+      "hides": [
+        "pawLeftUp",
+        "pawLeftDown",
+        "pawRightUp",
+        "pawRightDown"
+      ],
+      "behindDesk": true
+    },
+    "poseChin": {
+      "hides": [
+        "pawRightUp",
+        "pawRightDown"
+      ],
+      "behindDesk": true
+    },
+    "poseEye": {
+      "hides": [
+        "pawRightUp",
+        "pawRightDown"
+      ],
+      "behindDesk": true
+    },
+    "poseFist": {
+      "hides": [
+        "pawRightUp",
+        "pawRightDown"
+      ],
+      "behindDesk": true
+    },
+    "poseHeadband": {
+      "hides": [
+        "pawRightUp",
+        "pawRightDown"
+      ],
+      "behindDesk": true
+    },
+    "poseMouth": {
+      "hides": [
+        "pawRightUp",
+        "pawRightDown"
+      ],
+      "behindDesk": true
+    },
+    "posePhone": {
+      "hides": [
+        "pawLeftUp",
+        "pawLeftDown",
+        "pawRightUp",
+        "pawRightDown"
+      ],
+      "behindDesk": true
+    }
+  },
+  "props": [
+    "propBlanket",
+    "propCookie",
+    "propPhoto",
+    "propPopcorn"
+  ]
+}
