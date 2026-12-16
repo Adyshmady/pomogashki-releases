@@ -25,7 +25,9 @@
   }
 
   // ---------- состояние ----------
+  const story = (ser) => (st.stories[ser] || {})[EN ? 'en' : 'ru'];
   const st = {
+    stories: {},
     items: [], live: new Map(), online: false, session: null, freeClaimed: false, mine: new Set(),
     series: localStorage.getItem('store-series') || 'MIK-S1', tier: 'all', view: 'album', page: 0, opened: {},
   };
@@ -63,6 +65,19 @@
     } }, T.free_btn));
   }
 
+  // ---------- избранное и сравнение (хранятся на этом устройстве) ----------
+  const loadSet = (k) => { try { return new Set(JSON.parse(localStorage.getItem(k) || '[]')); } catch (_) { return new Set(); } };
+  const fav = loadSet('store-fav'), cmp = loadSet('store-cmp');
+  const saveSet = (k, set) => { try { localStorage.setItem(k, JSON.stringify([...set])); } catch (_) {} };
+  const byCid = (cid) => st.items.find((x) => x.cid === cid);
+  function toggleFav(it) { fav.has(it.cid) ? fav.delete(it.cid) : fav.add(it.cid); saveSet('store-fav', fav); refresh(); }
+  function toggleCmp(it) {
+    if (cmp.has(it.cid)) cmp.delete(it.cid);
+    else { if (cmp.size >= 3) cmp.delete([...cmp][0]); cmp.add(it.cid); }
+    saveSet('store-cmp', cmp); refresh();
+  }
+  function refresh() { renderMenu(); cmpBar(); if (st.view === 'album') renderBook(); else if (st.view === 'full') renderFull(); else renderList(); if (dlg.open && cur) dlgButtons(cur); }
+
   // ---------- альбом серии: как альбом с наклейками ----------
   const PER = 12;
   const mobile = () => matchMedia('(max-width: 860px)').matches;
@@ -90,6 +105,11 @@
       for (let i = 0; i < list.length; i += PER) pages.push({ kind: 'slots', tier: t, items: list.slice(i, i + PER), part: i / PER + 1, parts: Math.ceil(list.length / PER) });
     }
     pages.push({ kind: 'epic' });
+    const sto = story(ser);
+    if (sto) {
+      if (pages.length % 2) pages.push({ kind: 'pre' }); // история всегда с левой страницы разворота
+      sto.pages.forEach((paras, i) => pages.push({ kind: 'story', i, paras }));
+    }
     if (pages.length % 2) pages.push({ kind: 'end' }); else pages.push({ kind: 'end' }, { kind: 'blank' });
     return pages;
   }
@@ -102,7 +122,8 @@
     return h('button.slot', { type: 'button', 'data-state': state, 'data-tier': it.tier, 'data-big': big ? '1' : null,
       'aria-label': `${nameOf(it)}, ${T['t_' + it.tier]} ${it.n || ''}, ${badge || T.free_tag}`, onclick: () => openCard(it) },
       h('span.pocket', {}, h('img.sticker', { src: `${ROOT}store/thumbs/${it.skin}.webp${V}`, alt: '', loading: 'lazy', style: `--t:${tilt(it.cid)}deg` }),
-        badge ? h('span.badge', {}, badge) : null),
+        badge ? h('span.badge', {}, badge) : null, fav.has(it.cid) ? h('span.heart', { 'aria-hidden': 'true' }, '♥') : null,
+        cmp.has(it.cid) ? h('span.cmpmark', { 'aria-hidden': 'true' }, '⇄') : null),
       h('span.cap', {}, h('b', {}, it.tier === 'dev' ? '#0' : '#' + it.n.split('/')[0]), h('span', {}, nameOf(it))));
   }
   const epicSlot = (i) => h('div.slot', { 'data-state': 'hold', 'data-tier': 'epic' },
@@ -116,7 +137,10 @@
     if (pg.kind === 'intro') {
       const dev = st.items.find((it) => it.series === ser && it.tier === 'dev');
       const sold = takenIn(ser), total = totalIn(ser);
-      el.append(h('p.kicker', {}, T.album_of), h('h2.ph', {}, T['ser_' + ser]), h('p.small', {}, T['serd_' + ser], ' ', T.album_intro),
+      const sto = story(ser);
+      el.append(h('p.kicker', {}, T.album_of), h('h2.ph', {}, T['ser_' + ser]),
+        sto ? h('div.prologue', {}, h('p', {}, sto.prologue), h('button.link', { type: 'button', onclick: () => goStory() }, '📖 ', sto.read, ' →'))
+          : h('p.small', {}, T['serd_' + ser], ' ', T.album_intro),
         dev ? h('div.dev-slot', {}, slot(dev, true), h('p.small', {}, T.dev_note)) : null,
         h('div.collect', {}, h('span', {}, fmt(T.taken_n, { n: sold, t: total })), h('span.bar', {}, h('i', { style: `width:${Math.max(2, sold / total * 100)}%` }))));
     } else if (pg.kind === 'slots') {
@@ -127,6 +151,16 @@
     } else if (pg.kind === 'epic') {
       el.append(h('div.ph-row', {}, h('h3', { 'data-tier': 'epic' }, T.t_epic), h('small', {}, T.p_epic)),
         h('div.slots', {}, Array.from({ length: 5 }, (_, i) => epicSlot(i))), h('p.small.hold-note', {}, T.epic_p));
+    } else if (pg.kind === 'pre') {
+      const sto = story(ser);
+      el.append(h('div.end.pre', {}, h('span.pre-ic', { 'aria-hidden': 'true' }, '📖'), h('p.kicker', {}, T.story_next), h('h3', {}, sto.title),
+        h('p.small', {}, sto.genre), h('button.btn.ghost', { type: 'button', onclick: () => turn(1) }, sto.read, ' →')));
+    } else if (pg.kind === 'story') {
+      const sto = story(ser);
+      el.classList.add('story');
+      if (pg.i === 0) el.append(h('p.kicker', {}, sto.genre), h('h2.ph.st-title', {}, sto.title));
+      el.append(h('div.st-text', { 'data-poem': ser === 'MIK-S1' ? '1' : null }, pg.paras.map((t, k) => h('p', { 'data-first': pg.i === 0 && k === 0 ? '1' : null }, t))));
+      if (pg.i === sto.pages.length - 1) el.append(h('p.st-sign', {}, '✦ ', T['ser_' + ser], ' ✦'));
     } else if (pg.kind === 'end') {
       const nxt = SERIES[(SERIES.indexOf(ser) + 1) % SERIES.length];
       el.append(h('div.end', {}, h('p.kicker', {}, T.album_end), h('h3', {}, T['ser_' + ser]),
@@ -177,6 +211,13 @@
     st.series = ser; localStorage.setItem('store-series', ser); st.page = 0; st.opened[ser] = false;
     render(); $('album-wrap').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
   }
+  function goStory() {
+    if (st.view !== 'album') { st.view = 'album'; }
+    st.opened[st.series] = true;
+    const idx = pagesFor(st.series).findIndex((p) => p.kind === 'story');
+    st.page = Math.max(0, idx); render();
+    $('album-wrap').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+  }
   function goTier(t) {
     if (st.view === 'album') {
       st.opened[st.series] = true;
@@ -196,6 +237,9 @@
       box.append(h('section.f-sec', { 'data-sec': t }, h('div.ph-row', {}, h('h3', { 'data-tier': t }, T['t_' + t]), h('small', {}, T['p_' + t])),
         h('div.slots.mini', {}, t === 'epic' ? Array.from({ length: 5 }, (_, i) => epicSlot(i)) : list.map((it) => slot(it)))));
     }
+    const sto = story(st.series);
+    if (sto) box.append(h('section.f-sec.f-story', { 'data-sec': 'story' }, h('p.kicker', {}, sto.genre), h('h3', {}, sto.title),
+      h('div.st-text', { 'data-poem': st.series === 'MIK-S1' ? '1' : null }, sto.pages.flat().map((t) => h('p', {}, t)))));
   }
 
   // ---------- список: все, кто есть, и кого уже забрали ----------
@@ -223,13 +267,14 @@
     if (f.temp) list = list.filter((it) => it.temp === f.temp);
     if (f.talent) list = list.filter((it) => it.talents.includes(f.talent));
     if (f.free) list = list.filter((it) => stateOf(it) === 'free');
+    if (f.fav) list = st.items.filter((it) => fav.has(it.cid));
     if (q) list = list.filter((it) => [it.name, it.name_en, it.cid, it.bid, it.title, it.title_en].some((x) => (x || '').toLowerCase().includes(q)));
     const st8 = { free: T.free_state, sold: T.sold_tag, hold: T.hold_tag, mine: T.mine_tag, dev: T.p_dev };
     $('st-table').replaceChildren(...list.map((it) => {
       const s = stateOf(it);
       return h('button.row-it', { type: 'button', 'data-state': s, onclick: () => openCard(it) },
         h('img', { src: `${ROOT}store/thumbs/${it.skin}.webp${V}`, alt: '', loading: 'lazy' }),
-        h('span.r-name', {}, h('b', {}, nameOf(it)), h('small', {}, it.cid)),
+        h('span.r-name', {}, h('b', {}, fav.has(it.cid) ? '♥ ' : '', nameOf(it)), h('small', {}, it.cid)),
         h('span.r-tier', { 'data-tier': it.tier }, T['t_' + it.tier]),
         h('span.r-chars', {}, `${tr(it.age)} · ${tr(it.temp)} · ${(it.talents || []).map(tr).join(', ')}`),
         h('span.r-state', {}, st8[s]),
@@ -256,12 +301,58 @@
     }));
     const legend = h('ul.legend', {}, [['free', T.lg_free], ['sold', T.lg_sold], ['hold', T.lg_hold], ['mine', T.lg_mine]].map(([k, v]) =>
       h('li', { 'data-state': k }, h('i', {}), v)));
-    const albums = h('ul.m-albums', {}, SERIES.map((ser) => h('li', {}, h('button', { type: 'button', 'aria-current': st.series === ser ? 'true' : null, onclick: () => goSeries(ser) },
-      h('img', { src: `${ROOT}store/thumbs/${(st.items.find((it) => it.series === ser && it.tier === 'dev') || {}).skin}.webp${V}`, alt: '' }),
-      h('span', {}, h('b', {}, T['ser_' + ser]), h('small', {}, fmt(T.taken_n, { n: takenIn(ser), t: totalIn(ser) })))))));
-    const nxt = SERIES[(SERIES.indexOf(st.series) + 1) % SERIES.length];
-    m.append(h('h3', {}, T.view_h), views, h('h3', {}, T.sections_h), secs, h('h3', {}, T.legend_h), legend,
-      h('h3', {}, T.albums_h), albums, h('button.btn.ghost.m-next', { type: 'button', onclick: () => goSeries(nxt) }, T.next_album, ' →'));
+    const favBox = h('div.m-fav', {},
+      h('button', { type: 'button', onclick: () => { st.view = 'list'; render(); form.fav.checked = true; renderList(); } }, '♥ ', T.fav_h, h('b', {}, String(fav.size))),
+      h('button', { type: 'button', disabled: cmp.size < 2, onclick: () => openCompare() }, '⇄ ', T.cmp_h, h('b', {}, String(cmp.size))));
+    const sto = story(st.series);
+    m.append(...[favBox, h('h3', {}, T.view_h), views, h('h3', {}, T.sections_h), secs,
+      sto ? h('button.m-story', { type: 'button', onclick: () => goStory() }, h('span', {}, '📖'), h('span.m-n', {}, h('b', {}, sto.read), h('small', {}, `${sto.genre} · ${sto.title}`))) : null, h('h3', {}, T.legend_h), legend].filter(Boolean));
+    renderShelf();
+  }
+
+  // ---------- полка альбомов слева ----------
+  const shelf = { mode: localStorage.getItem('store-shelf') || (SERIES.length > 6 ? 'rows' : 'covers'), q: '', free: false };
+  const freeIn = (ser, t) => (t ? [t] : ['base', 'pro', 'elite', 'exclusive']).reduce((n, x) => n + tierStats(ser, x).free, 0);
+  function renderShelf() {
+    const sh = $('album-shelf');
+    const hadFocus = document.activeElement && document.activeElement.name === 'shelf-q';
+    sh.replaceChildren(); sh.dataset.mode = shelf.mode;
+    const i = SERIES.indexOf(st.series), n = SERIES.length;
+    const prev = SERIES[(i - 1 + n) % n], nxt = SERIES[(i + 1) % n];
+    const total = SERIES.reduce((s, x) => s + freeIn(x), 0);
+    const head = h('div.sh-head', {}, h('h3', {}, T.albums_h),
+      h('button.sh-arr', { type: 'button', 'aria-label': T.prev_album, title: T.prev_album, onclick: () => goSeries(prev) }, '‹'),
+      h('button.sh-arr', { type: 'button', 'aria-label': T.next_album, title: T.next_album, onclick: () => goSeries(nxt) }, '›'));
+    const sum = h('p.sh-sum', {}, h('span', {}, h('b', {}, String(n)), ' ', T.shelf_a), h('span', {}, h('b', {}, String(total)), ' ', T.shelf_n));
+    const tools = h('div.sh-tools', {},
+      n > 4 ? h('input', { name: 'shelf-q', type: 'search', placeholder: T.shelf_search, value: shelf.q, autocomplete: 'off',
+        oninput: (e) => { shelf.q = e.target.value; renderShelf(); } }) : null,
+      h('label.sh-chip', {}, h('input', { type: 'checkbox', checked: shelf.free, onchange: (e) => { shelf.free = e.target.checked; renderShelf(); } }), T.shelf_only_free),
+      h('div.sh-mode', { role: 'group' }, ['covers', 'rows'].map((m) => h('button', { type: 'button', 'aria-pressed': String(shelf.mode === m), title: T['shelf_' + m],
+        onclick: () => { shelf.mode = m; localStorage.setItem('store-shelf', m); renderShelf(); } }, m === 'covers' ? '▦' : '☰'))));
+    const q = shelf.q.trim().toLowerCase();
+    const list = SERIES.filter((ser) => (!q || T['ser_' + ser].toLowerCase().includes(q)) && (!shelf.free || freeIn(ser) > 0));
+    const cards = list.map((ser) => {
+      const dev = st.items.find((it) => it.series === ser && it.tier === 'dev');
+      const tk = takenIn(ser), t = totalIn(ser), cur = st.series === ser;
+      const mini = h('span.alb-mini', {}, ['base', 'pro', 'elite', 'exclusive'].map((x) => {
+        const c = tierStats(ser, x);
+        return h('span', { 'data-tier': x, title: `${T['t_' + x]}: ${c.hold === c.total ? T.hold_tag : fmt(T.free_of, { n: c.free, t: c.total })}` },
+          h('i', {}), c.hold === c.total ? '🔒' : String(c.free));
+      }));
+      return h('li', {}, h('button.alb', { type: 'button', 'data-ser': ser, 'aria-current': cur ? 'true' : null, onclick: () => goSeries(ser) },
+        h('span.alb-cov', {}, dev ? h('img', { src: `${ROOT}store/thumbs/${dev.skin}.webp${V}`, alt: '' }) : null),
+        h('span.alb-t', {}, h('b', {}, T['ser_' + ser]), cur ? h('em', {}, T.shelf_cur) : null),
+        h('small', { title: fmt(T.taken_n, { n: tk, t }) }, fmt(T.shelf_free, { n: freeIn(ser) }), ' / ', String(t)),
+        mini,
+        h('span.m-bar', {}, h('i', { style: `width:${tk / t * 100}%` }))));
+    });
+    if (!cards.length) cards.push(h('li.sh-none', {}, T.shelf_none));
+    if (!q && !shelf.free) cards.push(h('li', {}, h('div.alb.soon', {}, h('span.alb-cov', {}, h('span', {}, '?')),
+      h('span.alb-t', {}, h('b', {}, T.shelf_soon)), h('small', {}, T.shelf_soon_p))));
+    sh.append(head, sum, tools, h('ul.shelf', {}, cards),
+      h('button.btn.ghost.m-next', { type: 'button', onclick: () => goSeries(nxt) }, T.next_album, ' →'));
+    if (hadFocus) { const inp = sh.querySelector('[name="shelf-q"]'); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   }
 
   function render() {
@@ -277,7 +368,26 @@
   // ---------- карточка помогашки ----------
   const dlg = $('st-dlg');
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener('close', () => { stopLive(); });
+  let cur = null;
+  dlg.addEventListener('close', () => { stopLive(); cur = null; if (location.hash) history.replaceState(null, '', location.pathname + location.search); });
+  // стрелки: соседние помогашки этой серии (в порядке альбома)
+  const seq = (it) => st.items.filter((x) => x.series === it.series);
+  const step = (d) => { if (!cur) return; const l = seq(cur), i = l.indexOf(cur); openCard(l[(i + d + l.length) % l.length], d); };
+  document.addEventListener('keydown', (e) => {
+    if (!dlg.open) return;
+    if (e.target.closest && e.target.closest('input, textarea, select')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+  let sx = null;
+  dlg.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  dlg.addEventListener('touchend', (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 70) step(dx < 0 ? 1 : -1); });
+  function dlgButtons(it) {
+    const box = dlg.querySelector('.d-tools'); if (!box) return;
+    box.replaceChildren(
+      h('button.tool', { type: 'button', 'aria-pressed': String(fav.has(it.cid)), onclick: () => toggleFav(it) }, fav.has(it.cid) ? '♥ ' + T.fav_on : '♡ ' + T.fav_add),
+      h('button.tool', { type: 'button', 'aria-pressed': String(cmp.has(it.cid)), onclick: () => toggleCmp(it) }, '⇄ ', cmp.has(it.cid) ? T.cmp_on : T.cmp_add),
+      cmp.size >= 2 ? h('button.link', { type: 'button', onclick: () => openCompare() }, fmt(T.cmp_go, { n: cmp.size })) : null);
+  }
   let liveTimers = [];
   const stopLive = () => { liveTimers.forEach(clearInterval); liveTimers = []; };
 
@@ -367,8 +477,9 @@
     }
   }
 
-  function openCard(it) {
-    stopLive();
+  function openCard(it, dir) {
+    stopLive(); cur = it;
+    const l = seq(it), i = l.indexOf(it);
     const pet = h('div.d-pet', { 'data-tier': it.tier });
     const act = h('div.d-act');
     const title = titleOf(it);
@@ -378,11 +489,15 @@
     ].filter(([, v]) => v);
     dlg.replaceChildren(
       h('button.d-x', { type: 'button', 'aria-label': T.close, onclick: () => dlg.close() }, '×'),
-      h('div.d-grid', {},
+      h('button.d-nav.prev', { type: 'button', 'aria-label': T.prev_pomo, onclick: () => step(-1) }, h('span.ar', { 'aria-hidden': 'true' }, '‹'), h('span.lb', {}, T.prev_pomo)),
+      h('button.d-nav.next', { type: 'button', 'aria-label': T.next_pomo, onclick: () => step(1) }, h('span.lb', {}, T.next_pomo), h('span.ar', { 'aria-hidden': 'true' }, '›')),
+      h('div.d-grid', { 'data-dir': dir > 0 ? 'next' : dir < 0 ? 'prev' : null },
         h('div.d-left', {}, pet,
           h('dl.ids', {}, h('dt', {}, T.birth), h('dd', {}, it.bid), h('dt', {}, T.cid), h('dd', {}, it.cid),
             h('dt', {}, T.intel), h('dd', {}, T['intel_' + it.intel])),
-          h('p.small.cert', {}, '✓ ', T.cert_note)),
+          h('p.small.cert', {}, '✓ ', T.cert_note),
+          h('div.d-tools'),
+          h('p.small.d-pos', {}, `${i + 1} / ${l.length} · ← →`)),
         h('div.d-right', {},
           h('span.d-tier', { 'data-tier': it.tier }, `${T['t_' + it.tier]} · ${T['ser_' + it.series]}`),
           h('h2', { id: 'dlg-name' }, nameOf(it)),
@@ -393,12 +508,53 @@
           !EN && Object.keys(it.look).length ? h('details.look', {}, h('summary', {}, T.look_h),
             h('dl.facts', {}, Object.entries(it.look).flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)]))) : null,
           act)));
-    action(it, act);
-    dlg.showModal();
+    action(it, act); dlgButtons(it);
+    if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
     livePet(pet, it);
     history.replaceState(null, '', `#${encodeURIComponent(it.skin)}`);
-    dlg.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search), { once: true });
+  }
+
+  // ---------- сравнение 2–3 помогашек ----------
+  const cdlg = $('cmp-dlg');
+  cdlg.addEventListener('click', (e) => { if (e.target === cdlg) cdlg.close(); });
+  function cmpBar() {
+    const bar = $('cmp-bar'); bar.hidden = cmp.size === 0; bar.replaceChildren();
+    if (!cmp.size) return;
+    const list = [...cmp].map(byCid).filter(Boolean);
+    bar.append(h('span.cb-t', {}, '⇄ ', T.cmp_h),
+      ...list.map((it) => h('span.cb-it', {}, h('img', { src: `${ROOT}store/thumbs/${it.skin}.webp${V}`, alt: '' }), h('b', {}, nameOf(it)),
+        h('button', { type: 'button', 'aria-label': T.cmp_remove, onclick: () => toggleCmp(it) }, '×'))),
+      ...(list.length < 3 ? [h('span.cb-hint', {}, T.cmp_hint)] : []),
+      h('button.btn.primary', { type: 'button', disabled: list.length < 2, onclick: () => openCompare() }, T.cmp_open),
+      h('button.link', { type: 'button', onclick: () => { cmp.clear(); saveSet('store-cmp', cmp); refresh(); } }, T.cmp_clear));
+  }
+  function openCompare() {
+    const list = [...cmp].map(byCid).filter(Boolean); if (list.length < 2) return;
+    if (dlg.open) dlg.close();
+    const keys = Object.keys(list[0].scales);
+    const best = (k) => Math.max(...list.map((it) => it.scales[k]));
+    const price = (it) => it.tier === 'dev' ? T.p_dev : it.tier === 'base' ? (st.session && st.freeClaimed ? '$2' : T.free_tag) : T['p_' + it.tier];
+    const stl = { free: T.free_state, sold: T.sold_tag, hold: T.hold_tag, mine: T.mine_tag, dev: T.p_dev };
+    const row = (label, f, cls) => h('tr', { class: cls || null }, h('th', { scope: 'row' }, label), ...list.map((it) => h('td', {}, f(it))));
+    const sc = (k) => (it) => h('span.cs', {}, h('span.sc', { role: 'img', 'aria-label': `${it.scales[k]}/10` }, Array.from({ length: 10 }, (_, i) => h('i', { class: i < it.scales[k] ? 'on' : '' }))),
+      h('b', { class: it.scales[k] === best(k) ? 'best' : null }, String(it.scales[k])));
+    const table = h('table.cmp', {},
+      h('thead', {}, h('tr', {}, h('td'), ...list.map((it) => h('th', { scope: 'col' },
+        h('button.c-pet', { type: 'button', 'data-tier': it.tier, onclick: () => { cdlg.close(); openCard(it); } }, h('img', { src: `${ROOT}store/thumbs/${it.skin}.webp${V}`, alt: '' })),
+        h('b', {}, nameOf(it)), h('small', {}, `${T['t_' + it.tier]} · ${T['ser_' + it.series]}`),
+        h('button.link', { type: 'button', onclick: () => { toggleCmp(it); cmp.size >= 2 ? openCompare() : cdlg.close(); } }, T.cmp_remove))))),
+      h('tbody', {},
+        row(T.price_h, price, 'em'), row(T.state_h, (it) => stl[stateOf(it)]),
+        row(T.intel, (it) => T['intel_' + it.intel]), row(T.age, (it) => tr(it.age)), row(T.temp, (it) => tr(it.temp)),
+        row(T.talents, (it) => it.talents.map(tr).join(', ')),
+        ...keys.map((k) => row(T['s_' + k], sc(k))),
+        h('tr.sum', {}, h('th', { scope: 'row' }, T.sum_h), ...list.map((it) => h('td', {}, h('b', {}, String(keys.reduce((a, k) => a + it.scales[k], 0))), ' / 60'))),
+        ...(EN ? [] : [row(T.quirks, (it) => it.quirks.join(' · ')), row(T.food, (it) => it.food), row(T.drink, (it) => it.drink), row(T.allergy, (it) => it.allergy || T.none)]),
+        row(T.birth, (it) => it.bid)));
+    cdlg.replaceChildren(h('button.d-x', { type: 'button', 'aria-label': T.close, onclick: () => cdlg.close() }, '×'),
+      h('h2', {}, T.cmp_title), h('div.cmp-wrap', {}, table), h('p.small', {}, T.cmp_note));
+    cdlg.showModal(); cdlg.scrollTop = 0;
   }
 
   // ---------- старт ----------
@@ -428,9 +584,10 @@
   }
 
   (async () => {
-    const [items] = await Promise.all([fetch(`${ROOT}store/catalog.json${V}`).then((r) => r.json()), loadLive()]);
-    st.items = items;
-    headerAcc(); banner(); render();
+    const [items, stories] = await Promise.all([fetch(`${ROOT}store/catalog.json${V}`).then((r) => r.json()),
+      fetch(`${ROOT}store/stories.json${V}`).then((r) => r.json()).catch(() => ({})), loadLive()]);
+    st.items = items; st.stories = stories || {};
+    headerAcc(); banner(); render(); cmpBar();
     const want = decodeURIComponent(location.hash.slice(1));
     const it = want && st.items.find((x) => x.skin === want);
     if (it) { st.series = it.series; st.opened[it.series] = true; render(); openCard(it); }
