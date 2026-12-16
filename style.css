@@ -915,3 +915,15 @@ div.slot { cursor: default; }
 .m-story:hover { background: #fff; }
 .f-story { background: #fffaf0; border: 2px solid var(--ink); border-radius: 18px; padding: 18px 22px; max-width: 640px; }
 .f-story h3 { margin: 0 0 10px; font: 900 24px "Unbounded"; }
+
+/* промокод */
+.promo { display: grid; gap: 6px; justify-items: start; margin-top: 10px; }
+.promo-open { margin: 0; font-weight: 700; font-size: 14px; }
+.promo-form { display: flex; gap: 8px; width: 100%; max-width: 360px; }
+.promo-form[hidden] { display: none !important; }
+.promo-form input { flex: 1; min-width: 0; font: 700 15px "Onest"; letter-spacing: .08em; text-transform: uppercase; padding: 9px 14px; border: 2px dashed var(--ink); border-radius: 12px; background: #fffaf0; }
+.promo-form .btn { padding: 9px 16px; font-size: 14px; }
+.promo-msg { margin: 0; font-size: 13px; color: var(--muted); } .promo-msg:empty { display: none; } .promo-msg.bad { color: #d23f73; font-weight: 700; }
+.promo-ok { margin: 0; font-weight: 700; font-size: 14px; background: #e6fbef; border: 2px dashed #3fb37a; border-radius: 12px; padding: 6px 12px; }
+.promo-ok .link { margin: 0 0 0 6px; font-size: 13px; }
+.btn s { opacity: .6; font-weight: 600; margin-right: 2px; }

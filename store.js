@@ -43,6 +43,7 @@
   };
   const takenIn = (ser) => st.items.filter((it) => it.series === ser && it.tier !== 'dev' && statusOf(it) !== 'available').length;
   const totalIn = (ser) => st.items.filter((it) => it.series === ser && it.tier !== 'dev').length + 5; // + 5 скрытых Epic
+  const salesOpen = (ser) => !!(st.seriesRows && st.seriesRows[ser] && st.seriesRows[ser].sales_open);
   const excOpen = (ser) => !!(st.seriesRows && st.seriesRows[ser] && st.seriesRows[ser].exclusive_open);
 
   // ---------- шапка: вход / аккаунт ----------
@@ -383,10 +384,10 @@
   dlg.addEventListener('touchend', (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 70) step(dx < 0 ? 1 : -1); });
   function dlgButtons(it) {
     const box = dlg.querySelector('.d-tools'); if (!box) return;
-    box.replaceChildren(
+    box.replaceChildren(...[
       h('button.tool', { type: 'button', 'aria-pressed': String(fav.has(it.cid)), onclick: () => toggleFav(it) }, fav.has(it.cid) ? '♥ ' + T.fav_on : '♡ ' + T.fav_add),
       h('button.tool', { type: 'button', 'aria-pressed': String(cmp.has(it.cid)), onclick: () => toggleCmp(it) }, '⇄ ', cmp.has(it.cid) ? T.cmp_on : T.cmp_add),
-      cmp.size >= 2 ? h('button.link', { type: 'button', onclick: () => openCompare() }, fmt(T.cmp_go, { n: cmp.size })) : null);
+      cmp.size >= 2 ? h('button.link', { type: 'button', onclick: () => openCompare() }, fmt(T.cmp_go, { n: cmp.size })) : null].filter(Boolean));
   }
   let liveTimers = [];
   const stopLive = () => { liveTimers.forEach(clearInterval); liveTimers = []; };
@@ -434,8 +435,9 @@
     if (locked) return box.append(h('button.btn.primary', { type: 'button', disabled: true }, '🔒 ' + fmt(T.buy_soon, { price: T.p_exclusive })), note(T.exc_lock));
     if (it.tier !== 'base' || (st.session && st.freeClaimed)) {
       const price = it.tier === 'base' ? '$2' : T['p_' + it.tier];
-      return box.append(h('button.btn.primary', { type: 'button', disabled: true }, fmt(T.buy_soon, { price })),
-        note(it.tier === 'base' ? T.base_paid_note : T.buy_note));
+      const buy = h('button.btn.primary', { type: 'button', disabled: true }, fmt(T.buy_soon, { price }));
+      // поле промокода показываем только когда покупки открыты (series.sales_open)
+      return box.append(...[buy, salesOpen(it.series) ? promoBox(it, buy, price) : null, note(it.tier === 'base' ? T.base_paid_note : T.buy_note)].filter(Boolean));
     }
     // бесплатная Base
     if (!st.session) {
@@ -449,6 +451,43 @@
           h('button.btn.ghost', { type: 'button', onclick: () => action(it, box) }, T.claim_no)), out);
     };
     box.append(btn, note(T.free_p));
+  }
+
+  // ---------- промокод ----------
+  // код помним до конца визита; ссылка вида /store/?promo=START10 подставляет его сама
+  try { const q = new URLSearchParams(location.search).get('promo'); if (q) sessionStorage.setItem('store-promo', q.toUpperCase()); } catch (_) {}
+  const money = (n) => '$' + (Math.round(n * 100) % 100 ? Number(n).toFixed(2) : String(Math.round(n)));
+  function promoBox(it, buy, price) {
+    const box = h('div.promo');
+    const msg = h('p.promo-msg', { role: 'status' });
+    const showPrice = (r) => {
+      buy.replaceChildren();
+      if (r && r.ok) buy.append(T.buy_soon.split('{price}')[0], h('s', {}, money(r.price)), ' ', money(r.new_price), T.buy_soon.split('{price}')[1] || '');
+      else buy.append(fmt(T.buy_soon, { price }));
+    };
+    const check = async (code) => {
+      code = code.trim().toUpperCase(); if (!code) return;
+      msg.className = 'promo-msg'; msg.textContent = T.promo_checking;
+      const live = st.live.get(it.cid);
+      if (!sb || !live) { msg.className = 'promo-msg bad'; msg.textContent = T.promo_offline; return; }
+      const { data, error } = await sb.rpc('store_check_promo', { p_code: code, p_pomogashka: live.id });
+      if (error || !data) { msg.className = 'promo-msg bad'; msg.textContent = T.promo_offline; return; }
+      if (!data.ok) { msg.className = 'promo-msg bad'; msg.textContent = T['promo_' + data.reason] || T.promo_not_found; showPrice(null); return; }
+      sessionStorage.setItem('store-promo', data.code);
+      const off = data.kind === 'percent' ? `−${Math.round(data.value)}%` : `−${money(data.value)}`;
+      showPrice(data);
+      box.replaceChildren(h('p.promo-ok', {}, '🎟 ', fmt(T.promo_ok, { code: data.code, off }), ' ',
+        h('button.link', { type: 'button', onclick: () => { sessionStorage.removeItem('store-promo'); showPrice(null); box.replaceWith(promoBox(it, buy, price)); } }, T.promo_remove)),
+        h('p.small', {}, T.promo_note));
+    };
+    const inp = h('input', { type: 'text', name: 'promo', placeholder: T.promo_ph, autocomplete: 'off', maxlength: 32, spellcheck: false,
+      onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); check(inp.value); } } });
+    const form = h('div.promo-form', { hidden: true }, inp, h('button.btn.ghost', { type: 'button', onclick: () => check(inp.value) }, T.promo_apply));
+    const open = h('button.link.promo-open', { type: 'button', onclick: () => { open.hidden = true; form.hidden = false; inp.focus(); } }, '🎟 ', T.promo_have);
+    box.append(open, form, msg);
+    const saved = sessionStorage.getItem('store-promo');
+    if (saved) { open.hidden = true; form.hidden = false; inp.value = saved; check(saved); }
+    return box;
   }
 
   async function claim(it, box, btn) {
