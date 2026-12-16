@@ -103,13 +103,13 @@
   const MENU = [
     ['home', '⌂'], ['my', '★'], ['world', '◍'], ['store', '◈'], ['certs', '✓'], ['devices', '▭'], ['settings', '⚙'],
   ];
-  const SOON = { world: 1, store: 1 };
+  const SOON = {};
 
   async function accountView(session, recovery, confirmed) {
     const uid = session.user.id;
     const [{ data: prof }, { data: owned }, devRes] = await Promise.all([
       sb.from('profiles').select('nickname, lang').eq('id', uid).maybeSingle(),
-      sb.from('ownership').select('how, since, pomogashki(birth_id, collection_id, name, skin_id, tier)').order('since'),
+      sb.from('ownership').select('how, since, pomogashki(id, birth_id, collection_id, name, skin_id, tier)').order('since'),
       sb.from('devices').select('id, name, last_seen').order('created_at'),
     ]);
     const st = { session, prof: prof || {}, owned: (owned || []).filter((r) => r.pomogashki), devs: devRes.data || [] };
@@ -184,8 +184,15 @@
       return out;
     },
     my: (st) => [h('h1', {}, T.m_my), st.owned.length ? h('div.my-list', {}, st.owned.map(card)) : h('p.empty', {}, T.none)],
-    world: () => [h('h1', {}, T.m_world), soonBox(T.world_p)],
-    store: () => [h('h1', {}, T.m_store), soonBox(T.store_p, h('a.btn.ghost', { href: `${S.root}${S.home}#series` }, T.store_cta))],
+    world: (st) => {
+      const box = h('div.world');
+      const pets = st.owned.map((r) => ({ id: r.pomogashki.id || r.pomogashki.birth_id, name: r.pomogashki.name, birth_id: r.pomogashki.birth_id, skin_id: r.pomogashki.skin_id }));
+      const guest = !pets.length;
+      if (guest) pets.push({ id: 'guest', name: S.lang === 'en' ? 'Mika' : 'Мика', birth_id: '26-12-13-A002', skin_id: 'mika' });
+      window.PomoWorld.render(box, { root: S.root, v: S.v, T, pets, guest, storeUrl: `${S.root}${S.home}store/` });
+      return [box];
+    },
+    store: () => [h('h1', {}, T.m_store), h('div.panel.hl', {}, h('p', {}, T.store_p), h('a.btn.primary', { href: `${S.root}${S.home}store/` }, T.store_go))],
     certs: (st) => [h('h1', {}, T.m_certs), soonBox(T.certs_p),
       st.owned.length ? h('ul.cert-list', {}, st.owned.map((r) => h('li', {}, h('b', {}, r.pomogashki.name),
         h('span', {}, r.pomogashki.birth_id), h('span', {}, r.pomogashki.collection_id || '—'), h('small', {}, T.cert_pending)))) : null],
@@ -253,8 +260,9 @@
   const PREVIEW = ['drink', 'body', 'eyesOpen', 'mouthHappy', 'desk', 'mouse', 'pawLeftUp', 'pawRightUp'];
   async function drawMini(el, id) {
     try {
-      const m = await fetch(`${S.root}skins/${id}/skin.json${V}`).then((r) => r.json());
-      for (const k of PREVIEW) if (m.layers[k]) el.append(h('img', { alt: '', src: `${S.root}skins/${id}/${m.layers[k]}${V}` }));
+      const base = /^(mik|plm)-s\d+-/.test(id) ? `${S.root}store/skins/${id}/` : `${S.root}skins/${id}/`;
+      const m = await fetch(`${base}skin.json${V}`).then((r) => r.json());
+      for (const k of PREVIEW) if (m.layers[k]) el.append(h('img', { alt: '', src: `${base}${m.layers[k]}${V}` }));
     } catch (_) { /* нет такого скина на сайте — оставляем пустую плашку */ }
   }
 
@@ -266,6 +274,7 @@
   sb.auth.getSession().then(({ data: { session } }) => {
     if (S.page === 'login') return session ? location.replace(url('account')) : loginView();
     if (!session) return location.replace(url('login'));
+    { const back = localStorage.getItem('pomo-return'); if (back && !localStorage.getItem('pomo-link')) { localStorage.removeItem('pomo-return'); return location.replace(back); } }
     if (/access_token|error=|type=/.test(location.hash)) history.replaceState(null, '', location.pathname);
     accountView(session, recovery, confirmed);
   });

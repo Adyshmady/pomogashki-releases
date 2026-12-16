@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pomostix Store · Pomostix</title>
+  <meta name="description" content="Every pomo is one of a kind: its own character, birth number and certificate. Your first Base is free.">
+  <meta property="og:title" content="Pomostix Store">
+  <meta property="og:description" content="Every pomo is one of a kind: its own character, birth number and certificate. Your first Base is free.">
+  <link rel="icon" href="../../icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=1797447003">
+</head>
+<body class="store-page">
+  <header class="top">
+    <a class="logo" href="../../en/">Pomostix</a>
+    <nav>
+      <a href="../../en/#series">Characters</a>
+      <a class="here" href="../../en/store/" aria-current="page">Store</a>
+      <a class="acc" href="../../en/login/" data-acc="../../en/account/" data-acc-label="My account">Sign in</a>
+      <a class="lang" href="../../store/">RU</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="st-hero">
+      <div>
+        <h1>Pomostix Store</h1>
+        <p class="lead">Every pomo is one of a kind: its own character, birth number and certificate. Your first Base is free.</p>
+      </div>
+      <div class="wallet" aria-label="wallet coming soon">
+        <span class="coin gold"><i aria-hidden="true"></i><b>0</b> Goldies</span>
+        <span class="coin silver"><i aria-hidden="true"></i><b>0</b> Silvies</span>
+        <small>wallet coming soon</small>
+      </div>
+    </section>
+
+    <div class="free-banner" id="free-banner" hidden></div>
+
+    <div class="album-wrap" id="album-wrap">
+      <div class="album-main">
+        <div class="book" id="book"></div>
+        <div class="full" id="full" hidden></div>
+        <div class="list" id="list" hidden>
+          <form class="st-filters" id="st-filters" onsubmit="return false">
+            <label><span>Age</span><select name="age"></select></label>
+            <label><span>Temperament</span><select name="temp"></select></label>
+            <label><span>Talent</span><select name="talent"></select></label>
+            <label class="q"><span class="sr">Name or number</span><input name="q" type="search" placeholder="Name or number" autocomplete="off"></label>
+            <label class="chk"><input name="free" type="checkbox"> Available only</label>
+            <button class="link" type="reset">Reset</button>
+          </form>
+          <p class="st-count small" id="st-count" aria-live="polite"></p>
+          <div class="st-table" id="st-table"></div>
+        </div>
+      </div>
+      <aside class="album-menu" id="album-menu" aria-label="Album menu"></aside>
+    </div>
+  </main>
+
+  <dialog class="st-dlg" id="st-dlg" aria-labelledby="dlg-name"></dialog>
+
+    <footer class="legal-foot">
+    <div class="f-top"><b>Pomostix</b><span>Tiny friends for your desktop</span></div>
+    <nav class="f-links"><a href="../../en/terms/">Terms</a><a href="../../en/privacy/">Privacy</a><a href="../../en/refunds/">Refunds</a></nav>
+  </footer>
+  <script>window.SITE = { root: '../../', home: 'en/', lang: 'en', v: '1797447003', page: 'store' }; window.T = {"title": "Pomostix Store", "nav": "Store", "h1": "Pomostix Store", "lead": "Every pomo is one of a kind: its own character, birth number and certificate. Your first Base is free.", "gold": "Goldies", "silver": "Silvies", "wallet_soon": "wallet coming soon", "free_h": "Your first pomo is on us", "free_p": "Pick any available Base from the series below and take it for free. One per account.", "free_done_h": "You already have your free Base", "free_done_p": "The rest will be available to buy once payments open.", "free_guest_p": "Sign in or create an account to claim it.", "taken_n": "{n} of {t} taken", "all": "All", "free_only": "Available only", "search": "Name or number", "age": "Age", "temp": "Temperament", "talent": "Talent", "any": "any", "shown": "Showing: {n}", "nothing": "Nobody found. Try clearing the filters.", "reset": "Reset", "t_base": "Base", "t_pro": "Pro", "t_elite": "Elite", "t_exclusive": "Exclusive", "t_epic": "Epic", "t_dev": "Developer", "p_base": "$2 · first is free", "p_pro": "$5", "p_elite": "$20", "p_exclusive": "$50", "p_epic": "$99", "p_dev": "not for sale", "free_tag": "free", "owned_tag": "taken", "mine_tag": "yours", "locked_tag": "locked", "dev_note": "The original the whole series was born from. Lives with its creator.", "epic_h": "Epic", "epic_p": "The 5 rarest. Revealed once Exclusive are gone, and you pick the one you want.", "exc_lock": "Exclusive unlock once Base, Pro and Elite of this series are taken.", "birth": "Birth no.", "cid": "Collection ID", "intel": "Brain", "intel_F": "Free", "intel_B": "Base", "intel_S": "Smart", "intel_G": "Genius", "char_h": "Character", "talents": "Talents", "quirks": "Quirks", "food": "Favourite food", "drink": "Favourite drink", "allergy": "Allergy", "none": "none", "look_h": "Look", "s_talk": "Chatty", "s_social": "Social", "s_strength": "Strength", "s_stamina": "Stamina", "s_work": "Hard-working", "s_fun": "Enthusiasm", "claim": "Take it for free", "claim_login": "Sign in to take it free", "claim_q": "Take {name}? One free Base per account; you can swap it once a month.", "claim_yes": "Yes, take it", "claim_no": "Not yet", "claim_ok": "Yay! {name} lives with you now. Sign in in the app and your pomo will appear on your desk.", "to_account": "My account", "to_world": "Visit its room", "claim_taken": "Oops, someone just took this one. Pick another.", "claim_already": "You already have a free Base.", "claim_err": "Something went wrong. Please try again.", "buy_soon": "Soon · {price}", "buy_note": "Payments open very soon. For now, look around and pick a favourite.", "base_paid_note": "You already have your free Base. A second one will cost $2 once payments open.", "owned_note": "This pomo already lives with someone.", "mine_note": "This pomo is yours.", "close": "Close", "offline": "Could not reach the server: the showcase works, but claiming is paused.", "ser_MIK-S1": "Mika S1", "ser_PLM-S1": "Pelmeshki S1", "serd_MIK-S1": "Chibi girls in eared hoodies.", "serd_PLM-S1": "Kind dumplings with a sprig on top.", "cert_note": "Comes with a certificate of authenticity and a birth number.", "tr": {"Малыш": "Little one", "Подросток": "Teen", "Взрослый": "Grown-up", "Старичок": "Oldie", "Холерик": "Choleric", "Сангвиник": "Sanguine", "Флегматик": "Phlegmatic", "Меланхолик": "Melancholic", "Философ": "Philosopher", "Геймер": "Gamer", "Танцор": "Dancer", "Спортсмен": "Athlete", "Садовник": "Gardener", "Художник": "Artist", "Музыкант": "Musician", "Повар": "Cook", "Изобретатель": "Inventor", "Поэт": "Poet", "Математик": "Mathematician", "Психолог": "Psychologist"}, "free_btn": "Pick my free Base", "menu": "Album menu", "album_of": "Pomo Album", "album_intro": "Every slot is one living pomo with its own number. Available ones glow and can be taken.", "album_count": "105 stickers + 1 original", "open_album": "Open album", "close_album": "Close album", "album_end": "End of album", "album_end_p": "That is every pomo in this series. Next up: the next album.", "next_album": "Next album", "prev_page": "Previous page", "next_page": "Next page", "page_n": "p. {n} of {t}", "sold_tag": "taken", "hold_tag": "on hold", "free_of": "{n} of {t} free", "view_h": "View", "view_album": "Album", "view_full": "Whole album", "view_list": "List", "sections_h": "Sections", "legend_h": "Legend", "albums_h": "Albums", "lg_free": "available, take it", "lg_sold": "taken, already lives with someone", "lg_hold": "on hold, opens later", "lg_mine": "yours", "free_state": "available"};</script>
+  <script src="../../supabase.js?v=1797447003"></script>
+  <script src="../../store.js?v=1797447003"></script>
+</body>
+</html>
