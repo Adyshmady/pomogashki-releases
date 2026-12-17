@@ -203,10 +203,25 @@
     book.replaceChildren(spread, nav);
   }
   function turn(d) { st.page += d; renderBook(d > 0 ? 'next' : 'prev'); }
+  // открытие альбома: разворот сразу под обложкой, обложка переезжает на правую половину и перелистывается влево
   function openAlbum() {
-    const book = $('book');
-    book.classList.add('opening');
-    setTimeout(() => { book.classList.remove('opening'); st.opened[st.series] = true; st.page = 0; renderBook(); }, RM ? 0 : 650);
+    const book = $('book'), old = book.querySelector('.cover');
+    const r0 = old ? old.getBoundingClientRect() : null;
+    st.opened[st.series] = true; st.page = 0; renderBook('open');
+    if (RM || !r0 || !book.animate) return;
+    const spread = book.querySelector('.spread'), one = mobile(), rs = spread.getBoundingClientRect();
+    const tw = one ? rs.width : rs.width / 2, tl = one ? rs.left : rs.left + rs.width / 2;
+    const front = old.cloneNode(true); front.querySelectorAll('button').forEach((x) => x.remove());
+    const inner = h('div.fc-inner', {}, h('div.fc-front', {}, front), h('div.fc-back', {}));
+    const fc = h('div.flipcover', { 'data-one': one ? '1' : null, 'aria-hidden': 'true' }, inner);
+    spread.append(fc);
+    const move = fc.animate([{ transform: `translate(${r0.left - tl}px, ${r0.top - rs.top}px) scale(${r0.width / tw}, ${r0.height / rs.height})` }, { transform: 'none' }],
+      { duration: 320, easing: 'cubic-bezier(.3,.7,.3,1)' });
+    move.onfinish = () => {
+      const flip = inner.animate(one ? [{ transform: 'rotateY(0)', opacity: 1 }, { transform: 'rotateY(-100deg)', opacity: 0 }]
+        : [{ transform: 'rotateY(0)' }, { transform: 'rotateY(-180deg)' }], { duration: one ? 520 : 700, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' });
+      flip.onfinish = () => { const out = fc.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }); out.onfinish = () => fc.remove(); };
+    };
   }
   function goSeries(ser) {
     st.series = ser; localStorage.setItem('store-series', ser); st.page = 0; st.opened[ser] = false;

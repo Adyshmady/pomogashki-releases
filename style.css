@@ -927,3 +927,22 @@ div.slot { cursor: default; }
 .promo-ok { margin: 0; font-weight: 700; font-size: 14px; background: #e6fbef; border: 2px dashed #3fb37a; border-radius: 12px; padding: 6px 12px; }
 .promo-ok .link { margin: 0 0 0 6px; font-size: 13px; }
 .btn s { opacity: .6; font-weight: 600; margin-right: 2px; }
+
+/* мир: слои комнаты */
+.room-desk.desk-back .desk-it { filter: brightness(.96); }
+.room.edit .desk-it.blocked { outline-color: #d23f73; opacity: .7; }
+.e-row[data-locked] .e-chip:disabled { opacity: .45; cursor: not-allowed; }
+.e-lock { font-style: normal; font-size: 11px; font-weight: 700; background: #ffd9e7; border-radius: 99px; padding: 1px 7px; margin-left: 6px; white-space: nowrap; }
+.e-layers { margin: 0; font-size: 13px; background: #fffaf0; border: 2px dashed var(--lav); border-radius: 12px; padding: 8px 12px; }
+.e-pc { margin: 0; color: var(--muted); }
+.room[data-phase="day"] .lit, .room[data-phase="morning"] .lit { opacity: .25; }
+
+/* открытие альбома: обложка перелистывается и открывает разворот */
+.flipcover { position: absolute; top: -3px; bottom: -3px; left: 50%; width: 50%; z-index: 5; transform-origin: 0 0; perspective: 2200px; pointer-events: none; }
+.flipcover[data-one] { left: -3px; right: -3px; width: auto; }
+.fc-inner { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d; }
+.fc-front, .fc-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.fc-front .cover { max-width: none; width: 100%; height: 100%; aspect-ratio: auto; margin: 0; box-shadow: none; transform: none; transition: none; }
+.fc-back { transform: rotateY(180deg); border-radius: 26px 10px 10px 26px; border: 3px solid var(--ink); background: repeating-linear-gradient(135deg, #e6dcff 0 14px, #efe8ff 14px 28px); }
+.book[data-ser="PLM-S1"] .fc-back { background: repeating-linear-gradient(135deg, #f8dcb6 0 14px, #fbe9d0 14px 28px); }
+.spread[data-turn="open"] .page { animation: fadeP .5s ease-out; }

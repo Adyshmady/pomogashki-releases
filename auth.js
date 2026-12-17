@@ -186,7 +186,7 @@
     my: (st) => [h('h1', {}, T.m_my), st.owned.length ? h('div.my-list', {}, st.owned.map(card)) : h('p.empty', {}, T.none)],
     world: (st) => {
       const box = h('div.world');
-      const pets = st.owned.map((r) => ({ id: r.pomogashki.id || r.pomogashki.birth_id, name: r.pomogashki.name, birth_id: r.pomogashki.birth_id, skin_id: r.pomogashki.skin_id }));
+      const pets = st.owned.map((r) => ({ id: r.pomogashki.id || r.pomogashki.birth_id, name: r.pomogashki.name, birth_id: r.pomogashki.birth_id, skin_id: r.pomogashki.skin_id, tier: r.pomogashki.tier }));
       const guest = !pets.length;
       if (guest) pets.push({ id: 'guest', name: S.lang === 'en' ? 'Mika' : 'Мика', birth_id: '26-12-13-A002', skin_id: 'mika' });
       window.PomoWorld.render(box, { root: S.root, v: S.v, T, pets, guest, storeUrl: `${S.root}${S.home}store/` });
