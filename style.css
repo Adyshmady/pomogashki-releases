@@ -951,6 +951,16 @@ div.slot { cursor: default; }
 .book[data-ser="PLM-S1"] .fc-back { background: repeating-linear-gradient(135deg, #f8dcb6 0 14px, #fbe9d0 14px 28px); }
 .spread[data-turn="open"] .page { animation: fadeP .5s ease-out; }
 
+/* оплата: согласие на мгновенную доставку и баннер после Stripe */
+.waiver { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; font-size: 13px; line-height: 1.45; color: var(--ink); cursor: pointer; max-width: 460px; }
+.waiver input { width: 18px; height: 18px; flex: none; margin: 1px 0 0; accent-color: var(--pink); }
+.waiver a { color: inherit; font-weight: 700; }
+.pay-banner { position: relative; margin: 28px 0 8px; background: #fff; border: 2px solid var(--ink); border-radius: 22px; padding: 18px 22px; box-shadow: 0 6px 0 var(--lav); }
+.pay-banner b { font: 800 18px "Unbounded"; }
+.pay-banner p { margin: 6px 0 0; color: var(--muted); }
+.pay-banner .row { margin-top: 12px; }
+.pay-banner.ok { box-shadow: 0 6px 0 #7fd6b4; }
+.pay-banner.off { box-shadow: 0 6px 0 #ffd36b; }
 /* узкие телефоны: шапка закреплена, всё должно влезать в одну строку */
 @media (max-width: 520px) {
   :root { --hdr: 60px; }

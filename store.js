@@ -44,6 +44,10 @@
   const takenIn = (ser) => st.items.filter((it) => it.series === ser && it.tier !== 'dev' && statusOf(it) !== 'available').length;
   const totalIn = (ser) => st.items.filter((it) => it.series === ser && it.tier !== 'dev').length + 5; // + 5 скрытых Epic
   const salesOpen = (ser) => !!(st.seriesRows && st.seriesRows[ser] && st.seriesRows[ser].sales_open);
+  // тестовые покупки (Stripe test mode): /store/?stripe_test=1 включает кнопку, сервер пускает только тестеров
+  try { const q = new URLSearchParams(location.search).get('stripe_test'); if (q != null) q === '0' ? localStorage.removeItem('store-test') : localStorage.setItem('store-test', '1'); } catch (_) {}
+  const testBuy = (() => { try { return localStorage.getItem('store-test') === '1'; } catch (_) { return false; } })();
+  const canBuy = (ser) => salesOpen(ser) || testBuy;
   const excOpen = (ser) => !!(st.seriesRows && st.seriesRows[ser] && st.seriesRows[ser].exclusive_open);
 
   // ---------- шапка: вход / аккаунт ----------
@@ -450,9 +454,21 @@
     if (locked) return box.append(h('button.btn.primary', { type: 'button', disabled: true }, '🔒 ' + fmt(T.buy_soon, { price: T.p_exclusive })), note(T.exc_lock));
     if (it.tier !== 'base' || (st.session && st.freeClaimed)) {
       const price = it.tier === 'base' ? '$2' : T['p_' + it.tier];
-      const buy = h('button.btn.primary', { type: 'button', disabled: true }, fmt(T.buy_soon, { price }));
-      // поле промокода показываем только когда покупки открыты (series.sales_open)
-      return box.append(...[buy, salesOpen(it.series) ? promoBox(it, buy, price) : null, note(it.tier === 'base' ? T.base_paid_note : T.buy_note)].filter(Boolean));
+      if (!canBuy(it.series)) {
+        const buy = h('button.btn.primary', { type: 'button', disabled: true }, fmt(T.buy_soon, { price }));
+        return box.append(buy, note(it.tier === 'base' ? T.base_paid_note : T.buy_note));
+      }
+      // покупки открыты: промокод, согласие на мгновенную доставку, переход в Stripe Checkout
+      if (!st.session) {
+        return box.append(h('a.btn.primary', { href: `${ROOT}${S.home}login/`, onclick: () => localStorage.setItem('pomo-return', location.pathname + location.search + '#' + it.skin) }, fmt(T.buy_login, { price })), note(T.buy_login_note));
+      }
+      if (!st.online || !st.live.get(it.cid)) return box.append(h('button.btn.primary', { type: 'button', disabled: true }, fmt(T.buy, { price })), note(T.offline));
+      const buy = h('button.btn.primary', { type: 'button', disabled: true }, fmt(T.buy, { price }));
+      const agree = h('input', { type: 'checkbox', name: 'waiver', onchange: () => { buy.disabled = !agree.checked; } });
+      const legal = h('label.waiver', {}, agree, h('span', {}, T.waiver_a, h('a', { href: `${ROOT}${S.home}terms/`, target: '_blank' }, T.waiver_terms), T.waiver_b,
+        h('a', { href: `${ROOT}${S.home}refunds/`, target: '_blank' }, T.waiver_refunds), T.waiver_c));
+      buy.onclick = () => checkout(it, box, buy, agree);
+      return box.append(...[promoBox(it, buy, price, T.buy), legal, buy, testBuy && !salesOpen(it.series) ? note(T.test_note) : null, note(T.buy_secure)].filter(Boolean));
     }
     // бесплатная Base
     if (!st.session) {
@@ -472,13 +488,13 @@
   // код помним до конца визита; ссылка вида /store/?promo=START10 подставляет его сама
   try { const q = new URLSearchParams(location.search).get('promo'); if (q) sessionStorage.setItem('store-promo', q.toUpperCase()); } catch (_) {}
   const money = (n) => '$' + (Math.round(n * 100) % 100 ? Number(n).toFixed(2) : String(Math.round(n)));
-  function promoBox(it, buy, price) {
+  function promoBox(it, buy, price, tpl = T.buy_soon) {
     const box = h('div.promo');
     const msg = h('p.promo-msg', { role: 'status' });
     const showPrice = (r) => {
       buy.replaceChildren();
-      if (r && r.ok) buy.append(T.buy_soon.split('{price}')[0], h('s', {}, money(r.price)), ' ', money(r.new_price), T.buy_soon.split('{price}')[1] || '');
-      else buy.append(fmt(T.buy_soon, { price }));
+      if (r && r.ok) buy.append(tpl.split('{price}')[0], h('s', {}, money(r.price)), ' ', money(r.new_price), tpl.split('{price}')[1] || '');
+      else buy.append(fmt(tpl, { price }));
     };
     const check = async (code) => {
       code = code.trim().toUpperCase(); if (!code) return;
@@ -492,8 +508,8 @@
       const off = data.kind === 'percent' ? `−${Math.round(data.value)}%` : `−${money(data.value)}`;
       showPrice(data);
       box.replaceChildren(h('p.promo-ok', {}, '🎟 ', fmt(T.promo_ok, { code: data.code, off }), ' ',
-        h('button.link', { type: 'button', onclick: () => { sessionStorage.removeItem('store-promo'); showPrice(null); box.replaceWith(promoBox(it, buy, price)); } }, T.promo_remove)),
-        h('p.small', {}, T.promo_note));
+        h('button.link', { type: 'button', onclick: () => { sessionStorage.removeItem('store-promo'); showPrice(null); box.replaceWith(promoBox(it, buy, price, tpl)); } }, T.promo_remove)),
+        h('p.small', {}, canBuy(it.series) ? T.promo_note_open : T.promo_note));
     };
     const inp = h('input', { type: 'text', name: 'promo', placeholder: T.promo_ph, autocomplete: 'off', maxlength: 32, spellcheck: false,
       onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); check(inp.value); } } });
@@ -503,6 +519,66 @@
     const saved = sessionStorage.getItem('store-promo');
     if (saved) { open.hidden = true; form.hidden = false; inp.value = saved; check(saved); }
     return box;
+  }
+
+  // ---------- оплата: Stripe Checkout ----------
+  async function checkout(it, box, btn, agree) {
+    box.querySelectorAll('.err').forEach((e) => e.remove());
+    btn.disabled = true; btn.classList.add('busy');
+    const fail = (t) => { btn.disabled = !agree.checked; btn.classList.remove('busy'); box.append(h('p.err', { role: 'alert' }, t)); };
+    let data, error;
+    try {
+      ({ data, error } = await sb.functions.invoke('store-checkout', { body: {
+        pomogashka_id: st.live.get(it.cid).id, promo: sessionStorage.getItem('store-promo') || null,
+        lang: EN ? 'en' : 'ru', waiver: agree.checked, back: location.pathname } }));
+    } catch (e) { error = e; }
+    if (error) {
+      let code = '';
+      try { code = (await error.context.json()).error || ''; } catch (_) {}
+      if (code === 'taken') { st.live.get(it.cid).status = 'reserved'; render(); }
+      if (code.startsWith('promo_')) sessionStorage.removeItem('store-promo');
+      return fail(T['pay_' + code] || T['promo_' + code.slice(6)] || T.pay_err);
+    }
+    if (!data || !data.url) return fail(T.pay_err);
+    try { sessionStorage.setItem('store-paying', JSON.stringify({ order: data.order_id, skin: it.skin })); } catch (_) {}
+    location.href = data.url;
+  }
+
+  // вернулись из Stripe: ждём, пока вебхук выдаст помогашку
+  async function afterPay() {
+    let q; try { q = new URLSearchParams(location.search); } catch (_) { return; }
+    const paid = q.get('paid'), canceled = q.get('canceled');
+    if (!paid && !canceled) return;
+    let skin = null; try { skin = (JSON.parse(sessionStorage.getItem('store-paying') || '{}')).skin; } catch (_) {}
+    history.replaceState(null, '', location.pathname + location.hash);
+    const b = h('div.pay-banner', { role: 'status' });
+    $('free-banner').before(b);
+    if (canceled) {
+      b.classList.add('off');
+      b.append(h('b', {}, T.pay_canceled_h), h('p', {}, T.pay_canceled_p));
+      if (sb && st.session) sb.functions.invoke('store-checkout', { body: { cancel: canceled } }).then(() => loadLive()).then(() => refresh()).catch(() => {});
+      return;
+    }
+    b.append(h('b', {}, T.pay_wait_h), h('p', {}, T.pay_wait_p));
+    for (let i = 0; i < 20; i++) {
+      const { data } = sb ? await sb.from('store_orders').select('status, pomogashka_id').eq('id', paid).maybeSingle() : { data: null };
+      if (data && data.status === 'paid') {
+        st.mine.add(data.pomogashka_id);
+        for (const l of st.live.values()) if (l.id === data.pomogashka_id) l.status = 'owned';
+        refresh();
+        const it = st.items.find((x) => x.skin === skin) || st.items.find((x) => st.live.get(x.cid) && st.live.get(x.cid).id === data.pomogashka_id);
+        b.classList.add('ok');
+        b.replaceChildren(h('b', {}, '🎉 ' + (it ? fmt(T.pay_ok_h, { name: nameOf(it) }) : T.pay_ok_h0)), h('p', {}, T.pay_ok_p),
+          h('div.row', {}, h('a.btn.primary', { href: `${ROOT}${S.home}account/#/world` }, T.to_world), h('a.btn.ghost', { href: `${ROOT}${S.home}account/#/my` }, T.to_account)));
+        confetti(b);
+        try { sessionStorage.removeItem('store-paying'); sessionStorage.removeItem('store-promo'); } catch (_) {}
+        return;
+      }
+      if (data && data.status !== 'pending') break;
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+    b.classList.add('off');
+    b.replaceChildren(h('b', {}, T.pay_slow_h), h('p', {}, T.pay_slow_p));
   }
 
   async function claim(it, box, btn) {
@@ -641,7 +717,7 @@
     const [items, stories] = await Promise.all([fetch(`${ROOT}store/catalog.json${V}`).then((r) => r.json()),
       fetch(`${ROOT}store/stories.json${V}`).then((r) => r.json()).catch(() => ({})), loadLive()]);
     st.items = items; st.stories = stories || {};
-    headerAcc(); banner(); render(); cmpBar();
+    headerAcc(); banner(); render(); cmpBar(); afterPay();
     const want = decodeURIComponent(location.hash.slice(1));
     const it = want && st.items.find((x) => x.skin === want);
     if (it) { st.series = it.series; st.opened[it.series] = true; render(); openCard(it); }
