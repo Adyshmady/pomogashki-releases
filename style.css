@@ -961,6 +961,11 @@ div.slot { cursor: default; }
 .pay-banner .row { margin-top: 12px; }
 .pay-banner.ok { box-shadow: 0 6px 0 #7fd6b4; }
 .pay-banner.off { box-shadow: 0 6px 0 #ffd36b; }
+/* карточка: покупка в левой колонке под картинкой, всё на одном экране */
+.d-left .d-act { margin-top: 14px; padding-top: 12px; }
+.d-left .d-act .small { font-size: 12.5px; line-height: 1.4; margin-top: 6px; }
+.d-left .waiver { margin: 8px 0 10px; font-size: 12.5px; }
+.d-left .promo { margin-top: 0; }
 /* узкие телефоны: шапка закреплена, всё должно влезать в одну строку */
 @media (max-width: 520px) {
   :root { --hdr: 60px; }

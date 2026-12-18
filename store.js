@@ -627,7 +627,8 @@
             h('dt', {}, T.intel), h('dd', {}, T['intel_' + it.intel])),
           h('p.small.cert', {}, '✓ ', T.cert_note),
           h('div.d-tools'),
-          h('p.small.d-pos', {}, `${i + 1} / ${l.length} · ← →`)),
+          h('p.small.d-pos', {}, `${i + 1} / ${l.length} · ← →`),
+          act),
         h('div.d-right', {},
           h('span.d-tier', { 'data-tier': it.tier }, `${T['t_' + it.tier]} · ${T['ser_' + it.series]}`),
           h('h2', { id: 'dlg-name' }, nameOf(it)),
@@ -635,9 +636,8 @@
           h('p.chips', {}, h('i', {}, tr(it.age)), h('i', {}, tr(it.temp))),
           h('h3', {}, T.char_h), scales(it),
           h('dl.facts', {}, facts.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)])),
-          !EN && Object.keys(it.look).length ? h('details.look', {}, h('summary', {}, T.look_h),
-            h('dl.facts', {}, Object.entries(it.look).flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)]))) : null,
-          act)));
+          !EN && Object.keys(it.look).length ? h('details.look', { open: true }, h('summary', {}, T.look_h),
+            h('dl.facts', {}, Object.entries(it.look).flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)]))) : null)));
     action(it, act); dlgButtons(it);
     if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
