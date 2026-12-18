@@ -952,6 +952,19 @@ div.slot { cursor: default; }
 .book[data-ser="PLM-S1"] .fc-back { background: repeating-linear-gradient(135deg, #f8dcb6 0 14px, #fbe9d0 14px 28px); }
 .spread[data-turn="open"] .page { animation: fadeP .5s ease-out; }
 
+/* узкие телефоны: шапка закреплена, всё должно влезать в одну строку */
+@media (max-width: 520px) {
+  :root { --hdr: 60px; }
+  .top { padding: 12px 14px; gap: 10px; }
+  .logo { font-size: 17px; }
+  .top nav { gap: 12px; font-size: 14px; }
+  .lang { padding: 0 8px; }
+}
+@media (max-width: 380px) {
+  .logo { font-size: 15px; gap: 6px; }
+  .logo::before { width: 30px; height: 30px; }
+  .top nav { gap: 9px; }
+}
 /* оплата: согласие на мгновенную доставку и баннер после Stripe */
 .waiver { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; font-size: 13px; line-height: 1.45; color: var(--ink); cursor: pointer; max-width: 460px; }
 .waiver input { width: 18px; height: 18px; flex: none; margin: 1px 0 0; accent-color: var(--pink); }
@@ -993,16 +1006,10 @@ div.slot { cursor: default; }
 .ico.go { background: var(--ink); color: #fff; font-size: 15px; }
 .ico::after { content: attr(data-tip); position: absolute; left: 0; top: calc(100% + 8px); white-space: nowrap; background: var(--ink); color: #fff; font: 600 12.5px "Onest"; padding: 5px 9px; border-radius: 8px; opacity: 0; pointer-events: none; transform: translateY(-3px); transition: opacity .15s, transform .15s; }
 .ico:hover::after, .ico:focus-visible::after { opacity: 1; transform: none; }
-/* узкие телефоны: шапка закреплена, всё должно влезать в одну строку */
-@media (max-width: 520px) {
-  :root { --hdr: 60px; }
-  .top { padding: 12px 14px; gap: 10px; }
-  .logo { font-size: 17px; }
-  .top nav { gap: 12px; font-size: 14px; }
-  .lang { padding: 0 8px; }
-}
-@media (max-width: 380px) {
-  .logo { font-size: 15px; gap: 6px; }
-  .logo::before { width: 30px; height: 30px; }
-  .top nav { gap: 9px; }
-}
+
+/* Питомцы для Помогашек (анонс) */
+.pet-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pet-card img { background: #f6f2ff; padding: 6px 10px 0; box-sizing: border-box; }
+.pet-card figcaption span { font-size: 14px; }
+@media (max-width: 1000px) { .pet-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .pet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
