@@ -799,7 +799,8 @@ div.slot { cursor: default; }
 .tool { font: 700 14px "Onest"; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 99px; padding: 7px 14px; cursor: pointer; }
 .tool[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
 .d-tools .link { margin: 0; }
-.d-pos { margin: 10px 2px 0; }
+.d-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-right: 56px; }
+.d-pos { margin: 0; color: var(--muted); white-space: nowrap; }
 .heart { position: absolute; right: 6px; top: 4px; color: var(--pink); font-size: 16px; text-shadow: 0 0 3px #fff, 0 0 3px #fff; z-index: 1; }
 .cmpmark { position: absolute; left: 6px; top: 4px; font: 900 13px "Onest"; background: var(--ink); color: #fff; border-radius: 99px; padding: 0 6px; z-index: 1; }
 .m-fav { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -961,11 +962,37 @@ div.slot { cursor: default; }
 .pay-banner .row { margin-top: 12px; }
 .pay-banner.ok { box-shadow: 0 6px 0 #7fd6b4; }
 .pay-banner.off { box-shadow: 0 6px 0 #ffd36b; }
-/* карточка: покупка в левой колонке под картинкой, всё на одном экране */
-.d-left .d-act { margin-top: 14px; padding-top: 12px; }
-.d-left .d-act .small { font-size: 12.5px; line-height: 1.4; margin-top: 6px; }
-.d-left .waiver { margin: 8px 0 10px; font-size: 12.5px; }
-.d-left .promo { margin-top: 0; }
+/* карточка: два ряда. Сверху картинка | характер, снизу покупка | «Внешность»: линии ровно напротив друг друга */
+.d-grid { grid-template-areas: "lt rt" "la rl"; row-gap: 12px; }
+.d-grid > .d-left { grid-area: lt; } .d-grid > .d-right { grid-area: rt; }
+.d-grid > .d-act { grid-area: la; margin: 0; padding: 16px 0; border-top: 2px solid rgba(42,29,61,.14); border-bottom: 2px solid rgba(42,29,61,.14); }
+.d-grid > .look { grid-area: rl; margin: 0; }
+.d-grid > .d-act .small { font-size: 12.5px; line-height: 1.4; margin-top: 6px; }
+.d-grid > .d-act .waiver { margin: 8px 0 10px; font-size: 12.5px; }
+.d-grid > .d-act .promo { margin-top: 0; }
+.buy-row { display: flex; align-items: flex-start; gap: 10px; }
+.buy-row .promo { flex: 1 1 0; min-width: 0; margin: 0; grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+.buy-row .promo-form { max-width: none; width: auto; }
+.buy-row .promo-form input { width: 100%; }
+.buy-row .promo-form input { padding: 11px 10px; font-size: 13px; letter-spacing: .04em; }
+.buy-row .promo-form input::placeholder { text-transform: none; letter-spacing: 0; font-weight: 600; }
+.buy-row .promo-form { position: relative; }
+.buy-row .promo-form input { padding-right: 40px; }
+.promo-go { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; font-weight: 800; cursor: pointer; }
+.promo-go:hover { background: var(--ink); color: #fff; }
+.buy-row > .btn.primary { flex: 1.25 1 0; min-width: 0; padding: 13px 16px; font-size: 17px; white-space: nowrap; }
+.buy-row .promo-ok { font-size: 13px; padding: 8px 10px; }
+@media (max-width: 460px) { .buy-row { flex-direction: column; align-items: stretch; } }
+@media (max-width: 760px) { .d-grid { grid-template-areas: "lt" "rt" "rl" "la"; } }
+/* избранное и сравнение — круглые значки на картинке, подпись при наведении */
+.d-petbox { position: relative; }
+.d-petbox .d-tools { position: absolute; top: 10px; left: 10px; margin: 0; gap: 6px; flex-wrap: nowrap; z-index: 2; }
+.ico { position: relative; width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 2px solid var(--ink); background: #fff; color: var(--ink); font: 700 18px/1 "Onest"; cursor: pointer; box-shadow: 0 3px 0 rgba(42,29,61,.18); transition: transform .15s; }
+.ico:hover { transform: translateY(-1px); }
+.ico[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
+.ico.go { background: var(--ink); color: #fff; font-size: 15px; }
+.ico::after { content: attr(data-tip); position: absolute; left: 0; top: calc(100% + 8px); white-space: nowrap; background: var(--ink); color: #fff; font: 600 12.5px "Onest"; padding: 5px 9px; border-radius: 8px; opacity: 0; pointer-events: none; transform: translateY(-3px); transition: opacity .15s, transform .15s; }
+.ico:hover::after, .ico:focus-visible::after { opacity: 1; transform: none; }
 /* узкие телефоны: шапка закреплена, всё должно влезать в одну строку */
 @media (max-width: 520px) {
   :root { --hdr: 60px; }

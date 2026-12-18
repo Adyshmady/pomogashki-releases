@@ -403,10 +403,13 @@
   dlg.addEventListener('touchend', (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 70) step(dx < 0 ? 1 : -1); });
   function dlgButtons(it) {
     const box = dlg.querySelector('.d-tools'); if (!box) return;
+    // круглые значки в левом верхнем углу картинки, подпись всплывает при наведении
+    const ico = (on, glyph, tip, onclick, cls = '') => h('button.ico' + cls, { type: 'button', 'aria-pressed': on == null ? null : String(on), 'aria-label': tip, 'data-tip': tip,
+      onclick: (e) => { e.stopPropagation(); onclick(); } }, glyph);
     box.replaceChildren(...[
-      h('button.tool', { type: 'button', 'aria-pressed': String(fav.has(it.cid)), onclick: () => toggleFav(it) }, fav.has(it.cid) ? '♥ ' + T.fav_on : '♡ ' + T.fav_add),
-      h('button.tool', { type: 'button', 'aria-pressed': String(cmp.has(it.cid)), onclick: () => toggleCmp(it) }, '⇄ ', cmp.has(it.cid) ? T.cmp_on : T.cmp_add),
-      cmp.size >= 2 ? h('button.link', { type: 'button', onclick: () => openCompare() }, fmt(T.cmp_go, { n: cmp.size })) : null].filter(Boolean));
+      ico(fav.has(it.cid), fav.has(it.cid) ? '♥' : '♡', fav.has(it.cid) ? T.fav_on : T.fav_add, () => toggleFav(it)),
+      ico(cmp.has(it.cid), '⇄', cmp.has(it.cid) ? T.cmp_on : T.cmp_add, () => toggleCmp(it)),
+      cmp.size >= 2 ? ico(null, String(cmp.size), fmt(T.cmp_go, { n: cmp.size }), () => openCompare(), '.go') : null].filter(Boolean));
   }
   let liveTimers = [];
   const stopLive = () => { liveTimers.forEach(clearInterval); liveTimers = []; };
@@ -468,7 +471,9 @@
       const legal = h('label.waiver', {}, agree, h('span', {}, T.waiver_a, h('a', { href: `${ROOT}${S.home}terms/`, target: '_blank' }, T.waiver_terms), T.waiver_b,
         h('a', { href: `${ROOT}${S.home}refunds/`, target: '_blank' }, T.waiver_refunds), T.waiver_c));
       buy.onclick = () => checkout(it, box, buy, agree);
-      return box.append(...[promoBox(it, buy, price, T.buy), legal, buy, testBuy && !salesOpen(it.series) ? note(T.test_note) : null, note(T.buy_secure)].filter(Boolean));
+      // галочка сверху, ниже одной строкой: поле промокода слева, «Купить» справа
+      const buyRow = h('div.buy-row', {}, promoBox(it, buy, price, T.buy, true), buy);
+      return box.append(...[legal, buyRow, testBuy && !salesOpen(it.series) ? note(T.test_note) : null, note(T.buy_secure)].filter(Boolean));
     }
     // бесплатная Base
     if (!st.session) {
@@ -488,7 +493,7 @@
   // код помним до конца визита; ссылка вида /store/?promo=START10 подставляет его сама
   try { const q = new URLSearchParams(location.search).get('promo'); if (q) sessionStorage.setItem('store-promo', q.toUpperCase()); } catch (_) {}
   const money = (n) => '$' + (Math.round(n * 100) % 100 ? Number(n).toFixed(2) : String(Math.round(n)));
-  function promoBox(it, buy, price, tpl = T.buy_soon) {
+  function promoBox(it, buy, price, tpl = T.buy_soon, inline = false) {
     const box = h('div.promo');
     const msg = h('p.promo-msg', { role: 'status' });
     const showPrice = (r) => {
@@ -508,13 +513,17 @@
       const off = data.kind === 'percent' ? `−${Math.round(data.value)}%` : `−${money(data.value)}`;
       showPrice(data);
       box.replaceChildren(h('p.promo-ok', {}, '🎟 ', fmt(T.promo_ok, { code: data.code, off }), ' ',
-        h('button.link', { type: 'button', onclick: () => { sessionStorage.removeItem('store-promo'); showPrice(null); box.replaceWith(promoBox(it, buy, price, tpl)); } }, T.promo_remove)),
+        h('button.link', { type: 'button', onclick: () => { sessionStorage.removeItem('store-promo'); showPrice(null); box.replaceWith(promoBox(it, buy, price, tpl, inline)); } }, T.promo_remove)),
         h('p.small', {}, canBuy(it.series) ? T.promo_note_open : T.promo_note));
     };
     const inp = h('input', { type: 'text', name: 'promo', placeholder: T.promo_ph, autocomplete: 'off', maxlength: 32, spellcheck: false,
       onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); check(inp.value); } } });
-    const form = h('div.promo-form', { hidden: true }, inp, h('button.btn.ghost', { type: 'button', onclick: () => check(inp.value) }, T.promo_apply));
+    if (inline) inp.placeholder = T.promo_have;
+    const apply = inline ? h('button.promo-go', { type: 'button', 'aria-label': T.promo_apply, title: T.promo_apply, onclick: () => check(inp.value) }, '✓')
+      : h('button.btn.ghost', { type: 'button', onclick: () => check(inp.value) }, T.promo_apply);
+    const form = h('div.promo-form', { hidden: !inline }, inp, apply);
     const open = h('button.link.promo-open', { type: 'button', onclick: () => { open.hidden = true; form.hidden = false; inp.focus(); } }, '🎟 ', T.promo_have);
+    if (inline) open.hidden = true;
     box.append(open, form, msg);
     const saved = sessionStorage.getItem('store-promo');
     if (saved) { open.hidden = true; form.hidden = false; inp.value = saved; check(saved); }
@@ -622,22 +631,22 @@
       h('button.d-nav.prev', { type: 'button', 'aria-label': T.prev_pomo, onclick: () => step(-1) }, h('span.ar', { 'aria-hidden': 'true' }, '‹'), h('span.lb', {}, T.prev_pomo)),
       h('button.d-nav.next', { type: 'button', 'aria-label': T.next_pomo, onclick: () => step(1) }, h('span.lb', {}, T.next_pomo), h('span.ar', { 'aria-hidden': 'true' }, '›')),
       h('div.d-grid', { 'data-dir': dir > 0 ? 'next' : dir < 0 ? 'prev' : null },
-        h('div.d-left', {}, pet,
+        h('div.d-left', {}, h('div.d-petbox', {}, pet, h('div.d-tools')),
           h('dl.ids', {}, h('dt', {}, T.birth), h('dd', {}, it.bid), h('dt', {}, T.cid), h('dd', {}, it.cid),
             h('dt', {}, T.intel), h('dd', {}, T['intel_' + it.intel])),
-          h('p.small.cert', {}, '✓ ', T.cert_note),
-          h('div.d-tools'),
-          h('p.small.d-pos', {}, `${i + 1} / ${l.length} · ← →`),
-          act),
+          h('p.small.cert', {}, '✓ ', T.cert_note)),
         h('div.d-right', {},
-          h('span.d-tier', { 'data-tier': it.tier }, `${T['t_' + it.tier]} · ${T['ser_' + it.series]}`),
+          h('div.d-head', {}, h('span.d-tier', { 'data-tier': it.tier }, `${T['t_' + it.tier]} · ${T['ser_' + it.series]}`),
+            h('span.small.d-pos', {}, `${i + 1} / ${l.length} · ← →`)),
           h('h2', { id: 'dlg-name' }, nameOf(it)),
           title ? h('p.d-title', {}, title) : null,
           h('p.chips', {}, h('i', {}, tr(it.age)), h('i', {}, tr(it.temp))),
           h('h3', {}, T.char_h), scales(it),
-          h('dl.facts', {}, facts.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)])),
-          !EN && Object.keys(it.look).length ? h('details.look', { open: true }, h('summary', {}, T.look_h),
-            h('dl.facts', {}, Object.entries(it.look).flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)]))) : null)));
+          h('dl.facts', {}, facts.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)]))),
+        // второй ряд: покупка слева и «Внешность» справа — линии сверху и снизу на одном уровне
+        act,
+        !EN && Object.keys(it.look).length ? h('details.look', { open: true }, h('summary', {}, T.look_h),
+          h('dl.facts', {}, Object.entries(it.look).flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)]))) : null));
     action(it, act); dlgButtons(it);
     if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
