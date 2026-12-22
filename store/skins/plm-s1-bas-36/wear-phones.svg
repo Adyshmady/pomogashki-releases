@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+<path d="M 80 152 C 76 108, 112 80, 160 80 C 208 80, 244 108, 240 152" fill="none" stroke="#5a4636" stroke-width="10" stroke-linecap="round"/>
+<path d="M 80 152 C 76 108, 112 80, 160 80 C 208 80, 244 108, 240 152" fill="none" stroke="#fff8ee" stroke-width="5.5" stroke-linecap="round"/>
+<!--decor--><circle cx="116" cy="100" r="2.4" fill="#5a4636" /><circle cx="130" cy="93" r="2.4" fill="#5a4636" /><circle cx="144" cy="89" r="2.4" fill="#5a4636" /><circle cx="158" cy="87" r="2.4" fill="#5a4636" /><circle cx="172" cy="87" r="2.4" fill="#5a4636" /><circle cx="186" cy="89" r="2.4" fill="#5a4636" /><circle cx="200" cy="93" r="2.4" fill="#5a4636" /><g stroke-linecap="round" stroke-linejoin="round"><g stroke="#4c9a4a" stroke-width="4" fill="none"><path d="M 156 89 C 154 76, 152 66, 150 56" /><path d="M 161 89 L 162 52" /><path d="M 166 89 C 168 78, 172 70, 176 62" /></g></g><circle cx="205" cy="136" r="1" fill="#fff" opacity=".9" /><circle cx="209" cy="119" r="1" fill="#fff" opacity=".9" /><circle cx="180" cy="109" r="1" fill="#fff" opacity=".9" /><circle cx="149" cy="129" r="1.4" fill="#fff" opacity=".9" /><circle cx="177" cy="119" r="1.4" fill="#fff" opacity=".9" /><!--/decor--><!-- чашки -->
+<rect x="62" y="136" width="24" height="40" rx="11" fill="#fff8ee" stroke="#5a4636" stroke-width="3"/>
+<rect x="67" y="142" width="14" height="28" rx="7" fill="#8fcf7a"/>
+<rect x="234" y="136" width="24" height="40" rx="11" fill="#fff8ee" stroke="#5a4636" stroke-width="3"/>
+<rect x="239" y="142" width="14" height="28" rx="7" fill="#8fcf7a"/>
+</svg>

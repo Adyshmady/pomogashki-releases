@@ -1,0 +1,86 @@
+{
+ "MIK-S1": {
+  "ru": {
+   "genre": "Стихи",
+   "title": "Девочка в худи с ушками",
+   "read": "Читать стихи",
+   "prologue": "С чего всё началось? Однажды декабрьской ночью на экране появилась девочка в худи с кошачьими ушками. Из неё выросли 105 сестёр, у каждой свой цвет, нрав и номер. Её история записана стихами в конце альбома.",
+   "pages": [
+    [
+     "Был декабрь, и снег летел,\nГород спал, затих весь дом.\nТолько кто-то не хотел\nСпать за письменным столом.",
+     "Кто-то вывел: нос, глаза,\nЧёлку, щёки, два ушка —\nИ шепнул: «Ну, егоза,\nОживай-ка хоть слегка».",
+     "Пискнул файл, моргнул экран,\nКапюшон зашевелился,\nПотянулась — тарарам! —\nКто-то за столом явился.",
+     "«Мика я!» — и ну стучать\nЛапками по кнопкам в лад:\nТы нажмёшь — она опять,\nСлово в слово, всё подряд."
+    ],
+    [
+     "Мышку двинешь — тут как тут,\nТы зевнёшь — и та зевнёт,\nА когда дела идут,\nСкажет: «Ух, какой полёт!»",
+     "Так сидели до зари,\nЧай остыл, и снег прошёл.\n«Слушай, Мика, посмотри,\nКак с тобою хорошо!",
+     "Нарисую я сестёр —\nСто и пять, одна к одной:\nКаждой — цвет, и нрав, и взор,\nА начало — ты, со мной».",
+     "Вот зачем в начале — «ноль»:\nНомер раньше всех других.\nМика — первая. Изволь\nПовстречать сестёр своих!"
+    ]
+   ]
+  },
+  "en": {
+   "genre": "Poem",
+   "title": "The Girl in the Cat-Ear Hoodie",
+   "read": "Read the poem",
+   "prologue": "How did it all begin? One December night a girl in a cat-ear hoodie appeared on a screen. 105 sisters grew from her, each with her own colours, mood and number. Her story is told in verse at the end of the album.",
+   "pages": [
+    [
+     "December snow was falling deep,\nThe town was dark, the house was still,\nBut someone wasn't yet asleep —\nA desk lamp glowing on the sill.",
+     "They drew a face, a fringe of hair,\nA hood with two small kitty ears,\nAnd whispered to the empty air:\n\"Wake up a little, Mika dear.\"",
+     "A file went beep, the screen went bright,\nThe hood began to stretch and yawn,\nAnd at the desk, in pale moonlight,\nSat someone new, from pixels drawn.",
+     "\"I'm Mika!\" Tap-tap, off she goes,\nHer paws on keys in perfect time:\nYou type a word, and so she does,\nEach letter, every single line."
+    ],
+    [
+     "You move the mouse: she's right on cue.\nYou yawn: she yawns a sleepy yawn.\nAnd when the work goes well for you,\nShe cheers, \"Look at you! Carry on!\"",
+     "They sat together until light,\nThe tea went cold, the snow was through.\n\"You know,\" they said, \"this feels so right.\nI'll draw a hundred sisters too.",
+     "A hundred five, and none the same:\nNew hoodie colours, moods and ways,\nEach with a number and a name,\nBut you'll be first for all the days.\"",
+     "That's why she's number zero here,\nBefore the rest, before the queue:\nMika came first. And now, my dear,\nHer sisters wait to meet with you."
+    ]
+   ]
+  }
+ },
+ "PLM-S1": {
+  "ru": {
+   "genre": "Сказка",
+   "title": "Как Пельмешек укатился в компьютер",
+   "read": "Читать сказку",
+   "prologue": "Самый первый номер в Книге Помогашек. Маленький пельмешек с веточкой укропа укатился с кухонной доски прямо на рабочий стол и стал помогать. Из того же теста потом слепили ещё 105, у каждого своя начинка. Сказка о нём в конце альбома.",
+   "pages": [
+    [
+     "Жила-была на одной кухне большая деревянная доска. По воскресеньям на ней лепили пельмени: сто штук, а то и больше, ровненьких, как близнецы.",
+     "Однажды в декабре, поздно вечером, на доске остался последний кусочек теста: маленький, круглый и очень упрямый. Начинки на него не хватило. «Ну и пусть, — подумал кусочек. — Зато я сам себе начинка». Сверху на него упала веточка укропа, да так и осталась, как хохолок.",
+     "Все пельмени отправились в морозилку, а Пельмешек — нет. Он скатился с доски, прокатился по столу, переждал за бутылкой с водой и выглянул. На соседнем столе светился экран, и кто-то за ним всё ещё работал, хотя все давно спали.",
+     "«Одному работать скучно, — решил Пельмешек. — Пойду помогу». Он прыгнул на коврик для мышки, зелёный, как его укроп, и тихонько забрался в уголок экрана."
+    ],
+    [
+     "С тех пор он там и живёт. Ты печатаешь, и Пельмешек стучит лапками. Ты устал, и он зевает и напоминает попить воды. А когда работа спорится, он так радуется, что укроп на макушке подпрыгивает.",
+     "В Книгу Помогашек его записали самым первым: день рождения 13 декабря, номер A001. А потом Создатель подумал: «Если из одного кусочка теста вышел такой друг, сколько же их может быть?» И слепил ещё сто пять пельмешков. Тесто у всех одно, а начинка, то есть характер, у каждого своя: кто соня, кто болтун, кто художник, кто математик.",
+     "Только деревянная доска, укроп и зелёный коврик достались одному. Потому он и Developer, номер ноль, тот, с кого всё началось.",
+     "Тут и сказке конец. А дальше ваша очередь: вдруг среди ста пяти пельмешков есть ваш?"
+    ]
+   ]
+  },
+  "en": {
+   "genre": "Fairy tale",
+   "title": "How Pelmeshek Rolled into the Computer",
+   "read": "Read the tale",
+   "prologue": "The very first number in the Pomo Book. A little dumpling with a sprig of dill rolled off a kitchen board straight onto a desk and started helping. 105 more were made from the same dough, each with a filling of its own. His fairy tale is at the end of the album.",
+   "pages": [
+    [
+     "Once upon a time, in a kitchen, there lived a big wooden board. Every Sunday dumplings were made on it: a hundred or more, as alike as twins.",
+     "One December evening, a last little piece of dough was left on the board: small, round and very stubborn. There wasn't enough filling for it. \"Never mind,\" thought the little piece. \"I'll be my own filling.\" A sprig of dill fell on top of it and stayed there like a little tuft.",
+     "All the dumplings went into the freezer, but Pelmeshek did not. He rolled off the board, rolled across the table, hid behind a water bottle and peeked out. On the next desk a screen was glowing, and someone was still working there, long after everyone else had gone to bed.",
+     "\"Working alone is boring,\" Pelmeshek decided. \"I'll go and help.\" He hopped onto the mouse pad, green just like his dill, and quietly climbed into the corner of the screen."
+    ],
+    [
+     "He has lived there ever since. You type, and Pelmeshek taps his paws. You get tired, and he yawns and reminds you to drink some water. And when work goes well, he's so happy that the dill on his head bounces.",
+     "He was the very first entry in the Pomo Book: born on 13 December, number A001. Then the Creator thought: \"If one little piece of dough made such a good friend, how many more could there be?\" And made a hundred and five more dumplings. The dough is the same for all, but the filling, that is the character, is different in each: one is sleepy, one is chatty, one is an artist, one a mathematician.",
+     "But only one got the wooden board, the dill and the green mouse pad. That's why he is the Developer, number zero, the one it all began with.",
+     "And that's the end of the tale. Now it's your turn: what if one of those hundred and five dumplings is yours?"
+    ]
+   ]
+  }
+ }
+}

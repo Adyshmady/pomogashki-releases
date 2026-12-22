@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+<path d="M 80 152 C 76 108, 112 80, 160 80 C 208 80, 244 108, 240 152" fill="none" stroke="#5a4636" stroke-width="10" stroke-linecap="round"/>
+<path d="M 80 152 C 76 108, 112 80, 160 80 C 208 80, 244 108, 240 152" fill="none" stroke="#fff8ee" stroke-width="5.5" stroke-linecap="round"/>
+<!--decor--><circle cx="116" cy="100" r="2.4" fill="#5a4636" /><circle cx="130" cy="93" r="2.4" fill="#5a4636" /><circle cx="144" cy="89" r="2.4" fill="#5a4636" /><circle cx="158" cy="87" r="2.4" fill="#5a4636" /><circle cx="172" cy="87" r="2.4" fill="#5a4636" /><circle cx="186" cy="89" r="2.4" fill="#5a4636" /><circle cx="200" cy="93" r="2.4" fill="#5a4636" /><g stroke-linecap="round" stroke-linejoin="round"><path d="M 160 89 C 160 78, 161 70, 162 64" stroke="#3f8f3a" stroke-width="3" fill="none" /><g fill="#5bb04f" stroke="#3a7a34" stroke-width="1.5"><circle cx="155" cy="62" r="6" /><circle cx="168" cy="60" r="6" /><circle cx="162" cy="53" r="6" /></g></g><circle cx="145" cy="137" r="1.8" fill="#fff" opacity=".9" /><circle cx="204" cy="122" r="1" fill="#fff" opacity=".9" /><circle cx="126" cy="120" r="1" fill="#fff" opacity=".9" /><circle cx="169" cy="116" r="1.4" fill="#fff" opacity=".9" /><circle cx="113" cy="106" r="1.4" fill="#fff" opacity=".9" /><circle cx="215" cy="105" r="1.4" fill="#fff" opacity=".9" /><circle cx="150" cy="125" r="1" fill="#fff" opacity=".9" /><circle cx="215" cy="130" r="1.8" fill="#fff" opacity=".9" /><circle cx="113" cy="139" r="1.8" fill="#fff" opacity=".9" /><!--/decor--><!-- чашки -->
+<rect x="62" y="136" width="24" height="40" rx="11" fill="#fff8ee" stroke="#5a4636" stroke-width="3"/>
+<rect x="67" y="142" width="14" height="28" rx="7" fill="#8fcf7a"/>
+<rect x="234" y="136" width="24" height="40" rx="11" fill="#fff8ee" stroke="#5a4636" stroke-width="3"/>
+<rect x="239" y="142" width="14" height="28" rx="7" fill="#8fcf7a"/>
+</svg>

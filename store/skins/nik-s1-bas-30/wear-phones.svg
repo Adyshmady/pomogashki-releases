@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+<!-- дужка лежит на капюшоне между ушками -->
+<path d="M 100 112 C 98 62, 130 40, 170 40 C 210 40, 242 62, 240 112" fill="none" stroke="#3b2a3f" stroke-width="10" stroke-linecap="round"/>
+<path d="M 100 112 C 98 62, 130 40, 170 40 C 210 40, 242 62, 240 112" fill="none" stroke="#f2f0f7" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M 140 46 q 30 -9 60 0" fill="none" stroke="#ff8fb8" stroke-width="3" stroke-linecap="round"/>
+<!--decor--><g transform="translate(214 101)" fill="#ff6b6b" stroke="#3b2a3f" stroke-width="1.5" stroke-linejoin="round"><ellipse cx="0" cy="3" rx="6" ry="5" /><circle cx="-6" cy="-4" r="2.6" /><circle cx="-2" cy="-7.5" r="2.6" /><circle cx="2.5" cy="-7.5" r="2.6" /><circle cx="6.5" cy="-4" r="2.6" /></g>
+
+
+<!--/decor--><!-- чашки на боках капюшона -->
+<rect x="84" y="98" width="22" height="38" rx="10" fill="#f2f0f7" stroke="#3b2a3f" stroke-width="3"/>
+<rect x="89" y="104" width="12" height="26" rx="6" fill="#ff8fb8"/>
+<rect x="234" y="98" width="22" height="38" rx="10" fill="#f2f0f7" stroke="#3b2a3f" stroke-width="3"/>
+<rect x="239" y="104" width="12" height="26" rx="6" fill="#ff8fb8"/>
+</svg>

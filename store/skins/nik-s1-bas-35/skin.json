@@ -1,0 +1,81 @@
+{
+  "id": "nik-s1-bas-35",
+  "name": "Сиши",
+  "name_en": "Sishi",
+  "names": {
+    "ru": "Сиши",
+    "en": "Sishi"
+  },
+  "author": "POMOGASHKI",
+  "version": "1.0.0",
+  "canvas": [
+    320,
+    240
+  ],
+  "mouseHand": "left",
+  "mouseArea": {
+    "w": 40,
+    "h": 4
+  },
+  "eyeLook": 3,
+  "anchors": {
+    "keyboard": [
+      222,
+      172
+    ],
+    "mouse": [
+      74,
+      186
+    ],
+    "head": [
+      170,
+      70
+    ],
+    "sweat": [
+      232,
+      112
+    ],
+    "drink": [
+      25,
+      100
+    ],
+    "forehead": [
+      168,
+      84
+    ],
+    "mouth": [
+      166,
+      140
+    ]
+  },
+  "gender": "m",
+  "species": "dog",
+  "layers": {
+    "body": "body.svg",
+    "eyesOpen": "eyes-open.svg",
+    "eyesClosed": "eyes-closed.svg",
+    "mouthHappy": "mouth-happy.svg",
+    "desk": "desk.svg",
+    "mouse": "mouse.svg",
+    "pawLeftUp": "paw-left-up.svg",
+    "pawLeftDown": "paw-left-down.svg",
+    "pawRightUp": "paw-right-up.svg",
+    "pawRightDown": "paw-right-down.svg",
+    "pawMouse": "paw-mouse.svg",
+    "drink": "cup.svg",
+    "eyesSparkle": "eyes-sparkle.svg",
+    "eyesChill": "eyes-chill.svg",
+    "mouthSmile": "mouth-smile.svg",
+    "mouthOpen": "mouth-open.svg",
+    "mouthGrin": "mouth-grin.svg",
+    "wearPhones": "wear-phones.svg",
+    "wearBand": "wear-band.svg"
+  },
+  "rev": 5,
+  "headBox": {
+    "cx": 170,
+    "top": 44,
+    "w": 148,
+    "side": 0
+  }
+}

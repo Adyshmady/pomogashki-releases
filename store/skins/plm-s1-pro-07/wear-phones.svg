@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+<path d="M 80 152 C 76 108, 112 80, 160 80 C 208 80, 244 108, 240 152" fill="none" stroke="#5a4636" stroke-width="10" stroke-linecap="round"/>
+<path d="M 80 152 C 76 108, 112 80, 160 80 C 208 80, 244 108, 240 152" fill="none" stroke="#fff8ee" stroke-width="5.5" stroke-linecap="round"/>
+<!--decor--><circle cx="116" cy="100" r="2.4" fill="#3f5136" /><circle cx="130" cy="93" r="2.4" fill="#3f5136" /><circle cx="144" cy="89" r="2.4" fill="#3f5136" /><circle cx="158" cy="87" r="2.4" fill="#3f5136" /><circle cx="172" cy="87" r="2.4" fill="#3f5136" /><circle cx="186" cy="89" r="2.4" fill="#3f5136" /><circle cx="200" cy="93" r="2.4" fill="#3f5136" /><path d="M 120 100 C 124 64, 196 64, 200 100 Z" fill="#ff7aa8" stroke="#3f5136" stroke-width="3" stroke-linejoin="round" /><path d="M 194 98 C 212 92, 234 96, 236 102 C 222 106, 204 104, 194 102 Z" fill="#ff7aa8" stroke="#3f5136" stroke-width="3" stroke-linejoin="round" /><circle cx="160" cy="70" r="4" fill="#3f5136" /><path d="M 160 72 L 160 98" stroke="#3f5136" stroke-width="1.5" opacity=".4" /><!--/decor--><!-- чашки -->
+<rect x="62" y="136" width="24" height="40" rx="11" fill="#fff8ee" stroke="#5a4636" stroke-width="3"/>
+<rect x="67" y="142" width="14" height="28" rx="7" fill="#8fcf7a"/>
+<rect x="234" y="136" width="24" height="40" rx="11" fill="#fff8ee" stroke="#5a4636" stroke-width="3"/>
+<rect x="239" y="142" width="14" height="28" rx="7" fill="#8fcf7a"/>
+</svg>

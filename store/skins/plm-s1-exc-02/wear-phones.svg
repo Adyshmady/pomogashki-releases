@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+<path d="M 80 152 C 76 108, 112 80, 160 80 C 208 80, 244 108, 240 152" fill="none" stroke="#5a4636" stroke-width="10" stroke-linecap="round"/>
+<path d="M 80 152 C 76 108, 112 80, 160 80 C 208 80, 244 108, 240 152" fill="none" stroke="#fff8ee" stroke-width="5.5" stroke-linecap="round"/>
+<!--decor--><circle cx="116" cy="100" r="2.4" fill="#34465a" /><circle cx="130" cy="93" r="2.4" fill="#34465a" /><circle cx="144" cy="89" r="2.4" fill="#34465a" /><circle cx="158" cy="87" r="2.4" fill="#34465a" /><circle cx="172" cy="87" r="2.4" fill="#34465a" /><circle cx="186" cy="89" r="2.4" fill="#34465a" /><circle cx="200" cy="93" r="2.4" fill="#34465a" /><circle cx="215" cy="137" r="1.5" fill="#3a2a22" opacity=".7" /><circle cx="134" cy="123" r="1.5" fill="#3a2a22" opacity=".7" /><circle cx="191" cy="107" r="1.5" fill="#3a2a22" opacity=".7" /><circle cx="208" cy="104" r="1.5" fill="#3a2a22" opacity=".7" /><circle cx="130" cy="123" r="1.5" fill="#3a2a22" opacity=".7" /><path d="M 130 98 L 128 68 L 144 82 L 160 60 L 176 82 L 192 68 L 190 98 Z" fill="#ffd54a" stroke="#a8842a" stroke-width="3" stroke-linejoin="round" /><circle cx="160" cy="86" r="5" fill="#e0453a" /><circle cx="141" cy="90" r="3.5" fill="#5aa9e6" /><circle cx="179" cy="90" r="3.5" fill="#7cd36b" /><!--/decor--><!-- чашки -->
+<rect x="62" y="136" width="24" height="40" rx="11" fill="#fff8ee" stroke="#5a4636" stroke-width="3"/>
+<rect x="67" y="142" width="14" height="28" rx="7" fill="#8fcf7a"/>
+<rect x="234" y="136" width="24" height="40" rx="11" fill="#fff8ee" stroke="#5a4636" stroke-width="3"/>
+<rect x="239" y="142" width="14" height="28" rx="7" fill="#8fcf7a"/>
+</svg>
