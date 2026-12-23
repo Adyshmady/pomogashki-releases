@@ -1226,3 +1226,50 @@ div.slot { cursor: default; }
 }
 @media (prefers-reduced-motion: reduce) { .pt-track { transition: none; } .pt-peek .pe-bob { animation: none !important; } }
 .pt-how { margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink); opacity: .8; }
+
+/* ---------- анонс поколения: лист альбома, на нём герои-наклейки ---------- */
+.gen-sheet { position: relative; border: 2px solid var(--ink); border-radius: 28px; padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 48px) clamp(20px, 3vw, 34px);
+  background: radial-gradient(circle, rgba(42,29,61,.13) 1.3px, transparent 1.6px) 0 0 / 22px 22px, var(--cream); box-shadow: 0 8px 0 var(--pink); }
+.gen-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px clamp(24px, 5vw, 64px); align-items: center; }
+.gen-head h2 { margin: 0; line-height: 1.12; max-width: none; }
+.gen-num { display: block; font-size: clamp(34px, 5.4vw, 62px); font-weight: 900; line-height: 1.02; margin-bottom: 6px; }
+.gen-head p { margin: 0; max-width: 52ch; }
+.gen-heroes { list-style: none; margin: clamp(20px, 3vw, 32px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2.4vw, 28px); }
+.gen-hero { display: grid; justify-items: center; gap: 12px; }
+.gen-hero b { font: 700 clamp(14px, 1.8vw, 20px)/1 "Unbounded"; }
+.gen-art { position: relative; width: 100%; aspect-ratio: 4 / 3; transition: transform .25s;
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 3px 3px rgba(42,29,61,.28)); }
+.gen-hero:nth-child(1) .gen-art { transform: rotate(-2.5deg); }
+.gen-hero:nth-child(3) .gen-art { transform: rotate(2.5deg); }
+.gen-hero:hover .gen-art { transform: translateY(-6px); }
+.gen-art img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gen-art .g-eyes-closed, .gen-art .g-paw-left-down, .gen-art .g-paw-right-down { opacity: 0; }
+.gen-steps { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.gen-steps li { display: grid; }
+.gen-steps a, .gen-steps .next { position: relative; display: grid; align-content: start; gap: 4px; padding: 16px 20px; border: 2px solid var(--ink); border-radius: 20px; background: #fff; text-decoration: none; }
+.gen-steps a:hover { box-shadow: 0 4px 0 var(--pink); }
+.gen-steps .next { background: transparent; border-style: dashed; }
+.gen-steps b { font: 700 18px/1.25 "Unbounded"; }
+.gen-steps span { font-size: 15px; line-height: 1.45; color: var(--muted); }
+.gen-pets { position: absolute; right: 16px; bottom: calc(100% - 13px); display: flex; pointer-events: none; }
+.gen-pets img { width: 46px; height: 47px; }
+@media (max-width: 860px) {
+  .gen-head { grid-template-columns: minmax(0, 1fr); }
+  .gen-steps { grid-template-columns: minmax(0, 1fr); }
+  .gen-pets { bottom: auto; top: 10px; }
+  .gen-pets img { width: 30px; height: 31px; }
+}
+@media (max-width: 520px) { /* на телефоне герои крупнее: Мика и Нико рядом, Пельмешек под ними */
+  .gen-heroes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  .gen-hero:nth-child(2) { order: 3; grid-column: 1 / -1; width: 62%; justify-self: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gen-art .g-eyes-closed { animation: gen-on 4.6s steps(1) infinite; }
+  .gen-art .g-eyes-open { animation: gen-off 4.6s steps(1) infinite; }
+  .gen-hero:nth-child(2) .gen-art img { animation-delay: -1.7s; }
+  .gen-hero:nth-child(3) .gen-art img { animation-delay: -3.1s; }
+}
+@keyframes gen-on { 0%, 100% { opacity: 0; } 95% { opacity: 1; } 98.5% { opacity: 0; } }
+@keyframes gen-off { 0%, 100% { opacity: 1; } 95% { opacity: 0; } 98.5% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .gen-art { transition: none; } }
+.pets h2 { max-width: none; line-height: 1.2; }
