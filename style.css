@@ -322,13 +322,14 @@ footer b { color: var(--ink); font-family: "Unbounded"; }
 /* мини-герои выглядывают из-за вкладок и просятся: «выбери меня!» */
 .series-nav { margin-top: 84px; }
 .stab[data-hero] { position: relative; }
-.peek { position: absolute; left: 50%; bottom: 100%; width: 92px; height: 50px; margin-left: -46px; overflow: hidden; pointer-events: none; }
+.peek { position: absolute; left: 50%; bottom: calc(100% + 2px); width: 92px; height: 50px; margin-left: -46px; overflow: hidden; pointer-events: none; }
 .peek .head { position: absolute; left: 0; top: 2px; width: 92px; height: 69px; transition: transform .3s; }
 .peek .head img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .peek-paw { position: absolute; bottom: calc(100% - 7px); width: 15px; height: 11px; border: 2px solid var(--ink); border-radius: 50% 50% 45% 45%; pointer-events: none; z-index: 1; }
 .peek-paw.l { left: calc(50% - 24px); } .peek-paw.r { left: calc(50% + 8px); }
 .stab[data-hero="mika"] .peek-paw { background: #ffd0df; }
-.stab[data-hero="pelmeshek"] .peek-paw { background: #fff4e0; }
+.stab[data-hero="pelmeshek"] .peek-paw { background: #ffe6b8; }
+.stab[data-hero="niko"] .peek-paw { background: #ffe6d8; }
 .stab[aria-selected="true"] .head { transform: translateY(5px); }
 .stab[aria-selected="false"] .head { animation: plead .9s ease-in-out infinite; }
 .stab[aria-selected="false"] .peek-paw { animation: tap .45s ease-in-out infinite alternate; }
