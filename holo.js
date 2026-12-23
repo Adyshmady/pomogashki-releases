@@ -16,6 +16,9 @@ uniform vec2 tilt;       // наклон, -1..1
 uniform float px;        // размер пикселя в координатах печати
 uniform sampler2D logo;  // цветной логотип
 uniform sampler2D marks; // r: галочка, g: надпись по кругу, b: лапка
+uniform sampler2D secret; // мелкие детали
+uniform float teeth;     // число зубчиков
+uniform float grain;     // зерно фольги; в письмах выключено, чтобы GIF был лёгким
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 // радуга дифракционной решётки: один проход спектра, по краям серебро
@@ -36,7 +39,7 @@ vec4 pic(sampler2D t, vec2 p){
 }
 void main(){
   float r = length(q), a = atan(q.y, q.x);
-  float edge = .965 + .022 * cos(a * 40.);
+  float edge = .965 + .022 * cos(a * teeth);
   float shape = 1. - smoothstep(edge - px, edge + px, r);
   if (shape <= 0.) { gl_FragColor = vec4(0.); return; }
 
@@ -66,6 +69,9 @@ void main(){
   float word = pic(marks, q).g; // ободок неподвижен: от него видно, как едут остальные слои
   col = mix(col, vec3(.17, .12, .25), word * .88);
 
+  vec4 sc = pic(secret, q);
+  col = mix(col, vec3(.17, .12, .25), max(sc.g * .55, sc.b * .8));
+
   // три картинки живут на разной глубине и сменяются полосками, как на переливной открытке
   float strip = .09 * sin(q.x * 70.);
   float right = smoothstep(.42, .56, tilt.x + strip), left = smoothstep(.42, .56, -tilt.x + strip);
@@ -88,12 +94,13 @@ void main(){
   float ck = max(mk.r * right, mk.b * left);
   col *= 1. - .34 * max(ms.r * right, ms.b * left) * (1. - rim);
   col = mix(col, col * .5 + spectrum(dot(q, vec2(.5, .8)) - tilt.y + .1) * .7, .45 * swap * (1. - rim));
+  col = mix(col, vec3(.17, .12, .25), pic(secret, q + tilt * .06).r * right * .42);
   col = mix(col, vec3(.17, .12, .25), ck);
 
   // блик от лампы и зерно фольги
   float glare = exp(-pow((dot(q, normalize(vec2(.8, .6))) - tilt.x * 1.1 - tilt.y * .8 + .55) / .13, 2.));
   col += glare * .3;
-  col += (hash(floor(q / .012)) - .5) * .05;
+  col += (hash(floor(q / .012)) - .5) * .05 * grain;
   float rimLine = smoothstep(edge - .03 - px, edge - .03 + px, r);
   col = mix(col, vec3(.17, .12, .25), rimLine);
   gl_FragColor = vec4(clamp(col, 0., 1.), 1.) * shape;
@@ -130,6 +137,27 @@ void main(){
     return c;
   }
 
+  // мелкие детали: r — под галочкой, g — микротекст, b — по кругу
+  function secretCanvas(text, dial, time) {
+    const c = document.createElement('canvas'); c.width = c.height = TEX;
+    const g = c.getContext('2d'), m = TEX / 2, M = window.PomoMarks;
+    g.fillStyle = '#000'; g.fillRect(0, 0, TEX, TEX);
+    g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+    const draw = (list, color) => list.forEach(([x0, y0, x1, y1, w]) => {
+      g.strokeStyle = color; g.lineWidth = w * m;
+      g.beginPath(); g.moveTo(m + x0 * m, m - y0 * m); g.lineTo(m + x1 * m + 0.01, m - y1 * m); g.stroke();
+    });
+    if (M) { draw(M.dial(dial), '#00f'); draw(M.hands(time), '#f00'); }
+    const R = m * 0.727, word = text.replace(/\s/g, ''), n = Math.floor(Math.PI * 2 * R / (word.length * 12)), chars = [...word.repeat(n)];
+    g.fillStyle = '#0f0'; g.font = '800 13px "Onest", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const wrong = Math.round(chars.length * 0.62);
+    chars.forEach((ch, i) => {
+      const a = -Math.PI / 2 + i / chars.length * Math.PI * 2;
+      g.save(); g.translate(m + Math.cos(a) * R, m + Math.sin(a) * R); g.rotate(a + Math.PI / 2 + (i === wrong ? Math.PI : 0)); g.fillText(ch, 0, 0); g.restore();
+    });
+    return c;
+  }
+
   function logoCanvas(img) {
     const c = document.createElement('canvas'); c.width = c.height = TEX;
     c.getContext('2d').drawImage(img, 0, 0, TEX, TEX);
@@ -152,7 +180,7 @@ void main(){
     const loc = gl.getAttribLocation(prog, 'p');
     gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-    [['logo', logoCanvas(img)], ['marks', marksCanvas(el.dataset.text || '')]].forEach(([name, src], i) => {
+    [['logo', logoCanvas(img)], ['marks', marksCanvas(el.dataset.text || '')], ['secret', secretCanvas(el.dataset.text || '', el.dataset.dial, el.dataset.time)]].forEach(([name, src], i) => {
       gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
       gl.generateMipmap(gl.TEXTURE_2D);
@@ -161,6 +189,8 @@ void main(){
       gl.uniform1i(gl.getUniformLocation(prog, name), i);
     });
     const uTilt = gl.getUniformLocation(prog, 'tilt'), uPx = gl.getUniformLocation(prog, 'px');
+    gl.uniform1f(gl.getUniformLocation(prog, 'teeth'), Number(el.dataset.teeth) || 40);
+    gl.uniform1f(gl.getUniformLocation(prog, 'grain'), 'still' in el.dataset ? 0 : 1);
 
     let x = 0, y = 0, tx = 0, ty = 0, raf = 0, held = false, last = 0;
     function draw() {
@@ -170,6 +200,12 @@ void main(){
       gl.uniform2f(uTilt, x, y); gl.uniform1f(uPx, 2 / size);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (!RM) cv.style.transform = `perspective(520px) rotateY(${(x * 20).toFixed(2)}deg) rotateX(${(y * 20).toFixed(2)}deg)`;
+    }
+    // data-still: кадрами управляет сборщик GIF для писем (tools/mail/holo-gif.py)
+    if ('still' in el.dataset) {
+      el.append(cv); el.classList.add('on');
+      el.holoDraw = (nx, ny) => { x = nx; y = ny; draw(); return cv; };
+      return;
     }
     // рисуем, только пока наклон меняется: в покое видеокарта свободна
     function tick(now) {
@@ -212,13 +248,14 @@ void main(){
     draw(); rest();
   }
 
-  const list = [...document.querySelectorAll('.holo')];
-  if (!list.length) return;
   const start = (el) => {
     const img = new Image();
-    img.onload = () => Promise.resolve(document.fonts && document.fonts.load('900 40px "Unbounded"', el.dataset.text)).catch(() => {}).then(() => build(el, img));
+    img.onload = () => Promise.all(document.fonts ? ['900 40px "Unbounded"', '800 13px "Onest"'].map((f) => document.fonts.load(f, el.dataset.text)) : []).catch(() => {}).then(() => build(el, img));
     img.src = `${ROOT}logo.svg${V}`;
   };
+  window.PomoHolo = { start }; // для голограмм, которые появляются на странице позже
+  const list = [...document.querySelectorAll('.holo')];
+  if (!list.length) return;
   if (!('IntersectionObserver' in window)) return list.forEach(start);
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); start(e.target); } }), { rootMargin: '400px' });
   list.forEach((el) => io.observe(el));

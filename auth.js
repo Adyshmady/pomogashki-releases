@@ -287,7 +287,6 @@
     h('h2', {}, T.inst_title),
     h('ol', {}, h('li', {}, T.inst_1), h('li', {}, T.inst_2), h('li', {}, T.inst_3.replace('{name}', st.owned[0].pomogashki.name))),
     h('a.btn.primary', { href: T.inst_dl_url }, T.inst_btn)) : '');
-  const soonBox = (text, cta) => h('div.soon-box', {}, h('span.tag', {}, T.soon), h('p', {}, text), cta || null);
 
   const VIEWS = {
     // вход в приложении: приложение открывает /account/#/link/КОД, человек подтверждает
@@ -342,9 +341,23 @@
       return [box];
     },
     store: () => [h('h1', {}, T.m_store), h('div.panel.hl', {}, h('p', {}, T.store_p), h('a.btn.primary', { href: `${S.root}${S.home}store/` }, T.store_go))],
-    certs: (st) => [h('h1', {}, T.m_certs), soonBox(T.certs_p),
-      st.owned.length ? h('ul.cert-list', {}, st.owned.map((r) => h('li', {}, h('b', {}, r.pomogashki.name),
-        h('span', {}, r.pomogashki.birth_id), h('span', {}, r.pomogashki.collection_id || '—'), h('small', {}, T.cert_pending)))) : null],
+    certs: (st) => {
+      const list = h('div', {}, h('p.small', {}, T.loading));
+      sb.rpc('my_certificates').then(({ data, error }) => {
+        if (error) return list.replaceChildren(h('p.empty', {}, T.err_generic));
+        const rows = data.map((c) => [c, st.owned.find((r) => r.pomogashki.id === c.pomogashka_id)]).filter(([, r]) => r);
+        list.replaceChildren(h('ul.cert-list', {}, rows.map(([c, { pomogashki: p }]) => {
+          const mail = h('button.link', { type: 'button', onclick: async () => {
+            mail.disabled = true;
+            const { data: ok } = await sb.rpc('cert_resend', { p_code: c.code });
+            mail.replaceWith(h('small', { role: 'status' }, ok === 'ok' ? T.cert_sent : ok === 'wait' ? T.cert_wait : T.err_generic));
+          } }, T.cert_mail);
+          return h('li', {}, h('b', {}, p.name), h('span', {}, p.birth_id), h('span', {}, p.collection_id || '—'),
+            h('div.cert-act', {}, h('code', {}, c.code), h('a', { href: `${S.root}${S.home}verify/#${c.code}` }, T.cert_open), mail));
+        })));
+      });
+      return [h('h1', {}, T.m_certs), h('p', {}, T.certs_p), list];
+    },
     devices: (st) => {
       const devs = h('ul.devs');
       const render = () => {
@@ -440,11 +453,26 @@
 
   // ---------- старт ----------
   let recovery = /type=recovery/.test(HASH);
-  const confirmed = /type=(signup|email)/.test(HASH);
+  let confirmed = /type=(signup|email)/.test(HASH);
+  // ссылка из нашего письма: #/confirm/<тип>/<token_hash> (supabase/functions/mailer/mail.js)
+  const fromMail = HASH.match(/^#\/confirm\/(signup|recovery|magiclink|invite|email_change|email)\/([\w-]+)/);
+  const entry = async () => {
+    if (!fromMail) return;
+    history.replaceState(null, '', location.pathname);
+    const { error } = await sb.auth.verifyOtp({ type: fromMail[1], token_hash: fromMail[2] });
+    if (error) return sessionStorage.setItem('pomo-bad-link', '1');
+    if (fromMail[1] === 'recovery') recovery = true;
+    if (fromMail[1] === 'signup') confirmed = true;
+  };
   sb.auth.onAuthStateChange((ev) => { if (ev === 'PASSWORD_RECOVERY') recovery = true; });
   { const m = HASH.match(/^#\/link\/([A-Z0-9-]{9})/i); if (m) localStorage.setItem('pomo-link', m[1].toUpperCase()); }
-  sb.auth.getSession().then(({ data: { session } }) => {
-    if (S.page === 'login') return session ? location.replace(url('account')) : loginView();
+  entry().then(() => sb.auth.getSession()).then(({ data: { session } }) => {
+    if (S.page === 'login') {
+      if (session) return location.replace(url('account'));
+      loginView();
+      if (sessionStorage.getItem('pomo-bad-link')) { sessionStorage.removeItem('pomo-bad-link'); box.querySelector('h1').after(h('p.msg', { role: 'alert', 'data-kind': 'bad' }, T.bad_link)); }
+      return;
+    }
     if (!session) return location.replace(url('login'));
     { const back = localStorage.getItem('pomo-return'); if (back && !localStorage.getItem('pomo-link')) { localStorage.removeItem('pomo-return'); return location.replace(back); } }
     if (/access_token|error=|type=/.test(location.hash)) history.replaceState(null, '', location.pathname);
