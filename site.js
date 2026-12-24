@@ -147,7 +147,7 @@
 
   function frame() {
     if (inkSeen) ink.frame(performance.now());
-    if (man) {
+    if (man && inkSeen) {
       const now = Date.now();
       if (S.demo && !reduced) { S.mx = 0.5 + Math.sin(now / 1300) * 0.25; S.my = 0.5 + Math.cos(now / 1700) * 0.2; ink.demoMove(0.5 + Math.sin(now / 900) * 0.3 + Math.sin(now / 370) * 0.08, 0.5 + Math.cos(now / 610) * 0.28); }
       S.cx += (S.mx - S.cx) * 0.3; S.cy += (S.my - S.cy) * 0.3;
@@ -220,6 +220,12 @@
   let start = 'mika';
   try { start = localStorage.getItem('pet') || 'mika'; } catch { /* ничего */ }
   seat(start).then(() => requestAnimationFrame(frame));
+})();
+
+// блоки и карточки каруселей за краем экрана замирают, чтобы прокрутка шла ровно
+(() => {
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('away', !e.isIntersecting)), { rootMargin: '120px' });
+  document.querySelectorAll('main > section, .series-card, .pt-card').forEach((el) => io.observe(el));
 })();
 
 // «Войти» → «Мой аккаунт», если в этом браузере уже есть вход
@@ -422,9 +428,14 @@
 (function () {
   const sec = document.getElementById('pets'); if (!sec) return;
   const track = sec.querySelector('.pt-track'), cards = [...track.children], tabs = [...sec.querySelectorAll('.pt-tab')];
-  let i = 0;
+  let i = 0, settled = 0;
+  // рисуем только то, что видно: пока карусель едет — карточки по пути, потом одну открытую
+  const near = (a, b) => cards.forEach((c, k) => c.classList.toggle('far', k < Math.min(a, b) || k > Math.max(a, b)));
   const go = (n) => {
-    i = (n + cards.length) % cards.length; track.style.transform = `translateX(calc(${-100 * i}% - ${i * 40}px))`;
+    const from = settled ? null : i; i = (n + cards.length) % cards.length;
+    if (from === null) cards.forEach((c) => c.classList.remove('far')); else near(from, i); // щёлкают быстрее, чем едет
+    clearTimeout(settled); settled = setTimeout(() => { settled = 0; near(i, i); }, 700);
+    track.style.transform = `translateX(calc(${-100 * i}% - ${i * 40}px))`;
     need(i); need((i + 1) % cards.length); need((i + cards.length - 1) % cards.length);
     tabs.forEach((t, k) => t.setAttribute('aria-selected', k === i ? 'true' : 'false'));
     tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
@@ -455,6 +466,10 @@
     } else { pulse(A, 'jump', 1200); say(A, SAY[3] || 'hi'); setTimeout(() => { pulse(B, 'jump', 1200); say(B, SAY[3] || 'hi'); }, 700); }
   }
   if (!still) setInterval(play, 2600);
+  if (!still) setInterval(() => { // моргает кто-нибудь один
+    const seen = document.hidden ? [] : peeks.filter(visible), p = seen[Math.floor(Math.random() * seen.length)];
+    if (p) pulse(p, 'wink', 260);
+  }, 700);
   tabs.forEach((t, k) => t.addEventListener('mouseenter', () => { if (k !== i) say(peeks[k], SAY[0] || ''); }));
   sec.querySelector('.pt-nav .prev').addEventListener('click', () => go(i - 1));
   sec.querySelector('.pt-nav .next').addEventListener('click', () => go(i + 1));
@@ -508,7 +523,7 @@
     const sc = document.createElement('script'); sc.src = base.replace(/pets\/2d\/[^/?]+\.js/, `pets/2d/${id}.js`); sc.onload = () => setup(card);
     document.head.append(sc);
   }
-  need(0); need(1);
+  need(0); need(1); near(0, 0);
   // глазки следят за мышкой, клик — сжимается и сердечки
   let mx = 0, my = 0, raf = 0;
   const look = () => {
