@@ -1,6 +1,6 @@
 /* Голограмма подлинности: фольга с логотипом, которая переливается от наклона, как знак на купюре евро.
    Наклон задаёт мышка или палец, а без них — прокрутка страницы. Слои лежат на разной глубине и едут друг относительно друга. Три картинки в одной: прямо логотип, наклон вправо — галочка, наклон влево — лапка.
-   Разметка: <div class="holo" data-text="НАДПИСЬ ПО КРУГУ"><span>✓</span></div>. Без WebGL остаётся обычная печать с галочкой. */
+   Разметка: <div class="holo" data-text="НАДПИСЬ ПО КРУГУ"><span>✓</span></div>, с data-live детали идут в реальном времени. Без WebGL остаётся обычная печать с галочкой. */
 'use strict';
 (() => {
   const ROOT = (window.SITE && window.SITE.root) || './';
@@ -138,8 +138,8 @@ void main(){
   }
 
   // мелкие детали: r — под галочкой, g — микротекст, b — по кругу
-  function secretCanvas(text, dial, time, moon) {
-    const c = document.createElement('canvas'); c.width = c.height = TEX;
+  function secretCanvas(text, dial, time, moon, roll, swell, c = document.createElement('canvas'), foil) {
+    c.width = c.height = TEX;
     const g = c.getContext('2d'), m = TEX / 2, M = window.PomoMarks;
     g.fillStyle = '#000'; g.fillRect(0, 0, TEX, TEX);
     g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
@@ -147,13 +147,14 @@ void main(){
       g.globalAlpha = k; g.strokeStyle = color; g.lineWidth = w * m;
       g.beginPath(); g.moveTo(m + x0 * m, m - y0 * m); g.lineTo(m + x1 * m + 0.01, m - y1 * m); g.stroke();
     });
-    if (M) { draw(M.dial(dial), '#00f'); draw([...M.hands(time), ...M.tide(moon)], '#f00'); g.globalAlpha = 1; }
+    if (M) { draw(M.dial(dial), '#00f'); draw([...M.hands(time), ...M.tide(moon, roll, swell)], '#f00'); g.globalAlpha = 1; }
     const l = M && M.moon(moon);
     if (l) {
       g.fillStyle = g.strokeStyle = '#f00'; g.lineWidth = 0.009 * m;
       g.beginPath(); l.dark.forEach(([x, y]) => g.lineTo(m + x * m, m - y * m)); g.fill();
       g.beginPath(); g.arc(m + l.x * m, m - l.y * m, l.r * m, 0, Math.PI * 2); g.stroke();
     }
+    if (foil) { g.drawImage(foil, 0, 0); return c; } // микротекст не меняется: берём готовый
     const R = m * 0.727, word = text.replace(/\s/g, ''), n = Math.floor(Math.PI * 2 * R / (word.length * 12)), chars = [...word.repeat(n)];
     g.fillStyle = '#0f0'; g.font = '800 13px "Onest", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
     const wrong = Math.round(chars.length * 0.62);
@@ -186,7 +187,15 @@ void main(){
     const loc = gl.getAttribLocation(prog, 'p');
     gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-    [['logo', logoCanvas(img)], ['marks', marksCanvas(el.dataset.text || '')], ['secret', secretCanvas(el.dataset.text || '', el.dataset.dial, el.dataset.time, el.dataset.moon)]].forEach(([name, src], i) => {
+    // data-live: часы, Луна и море идут сами; точки по кругу и микротекст остаются прежними
+    const M = window.PomoMarks, live = 'live' in el.dataset && M, d = el.dataset;
+    const fixed = live ? secretCanvas(d.text || '', d.dial, '', '') : null, moving = document.createElement('canvas');
+    const secret = () => {
+      if (!live) return secretCanvas(d.text || '', d.dial, d.time, d.moon);
+      const now = new Date(), s = RM ? 0 : (performance.now() / 1000), sky = M.now(now);
+      return secretCanvas('', '', sky.time, sky.moon, (s / 5) % 1, 0.12 * Math.sin(s / 8 * Math.PI * 2), moving, fixed);
+    };
+    [['logo', logoCanvas(img)], ['marks', marksCanvas(el.dataset.text || '')], ['secret', secret()]].forEach(([name, src], i) => {
       gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
       gl.generateMipmap(gl.TEXTURE_2D);
@@ -213,6 +222,19 @@ void main(){
       el.holoDraw = (nx, ny) => { x = nx; y = ny; draw(); return cv; };
       return;
     }
+    // живые детали видны только под галочкой: обновляем их, лишь пока она повёрнута к зрителю и печать на экране
+    let pulse = 0;
+    function beat() {
+      pulse = 0;
+      if (!el.isConnected || !el.classList.contains('on') || Math.max(x, tx) < 0.3) return;
+      const b = el.getBoundingClientRect();
+      if (!document.hidden && b.bottom > 0 && b.top < innerHeight) {
+        gl.activeTexture(gl.TEXTURE2);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, secret()); gl.generateMipmap(gl.TEXTURE_2D);
+        if (!raf) draw();
+      }
+      pulse = setTimeout(beat, RM ? 1000 : 80);
+    }
     // рисуем, только пока наклон меняется: в покое видеокарта свободна
     function tick(now) {
       const k = 1 - Math.exp(-Math.min(50, now - last || 16) / 90); last = now;
@@ -224,6 +246,7 @@ void main(){
     }
     const lean = (nx, ny) => {
       tx = Math.max(-1, Math.min(1, nx)); ty = Math.max(-1, Math.min(1, ny));
+      if (live && !pulse && tx > 0.3) beat();
       if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
     };
 

@@ -20,12 +20,20 @@
       return { x, y, r: R, dark: [...arc(-side), ...arc(side * c).reverse()] };
     },
     // Море снизу: УУ — уровень 0–10. В прилив вода выше и с волнами, в отлив ниже и гладкая. Справа шкала из пяти делений.
-    tide: (t) => {
+    // roll — сдвиг волны в её длинах, swell — насколько вода сейчас качнулась вверх или вниз (живая голограмма)
+    tide: (t, roll = 0, swell = 0) => {
       const m = /^\d\d:\d\d:(\d\d)$/.exec(t || '');
       if (!m) return [];
-      const k = m[1] / 10, y = (x) => -0.6 + 0.18 * k + 0.035 * k * Math.sin(x / 0.14 * Math.PI * 2);
+      const k = Math.max(0, Math.min(1, m[1] / 10 + swell)), y = (x) => -0.6 + 0.18 * k + 0.035 * k * Math.sin((x / 0.14 - roll) * Math.PI * 2);
       const at = (i) => -0.21 + i * 0.0175, wave = Array.from({ length: 24 }, (_, i) => [at(i), y(at(i)), at(i + 1), y(at(i + 1)), 0.012]);
       return [...wave, ...[0, 1, 2, 3, 4].map((i) => [i % 2 ? 0.255 : 0.24, -0.6 + 0.045 * i, 0.275, -0.6 + 0.045 * i, 0.008, 0.7])];
+    },
+    // то же небо, что считает private.holo_moon в базе, но для этой минуты и часов посетителя
+    now: (d = new Date()) => {
+      const two = (n) => String(n).padStart(2, '0'), day = 864e5, C = Math.PI * 4;
+      const moon = (d - Date.UTC(2000, 0, 6, 18, 14)) / day / 29.530588853, sun = d / day + 28.86 / 360 - 0.5;
+      const level = Math.round(5 + 5 * (Math.cos(C * (sun - moon)) + 0.46 * Math.cos(C * sun)) / 1.46);
+      return { time: [d.getHours(), d.getMinutes(), d.getSeconds()].map(two).join(':'), moon: [d.getMonth() + 1, Math.round((moon - Math.floor(moon)) * 30) % 30, level].map(two).join(':') };
     },
   };
   window.PomoMarks = api;
