@@ -61,6 +61,7 @@ h1 { font-size: clamp(32px, 3.9vw, 50px); line-height: 1.04; font-weight: 900; m
 .win { position: absolute; background: rgba(255,255,255,.9); border-radius: 8px; padding-top: 14px; box-shadow: 0 10px 30px rgba(20,10,40,.35); }
 .win i { position: absolute; top: 5px; width: 6px; height: 6px; border-radius: 50%; background: #d7cfe6; }
 .win i:nth-child(1) { left: 8px; } .win i:nth-child(2) { left: 18px; } .win i:nth-child(3) { left: 28px; }
+.win canvas { position: absolute; left: 0; top: 14px; width: 100%; height: calc(100% - 14px); border-radius: 0 0 8px 8px; }
 .w1 { left: 7%; top: 9%; width: 46%; height: 42%; background: linear-gradient(#fff 0 14px, #f6f2ff 14px); }
 .w2 { right: 6%; top: 18%; width: 34%; height: 30%; opacity: .85; }
 .taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 7%; background: rgba(15,10,25,.75); }

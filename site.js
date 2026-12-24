@@ -45,6 +45,12 @@
     clearTimeout(S[side + 'T']); S[side + 'T'] = setTimeout(() => { S[side] = 'up'; }, 90);
   };
 
+  // каракули в окошках: клавиши пишут строками, мышка рисует как ведут
+  const ink = window.makeInk(document.getElementById('ink-text'), document.getElementById('ink-mouse'), (window.SITE && window.SITE.click) || '');
+  const DEMO_KEYS = [...'ASDFGHJKLERTUIO'].map((c) => 'Key' + c);
+  let inkSeen = true;
+  new IntersectionObserver(([e]) => { inkSeen = e.isIntersecting; }).observe(document.querySelector('.screen'));
+
   addEventListener('keydown', (e) => {
     // пробел не листает страницу вниз, а уводит к выбору персонажа
     if (e.code === 'Space' && !e.target.closest('input, textarea, button, a, summary')) {
@@ -56,20 +62,29 @@
     if (e.repeat) return;
     S.demo = false; S.lastInput = Date.now();
     if (e.code !== 'Space') countCombo();
+    // буквы, цифры и знаки пишут закорючку; Shift, стрелки и сочетания с Ctrl — нет
+    if ((e.key.length === 1 && !e.ctrlKey && !e.metaKey) || ['Enter', 'NumpadEnter', 'Backspace'].includes(e.code)) ink.key(e.code, moodNow(Date.now()), false);
     if (e.code === 'Space') { press('left'); press('right'); } else press(LEFT.has(e.code) ? 'left' : 'right');
   });
   addEventListener('pointermove', (e) => {
     S.demo = false; S.lastInput = S.lastMouse = Date.now();
     S.mx = e.clientX / innerWidth; S.my = e.clientY / innerHeight;
+    ink.move(e.clientX, e.clientY);
   }, { passive: true });
-  addEventListener('pointerdown', () => { S.lastInput = S.lastMouse = Date.now(); });
+  addEventListener('pointerdown', (e) => {
+    S.demo = false; S.lastInput = S.lastMouse = Date.now();
+    ink.click(e.clientX, e.clientY, e.pointerType !== 'mouse');
+  });
 
   // если посетитель ничего не делает — помогашка сама «работает»
   setInterval(() => {
     if (reduced) return;
     if (Date.now() - S.lastInput > 5000) S.demo = true;
     if (!S.demo) return;
-    if (Math.random() < 0.75) press(Math.random() < 0.5 ? 'left' : 'right');
+    if (Math.random() < 0.75) {
+      press(Math.random() < 0.5 ? 'left' : 'right');
+      ink.key(Math.random() < 0.17 ? 'Space' : DEMO_KEYS[Math.floor(Math.random() * DEMO_KEYS.length)], 'happy', true);
+    }
   }, 170);
 
   // ---------- тест на характер: комбо 20 / 50 / 100 (как в приложении: злится, дымится, выдыхается) ----------
@@ -130,9 +145,10 @@
   if (!reduced) next();
 
   function frame() {
+    if (inkSeen) ink.frame(performance.now());
     if (man) {
       const now = Date.now();
-      if (S.demo && !reduced) { S.mx = 0.5 + Math.sin(now / 1300) * 0.25; S.my = 0.5 + Math.cos(now / 1700) * 0.2; }
+      if (S.demo && !reduced) { S.mx = 0.5 + Math.sin(now / 1300) * 0.25; S.my = 0.5 + Math.cos(now / 1700) * 0.2; ink.demoMove(0.5 + Math.sin(now / 900) * 0.3 + Math.sin(now / 370) * 0.08, 0.5 + Math.cos(now / 610) * 0.28); }
       S.cx += (S.mx - S.cx) * 0.3; S.cy += (S.my - S.cy) * 0.3;
       const [W, H] = man.canvas || [320, 240];
       const area = man.mouseArea || { w: 40, h: 10 };
