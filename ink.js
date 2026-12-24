@@ -8,9 +8,8 @@ window.makeInk = (page, sheet, clickWord) => {
   const DRAW_MS = 160;            // сколько пишется одна закорючка
   const TRAIL_MS = 6000;          // сколько живёт след мышки
   const MARK_MS = 2600;           // сколько живёт отметка клика
-  const INK = { happy: '#4a3a66', angry: '#f0508a', tired: '#9a8fb0' };
   // рукописные закорючки: x вправо, y вверх; начало и конец на строке, поэтому соседние соединяются в «слово»
-  const SHAPES = [
+  const RAW = [
     [[0, 0], [.5, .5], [.75, 1.05], [.5, 1.15], [.38, .6], [.6, .03], [1, 0]],
     [[0, 0], [.6, .3], [.5, .58], [.22, .45], [.3, .1], [.6, -.03], [1, 0]],
     [[0, 0], [.18, .55], [.22, .1], [.45, 0], [.62, .55], [.68, .06], [1, 0]],
@@ -20,7 +19,23 @@ window.makeInk = (page, sheet, clickWord) => {
     [[0, 0], [.45, .65], [.6, .3], [.35, .02], [.7, .05], [1, 0]],
     [[0, 0], [.35, 1], [.4, .2], [.6, .45], [.72, .05], [1, 0]],
     [[0, 0], [.25, .5], [.6, .48], [.25, .02], [.7, -.03], [1, 0]],
-  ].map(smooth);
+  ];
+  // значки, которые помогашка вставляет между закорючками; середина в нуле, размер около единицы
+  const ring = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n * Math.PI * 2));
+  const HEART = ring(24, (a) => [0.034 * 16 * Math.sin(a) ** 3, 0.034 * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a))]);
+  const STAR = ring(10, (a) => { const r = Math.round(a / Math.PI * 5) % 2 ? 0.25 : 0.6; return [Math.sin(a) * r, Math.cos(a) * r]; });
+  const BOLT = [[.12, .65], [-.35, -.08], [-.02, -.08], [-.14, -.65], [.36, .12], [.03, .12], [.12, .65]];
+  const BONE = [[-.3, .14], [-.38, .34], [-.6, .3], [-.58, 0], [-.6, -.3], [-.38, -.34], [-.3, -.14], [.3, -.14], [.38, -.34], [.6, -.3], [.58, 0], [.6, .3], [.38, .34], [.3, .14], [-.3, .14]];
+  // у каждого героя свои чернила и почерк: Мика пишет круглыми петельками с сердечками, Нико — угловато, с молниями и косточками
+  const HEROES = {
+    pelmeshek: { ink: { happy: '#4a3a66', angry: '#f0508a', tired: '#9a8fb0' }, pen: '#7a5bd0', mark: '#f0508a', shapes: RAW.map(smooth), signs: [] },
+    mika: { ink: { happy: '#8257e0', angry: '#f0508a', tired: '#aa9bc9' }, pen: '#f0609c', mark: '#8257e0',
+      shapes: [RAW[0], RAW[1], RAW[4], RAW[5], [[0, 0], [.7, .35], [.45, .75], [.15, .35], [.45, 0], [1, 0]], [[0, 0], [.6, .2], [.5, .45], [.35, .2], [.75, .25], [.7, .5], [.6, .2], [1, 0]]].map(smooth),
+      signs: [{ path: HEART, fill: true, color: '#ff5f9e' }, { path: HEART, color: '#ff5f9e' }] },
+    niko: { ink: { happy: '#1f8a63', angry: '#e8622a', tired: '#8fa69c' }, pen: '#1f8a63', mark: '#e8622a', shapes: RAW,
+      signs: [{ path: BOLT, fill: true, color: '#f2a91c' }, { path: smooth(BONE), color: '#8a5a34' }, { path: STAR, color: '#2f7fd6' }] },
+  };
+  let hero = HEROES.pelmeshek, count = 0;
 
   function smooth(p) {
     const at = (i) => p[Math.max(0, Math.min(p.length - 1, i))], out = [p[0]];
@@ -58,7 +73,15 @@ window.makeInk = (page, sheet, clickWord) => {
       return;
     }
     let h = 0; for (const c of code) h = (h * 31 + c.charCodeAt(0)) >>> 0; // одна клавиша — всегда одна и та же закорючка
-    put({ shape: SHAPES[h % SHAPES.length], tall: 0.85 + (h % 7) * 0.05, mood, t: performance.now() });
+    const t = performance.now(), n = count++;
+    if (hero.signs.length && n % 7 === 4) { put({ sign: hero.signs[(n - 4) / 7 % hero.signs.length], t }); return; }
+    put({ shape: hero.shapes[h % hero.shapes.length], tall: 0.85 + (h % 7) * 0.05, color: hero.ink[mood] || hero.ink.happy, t });
+  }
+
+  // сменился герой — чистый листок и его чернила
+  function style(id) {
+    hero = HEROES[id] || HEROES.pelmeshek; count = 0;
+    lines = [[]]; trail = []; marks = []; breakNext = textDirty = trailDirty = true;
   }
 
   // курсор над самим окошком рисует прямо под собой, вдали от него страница целиком уменьшается до окошка;
@@ -112,8 +135,14 @@ window.makeInk = (page, sheet, clickWord) => {
     lines.forEach((ln, r) => ln.forEach((g, i) => {
       if (!g) return;
       const part = Math.min(1, (now - g.t) / DRAW_MS); if (part < 1) textDirty = true;
+      if (g.sign) { // значок «выпрыгивает» на своё место
+        const u = Math.min(tall * 0.95, adv * 1.15) * (part < 1 ? 0.4 + part * 0.8 : 1), x = pad + (i + 0.5) * adv, y = base(r) - tall * 0.45;
+        c.strokeStyle = c.fillStyle = g.sign.color; c.beginPath();
+        for (const p of g.sign.path) c.lineTo(x + p[0] * u, y - p[1] * u);
+        c.closePath(); if (g.sign.fill) c.fill(); c.stroke(); return;
+      }
       const n = Math.max(2, Math.ceil(g.shape.length * part));
-      c.strokeStyle = INK[g.mood] || INK.happy; c.beginPath();
+      c.strokeStyle = g.color; c.beginPath();
       for (let k = 0; k < n; k++) c.lineTo(pad + (i + g.shape[k][0]) * adv, base(r) - g.shape[k][1] * tall * g.tall);
       c.stroke();
     }));
@@ -130,7 +159,7 @@ window.makeInk = (page, sheet, clickWord) => {
     trailDirty = false;
     c.clearRect(0, 0, w, h);
     const fat = Math.max(1.6, w / 62);
-    c.strokeStyle = '#7a5bd0';
+    c.strokeStyle = hero.pen;
     const mid = (a, b) => [(a.x + b.x) / 2 * w, (a.y + b.y) / 2 * h];
     for (let i = 1; i < trail.length; i++) {
       const a = trail[i - 1], b = trail[i]; if (b.start) continue;
@@ -140,7 +169,7 @@ window.makeInk = (page, sheet, clickWord) => {
     }
     for (const m of marks) {
       const age = (now - m.t) / MARK_MS, grow = Math.min(1, age * 9), x = m.x * w, y = m.y * h, r = w * 0.05;
-      c.globalAlpha = Math.min(1, (1 - age) * 3); c.strokeStyle = c.fillStyle = '#f0508a'; c.lineWidth = fat;
+      c.globalAlpha = Math.min(1, (1 - age) * 3); c.strokeStyle = c.fillStyle = hero.mark; c.lineWidth = fat;
       c.beginPath();
       for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + 0.2; c.moveTo(x + Math.cos(a) * r * 0.6, y + Math.sin(a) * r * 0.6); c.lineTo(x + Math.cos(a) * r * (0.6 + 0.7 * grow), y + Math.sin(a) * r * (0.6 + 0.7 * grow)); }
       c.stroke();
@@ -158,5 +187,5 @@ window.makeInk = (page, sheet, clickWord) => {
     }
   }
 
-  return { key, move, demoMove, click, frame: (now) => { drawText(now); drawTrail(now); } };
+  return { style, key, move, demoMove, click, frame: (now) => { drawText(now); drawTrail(now); } };
 };

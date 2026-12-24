@@ -34,6 +34,7 @@
       }
     }
     fx = document.createElement('div'); fx.className = 'fx'; pet.appendChild(fx);
+    ink.style(id);
     document.querySelectorAll('.seat').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.skin === id)));
     try { localStorage.setItem('pet', id); } catch { /* приватный режим */ }
   }
