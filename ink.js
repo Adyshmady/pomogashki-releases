@@ -52,7 +52,11 @@ window.makeInk = (page, sheet, clickWord) => {
       if (!lines[lines.length - 1].length && lines.length > 1) lines.pop(); else lines[lines.length - 1].pop();
       textDirty = true; return;
     }
-    if (code === 'Space') { if (lines[lines.length - 1].length) put(null); return; }
+    if (code === 'Space') { // один пробел между «словами», новая строка с пробела не начинается
+      const ln = lines[lines.length - 1];
+      if (ln.length && ln[ln.length - 1] && ln.length < COLS) put(null);
+      return;
+    }
     let h = 0; for (const c of code) h = (h * 31 + c.charCodeAt(0)) >>> 0; // одна клавиша — всегда одна и та же закорючка
     put({ shape: SHAPES[h % SHAPES.length], tall: 0.85 + (h % 7) * 0.05, mood, t: performance.now() });
   }

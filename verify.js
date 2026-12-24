@@ -8,14 +8,27 @@
   const THUMB = { mika: 'mik-s1-dev-01', pelmeshek: 'plm-s1-dev-01', niko: 'nik-s1-dev-01' };
   T.how.forEach((t) => $('v-how').append(el('li', '', t)));
 
-  // кнопка «Копировать» видна, только когда в поле есть код
-  const copy = $('v-copy'); let back = 0; copy.textContent = T.copy;
-  const setCode = (c) => { input.value = c; copy.hidden = !c.trim(); };
-  input.addEventListener('input', () => setCode(input.value));
-  copy.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(input.value.trim()); } catch (_) { input.select(); if (!document.execCommand('copy')) return; }
-    copy.textContent = T.copied; clearTimeout(back); back = setTimeout(() => { copy.textContent = T.copy; }, 1800);
-  });
+  // Кнопки в письме открывают /verify/?copy=code#КОД или ?copy=link#КОД: письма сами копировать не умеют.
+  // Chrome и Edge дают скопировать сразу, в остальных браузерах нужно нажать кнопку здесь.
+  const wanted = new URLSearchParams(location.search).get('copy'), copies = $('v-copies');
+  const buttons = { code: () => input.value, link: () => location.origin + location.pathname + '#' + encodeURIComponent(input.value) };
+  async function copyNow(kind, byHand) {
+    const text = buttons[kind]();
+    try { await navigator.clipboard.writeText(text); } catch (_) {
+      if (!byHand) return;
+      const t = el('textarea'); t.value = text; document.body.append(t); t.select();
+      const ok = document.execCommand('copy'); t.remove(); if (!ok) return;
+    }
+    for (const b of copies.children) { const on = b.dataset.kind === kind; b.textContent = T[(on ? 'copied_' : 'copy_') + b.dataset.kind]; b.classList.toggle('copied', on); }
+  }
+  for (const kind of Object.keys(buttons)) {
+    const b = el('button', '', T['copy_' + kind]); b.type = 'button'; b.dataset.kind = kind; b.onclick = () => copyNow(kind, true); copies.append(b);
+  }
+  const setCode = (c) => { input.value = c; copies.hidden = !buttons[wanted] || !c; };
+  if (buttons[wanted]) {
+    const first = () => { if (input.value) copyNow(wanted); };
+    setTimeout(() => (document.hasFocus() ? first() : addEventListener('focus', first, { once: true })));
+  }
 
   function facts(rows) {
     const dl = el('dl', 'facts');
