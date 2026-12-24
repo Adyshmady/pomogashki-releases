@@ -386,6 +386,8 @@ footer.legal-foot { display: grid; gap: 14px; }
 .orig-seal.holo { width: 64px; height: 64px; margin: 48px; position: relative; }
 .orig-seal.holo.on { width: 160px; height: 160px; margin: 0; background: none; border: 0; outline: 0; border-radius: 50%; touch-action: pan-y; }
 .holo.on span { display: none; }
+a.orig-seal { text-decoration: none; }
+a.orig-seal:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
 .holo canvas { display: block; width: 100%; height: 100%; filter: drop-shadow(0 5px 7px rgba(42,29,61,.28)); }
 @media (max-width: 600px) { .orig-seal.holo { justify-self: center; } }
 
@@ -1286,6 +1288,9 @@ div.slot { cursor: default; }
 .orig-check { font-weight: 700; color: var(--ink); text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .auth-page.verify-page main { max-width: 860px; }
 .v-form { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 28px; }
+.v-label { flex: 1 1 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 34px; font-size: 15px; color: var(--muted); }
+.v-label button { font: 700 15px/1 "Onest"; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+.v-label button:hover, .v-label button:focus-visible { background: var(--lav); }
 .v-form input { flex: 1 1 300px; min-width: 0; font: 700 20px "Onest"; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 13px 16px; }
 .v-form input::placeholder { color: var(--muted); font-weight: 400; }
 .v-form input:focus { outline: none; box-shadow: 0 0 0 4px var(--lav); }
@@ -1297,6 +1302,10 @@ div.slot { cursor: default; }
 .v-card h2 { font-size: 24px; margin: 0 0 8px; }
 .v-main { flex: 1 1 340px; min-width: 0; }
 .v-main > p { margin: 0 0 14px; max-width: 56ch; }
+.v-addr { margin: 0 0 14px; } .v-addr p { margin: 0 0 6px; font-size: 15px; color: var(--muted); }
+.v-letters { display: flex; flex-wrap: wrap; gap: 4px; }
+.v-letters span { min-width: 27px; padding: 5px 0; text-align: center; font: 700 18px/1.2 "Onest"; color: var(--ink); background: var(--bg); border: 2px solid var(--ink); border-radius: 9px; }
+.v-letters .wrong { color: #fff; background: #b3204f; }
 .v-main > .v-tip { margin: 16px 0 0; max-width: none; font-size: 15px; background: var(--bg); border-radius: 14px; padding: 12px 14px; }
 .v-tip a { font-weight: 700; color: var(--ink); }
 .v-holo { width: 200px; height: 200px; touch-action: pan-y; }

@@ -8,6 +8,15 @@
   const THUMB = { mika: 'mik-s1-dev-01', pelmeshek: 'plm-s1-dev-01', niko: 'nik-s1-dev-01' };
   T.how.forEach((t) => $('v-how').append(el('li', '', t)));
 
+  // кнопка «Копировать» видна, только когда в поле есть код
+  const copy = $('v-copy'); let back = 0; copy.textContent = T.copy;
+  const setCode = (c) => { input.value = c; copy.hidden = !c.trim(); };
+  input.addEventListener('input', () => setCode(input.value));
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(input.value.trim()); } catch (_) { input.select(); if (!document.execCommand('copy')) return; }
+    copy.textContent = T.copied; clearTimeout(back); back = setTimeout(() => { copy.textContent = T.copy; }, 1800);
+  });
+
   function facts(rows) {
     const dl = el('dl', 'facts');
     for (const [k, v] of rows) if (v) dl.append(el('dt', '', k), el('dd', '', v));
@@ -64,6 +73,25 @@
     if (foil) window.PomoHolo.start(foil);
   }
 
+  // адрес по буквам; чужие буквы отмечены
+  function letters(label, addr, real) {
+    const box = el('div', 'v-addr'), row = el('div', 'v-letters');
+    row.setAttribute('role', 'img'); row.setAttribute('aria-label', addr);
+    [...addr].forEach((ch, i) => row.append(el('span', ch !== real[i] ? 'wrong' : '', ch)));
+    box.append(el('p', '', label), row); return box;
+  }
+  // проверка самого сайта: голограмму можно скопировать, адрес нельзя
+  function showSite() {
+    turn++; setCode('');
+    const REAL = 'pomogashki.com', real = location.hostname === REAL, card = el('section', 'v-card'), main = el('div', 'v-main');
+    card.dataset.state = real ? 'ok' : 'bad';
+    main.append(el('h2', '', real ? T.site_ok : T.site_bad), el('p', '', real ? T.site_ok_p : T.site_bad_p), ...(real ? [] : [letters(T.site_now, location.hostname, REAL)]), letters(T.site_real, REAL, REAL));
+    const foil = real ? holo({}) : null;
+    if (foil) card.append(foil);
+    card.append(main); out.replaceChildren(card);
+    if (foil) window.PomoHolo.start(foil);
+  }
+
   let turn = 0, who; // who: чей аккаунт открыт, null без входа
   async function check(raw) {
     // тире из писем бывают длинными, а буквы O, I и L в кодах не встречаются: это 0 и 1
@@ -71,7 +99,7 @@
     const m = q.replace(/-/g, '').match(/^(MAIL|POMO)([0-9A-Z]{12})$/);
     if (m) q = [m[1], ...m[2].replace(/O/g, '0').replace(/[IL]/g, '1').match(/.{4}/g)].join('-');
     if (!q) return input.focus();
-    input.value = q; history.replaceState(null, '', '#' + encodeURIComponent(q));
+    setCode(q); history.replaceState(null, '', '#' + encodeURIComponent(q));
     const my = ++turn;
     out.replaceChildren(el('p', 'small', T.loading));
     who = (await sb.auth.getSession()).data.session?.user.id || null;
@@ -81,8 +109,8 @@
     show(data, who);
   }
   $('v-form').addEventListener('submit', (e) => { e.preventDefault(); check(input.value); });
-  const fromHash = () => { let c = ''; try { c = decodeURIComponent(location.hash.slice(1)); } catch (_) { /* испорченный адрес */ } if (c && c !== input.value) check(c); };
+  const fromHash = () => { let c = ''; try { c = decodeURIComponent(location.hash.slice(1)); } catch (_) { /* испорченный адрес */ } if (c === 'SITE') showSite(); else if (c && c !== input.value) check(c); };
   addEventListener('hashchange', fromHash); fromHash();
   // вошли или вышли в соседней вкладке: проверяем тот же код заново
-  sb.auth.onAuthStateChange((_, s) => { if (who !== undefined && (s?.user.id || null) !== who) { setTimeout(() => check(input.value)); } });
+  sb.auth.onAuthStateChange((_, s) => { if (who !== undefined && input.value && (s?.user.id || null) !== who) { setTimeout(() => check(input.value)); } });
 })();
