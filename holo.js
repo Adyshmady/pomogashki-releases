@@ -138,16 +138,22 @@ void main(){
   }
 
   // мелкие детали: r — под галочкой, g — микротекст, b — по кругу
-  function secretCanvas(text, dial, time) {
+  function secretCanvas(text, dial, time, moon) {
     const c = document.createElement('canvas'); c.width = c.height = TEX;
     const g = c.getContext('2d'), m = TEX / 2, M = window.PomoMarks;
     g.fillStyle = '#000'; g.fillRect(0, 0, TEX, TEX);
     g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
-    const draw = (list, color) => list.forEach(([x0, y0, x1, y1, w]) => {
-      g.strokeStyle = color; g.lineWidth = w * m;
+    const draw = (list, color) => list.forEach(([x0, y0, x1, y1, w, k = 1]) => {
+      g.globalAlpha = k; g.strokeStyle = color; g.lineWidth = w * m;
       g.beginPath(); g.moveTo(m + x0 * m, m - y0 * m); g.lineTo(m + x1 * m + 0.01, m - y1 * m); g.stroke();
     });
-    if (M) { draw(M.dial(dial), '#00f'); draw(M.hands(time), '#f00'); }
+    if (M) { draw(M.dial(dial), '#00f'); draw([...M.hands(time), ...M.tide(moon)], '#f00'); g.globalAlpha = 1; }
+    const l = M && M.moon(moon);
+    if (l) {
+      g.fillStyle = g.strokeStyle = '#f00'; g.lineWidth = 0.009 * m;
+      g.beginPath(); l.dark.forEach(([x, y]) => g.lineTo(m + x * m, m - y * m)); g.fill();
+      g.beginPath(); g.arc(m + l.x * m, m - l.y * m, l.r * m, 0, Math.PI * 2); g.stroke();
+    }
     const R = m * 0.727, word = text.replace(/\s/g, ''), n = Math.floor(Math.PI * 2 * R / (word.length * 12)), chars = [...word.repeat(n)];
     g.fillStyle = '#0f0'; g.font = '800 13px "Onest", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
     const wrong = Math.round(chars.length * 0.62);
@@ -180,7 +186,7 @@ void main(){
     const loc = gl.getAttribLocation(prog, 'p');
     gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-    [['logo', logoCanvas(img)], ['marks', marksCanvas(el.dataset.text || '')], ['secret', secretCanvas(el.dataset.text || '', el.dataset.dial, el.dataset.time)]].forEach(([name, src], i) => {
+    [['logo', logoCanvas(img)], ['marks', marksCanvas(el.dataset.text || '')], ['secret', secretCanvas(el.dataset.text || '', el.dataset.dial, el.dataset.time, el.dataset.moon)]].forEach(([name, src], i) => {
       gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
       gl.generateMipmap(gl.TEXTURE_2D);
