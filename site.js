@@ -6,7 +6,7 @@
   const LEFT = new Set('Escape Backquote Digit1 Digit2 Digit3 Digit4 Digit5 Digit6 Tab KeyQ KeyW KeyE KeyR KeyT CapsLock KeyA KeyS KeyD KeyF KeyG ShiftLeft KeyZ KeyX KeyC KeyV KeyB ControlLeft AltLeft MetaLeft'.split(' '));
   const GROUPS = {
     drink: ['drink'],
-    head: ['body', 'eyesOpen', 'eyesClosed', 'eyesAngry', 'eyesTired', 'mouthHappy', 'mouthAngry', 'mouthTired', 'mouthSleep'],
+    head: ['body', 'eyesOpen', 'eyesClosed', 'mouthHappy', 'mouthSleep'],
     desk: ['desk'],
     mouse: ['mouse', 'pawMouse'],
     paws: ['pawLeftUp', 'pawLeftDown', 'pawRightUp', 'pawRightDown'],
@@ -23,7 +23,8 @@
   const S = { left: 'up', right: 'up', lastMouse: 0, lastLeft: 0, lastRight: 0, lastInput: Date.now(), mx: 0.5, my: 0.5, cx: 0.5, cy: 0.5, bob: 0, blinkUntil: 0, nextBlink: Date.now() + 2000, demo: true };
 
   async function seat(id) {
-    man = await loadSkin(id);
+    const mine = man = await loadSkin(id);
+    for (const k in L) L[k] = null;
     pet.innerHTML = '';
     for (const [g, keys] of Object.entries(GROUPS)) {
       const el = document.createElement('div'); el.className = 'g'; el.dataset.g = g; pet.appendChild(el);
@@ -35,10 +36,26 @@
     }
     fx = document.createElement('div'); fx.className = 'fx'; pet.appendChild(fx);
     ink.style(id);
+    faces = [];
+    (window.requestIdleCallback || setTimeout)(() => { if (mine === man) loadFaces(id); });
     document.querySelectorAll('.seat').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.skin === id)));
     try { localStorage.setItem('pet', id); } catch { /* приватный режим */ }
   }
   let fx = null;
+  // рисунки эмоций догружаются, когда страница уже открылась; пока их нет, лицо обычное
+  let faces = [];
+  const layer = (k) => (man.layers[k] ? k : (window.STAGE_ALT[k] && man.layers[window.STAGE_ALT[k]] ? window.STAGE_ALT[k] : null));
+  function loadFaces(id) {
+    const head = pet.querySelector('[data-g="head"]');
+    const want = window.STAGES.flatMap((s) => [...s.faces.flat(), ...(s.acc || []), ...(s.burst || [])]).map(layer);
+    // лица под украшениями
+    for (const k of [...new Set(want)].filter(Boolean).sort((a, b) => a.startsWith('accent') - b.startsWith('accent'))) {
+      if (L[k]) continue;
+      const img = new Image(); img.alt = ''; img.className = 'hidden' + (k.startsWith('accent') ? ' acc' : '');
+      img.onload = () => { if (img.isConnected) L[k] = img; }; img.src = `${ROOT}skins/${id}/${man.layers[k]}${V}`; head.appendChild(img);
+    }
+    faces = [...new Set([...want.filter(Boolean), 'eyesOpen', 'eyesClosed', 'mouthHappy', 'mouthSleep'])];
+  }
   const show = (k, on) => { if (L[k]) L[k].classList.toggle('hidden', !on); };
   const press = (side) => {
     S[side] = 'down'; S.bob = 1;
@@ -64,7 +81,7 @@
     S.demo = false; S.lastInput = Date.now();
     if (e.code !== 'Space') countCombo();
     // буквы, цифры и знаки пишут закорючку; Shift, стрелки и сочетания с Ctrl — нет
-    if ((e.key.length === 1 && !e.ctrlKey && !e.metaKey) || ['Enter', 'NumpadEnter', 'Backspace'].includes(e.code)) ink.key(e.code, moodNow(Date.now()), false);
+    if ((e.key.length === 1 && !e.ctrlKey && !e.metaKey) || ['Enter', 'NumpadEnter', 'Backspace'].includes(e.code)) { const m = moodNow(Date.now()); ink.key(e.code, m.ink || 'happy', false, m.hand); }
     if (e.code === 'Space') { press('left'); press('right'); } else press(LEFT.has(e.code) ? 'left' : 'right');
   });
   addEventListener('pointermove', (e) => {
@@ -84,16 +101,28 @@
     if (!S.demo) return;
     if (Math.random() < 0.75) {
       press(Math.random() < 0.5 ? 'left' : 'right');
-      ink.key(Math.random() < 0.17 ? 'Space' : DEMO_KEYS[Math.floor(Math.random() * DEMO_KEYS.length)], 'happy', true);
+      ink.key(Math.random() < 0.17 ? 'Space' : DEMO_KEYS[Math.floor(Math.random() * DEMO_KEYS.length)], 'happy', true, moodNow(Date.now()).hand);
     }
   }, 170);
 
-  // ---------- тест на характер: комбо 20 / 50 / 100 (как в приложении: злится, дымится, выдыхается) ----------
-  const FX = (window.SITE && window.SITE.fx) || [];
+  // ---------- эмоции по ходу печати: список в stages.js, усталость только с 1000 ----------
+  const STAGES = window.STAGES;
+  const WORDS = (window.SITE && window.SITE.stages) || {};
+  const GOAL = 1000;
   const bubble = document.getElementById('bubble');
   const comboEl = document.getElementById('combo');
-  const steps = document.querySelectorAll('.test li');
-  let bubbleT = null, comboHideT = null;
+  const glow = document.getElementById('glow');
+  const bar = document.querySelector('.run i');
+  const best = document.querySelector('.test-note b');
+  let bubbleT = null, comboHideT = null, record = 0;
+  try { record = +localStorage.getItem('combo-best') || 0; } catch { /* приватный режим */ }
+  best.textContent = record;
+  const chips = STAGES.map((s) => {
+    const li = document.createElement('li'), n = document.createElement('span');
+    n.textContent = Math.min(s.from, GOAL); li.append(n, (WORDS[s.id] || [''])[0]);
+    if (s.id !== 'win') document.getElementById('stages').append(li); // победа — короткий праздник на пути к усталости
+    return li;
+  });
   const say = (t, ms = 2600) => { bubble.textContent = t; bubble.classList.add('show'); clearTimeout(bubbleT); bubbleT = setTimeout(() => bubble.classList.remove('show'), ms); };
   const pop = (txt, x, y, cls = '') => {
     if (!fx) return;
@@ -106,29 +135,55 @@
     const h = document.createElement('div'); h.className = 'hit' + (big ? ' big' : '');
     h.innerHTML = `HIT <b>${n}</b>`; screen.appendChild(h); setTimeout(() => h.remove(), 1100);
   };
+  const grace = (c) => (c >= 100 ? 2000 : 1000); // на длинной дистанции можно перевести дух
+  const stageAt = (c) => STAGES.reduce((r, s, i) => (c >= s.from ? i : r), -1);
   function countCombo() {
     const now = Date.now();
-    S.combo = now - (S.lastKeyAt || 0) < 1000 ? (S.combo || 0) + 1 : 1;
+    S.combo = now - (S.lastKeyAt || 0) < grace(S.combo || 0) ? (S.combo || 0) + 1 : 1;
     S.lastKeyAt = now;
-    const c = S.combo;
+    const c = S.combo, i = stageAt(c), st = STAGES[i];
     comboEl.hidden = false; comboEl.querySelector('b').textContent = c;
-    comboEl.classList.toggle('hot', c >= 20);
+    comboEl.classList.toggle('hot', c >= STAGES[1].from);
     clearTimeout(comboHideT); comboHideT = setTimeout(() => { comboEl.hidden = true; }, 2500);
-    steps.forEach((li) => li.classList.toggle('done', c >= +li.dataset.n));
-    // промежуточные рубежи как в файтингах: HIT 10, HIT 20, HIT 30...; 20/50/100 — большие
-    if (c % 10 === 0) hit(c, [20, 50, 100].includes(c) || c % 100 === 0);
-    if (c === 20) say(FX[0]);
-    if (c === 50) say(FX[1]);
-    if (c === 100) { say(FX[2], 4000); S.tiredUntil = now + 6000; }
-    if (c >= 100) S.tiredUntil = Math.max(S.tiredUntil, now + 3000);
-    // искры и дым — над клавиатурой этой помогашки
+    bar.style.transform = `scaleX(${Math.min(1, c / GOAL)})`;
+    chips.forEach((li, k) => { li.classList.toggle('lit', k <= i); li.classList.toggle('now', k === i); });
+    if (c > record) { record = c; best.textContent = c; try { localStorage.setItem('combo-best', c); } catch { /* приватный режим */ } }
+    // рубежи как в файтингах: до сотни каждые 10, дальше каждые 50; сотни большие
+    if (c <= GOAL && (c < 100 ? c % 10 === 0 : c % 50 === 0)) hit(c, c % 100 === 0);
+    if (!st) return;
+    if (c === st.from) { S.stageAt = now; say((WORDS[st.id] || ['', ''])[1], st.id === 'tired' ? 4000 : 2600); }
+    if (st.id === 'tired') S.tiredUntil = Math.max(S.tiredUntil || 0, now + (c === st.from ? 6000 : 3000));
+    // искры, сердечки и дым — над клавиатурой этой помогашки
+    if (!st.pops || Math.random() > 0.35) return;
     const [kx, ky] = (man && man.anchors && man.anchors.keyboard) || [126, 186];
     const [cw, ch] = (man && man.canvas) || [320, 240];
-    const x = (kx / cw) * 100, y = (ky / ch) * 100;
-    if (c >= 50 && c < 100 && Math.random() < 0.6) pop(Math.random() < 0.6 ? '💨' : '🔥', x, y, 'smoke');
-    else if (c >= 20 && c < 100 && Math.random() < 0.35) pop(['💢', '!!', '💥'][Math.floor(Math.random() * 3)], x, y - 4);
+    const p = st.pops[Math.floor(Math.random() * st.pops.length)];
+    pop(p, (kx / cw) * 100, (ky / ch) * 100 - 4, /[!♪]/.test(p) ? '' : 'smoke');
   }
-  const moodNow = (now) => (now < (S.tiredUntil || 0) ? 'tired' : (S.combo >= 20 && now - S.lastKeyAt < 1000 ? 'angry' : 'happy'));
+  const TIRED = STAGES[STAGES.length - 1];
+  const REST = { id: '', faces: [['eyesOpen', 'mouthHappy']], move: '', ink: 'happy' };
+  const SLEEP = { id: 'sleep', faces: [['eyesClosed', 'mouthSleep']], move: 'sleep' };
+  // пока за клавиатурой никого, помогашка показывает, что умеет: понемногу каждой светлой эмоции
+  const DEMO = ['', 'joy', 'focus', '', 'delight', 'love', '', 'dance', 'proud'].map((id) => STAGES.find((s) => s.id === id) || REST);
+  function moodNow(now) {
+    if (now < (S.tiredUntil || 0)) return TIRED;
+    if (S.demo) return reduced ? REST : DEMO[Math.floor(now / 4500) % DEMO.length];
+    if (now - S.lastInput > 20000) return SLEEP;
+    return (now - (S.lastKeyAt || 0) < grace(S.combo || 0) && STAGES[stageAt(S.combo || 0)]) || REST;
+  }
+  // куда уходит голова: x, y в точках рисунка и наклон в градусах
+  const MOVES = {
+    nod: (t) => [0, Math.sin(t / 260) * 1.2, 0],
+    bounce: (t) => [0, -Math.abs(Math.sin(t / 190)) * 4, Math.sin(t / 380) * 1.2],
+    still: (t) => [0, 1.5 + Math.sin(t / 1300) * 0.5, 0],
+    buzz: (t) => [Math.sin(t / 34) * 0.8, -1 + Math.sin(t / 47) * 0.6, 0],
+    tall: (t) => [0, -2.5 + Math.sin(t / 900) * 0.8, Math.sin(t / 1100) * 1.5],
+    sway: (t) => [Math.sin(t / 620) * 3, Math.cos(t / 310) * 1, Math.sin(t / 620) * 2.5],
+    dance: (t) => [Math.sin(t / 270) * 5, -Math.abs(Math.cos(t / 270)) * 3, Math.sin(t / 270) * 4],
+    shake: () => [(Math.random() - 0.5) * 2.4, (Math.random() - 0.5) * 1.6, 0],
+    droop: (t) => [0, 3.5 + Math.sin(t / 900) * 1.2, Math.sin(t / 1500) * 1.5],
+    sleep: () => [0, 3, 0],
+  };
 
   // ---------- демо-тур: помогашка переезжает по экрану, потом камера наезжает на неё ----------
   const mon = document.querySelector('.monitor');
@@ -156,20 +211,24 @@
       const g = (n) => pet.querySelector(`[data-g="${n}"]`);
       g('mouse').style.transform = `translate(${((S.cx - 0.5) * area.w / W) * 100}%, ${((S.cy - 0.5) * area.h / H) * 100}%)`;
       S.bob *= 0.78;
-      const sleeping = !S.demo && now - S.lastInput > 20000;
-      const md = sleeping ? 'sleep' : moodNow(now);
-      let hx = 0, hy = S.bob * 2.5 + (sleeping ? 3 : 0);
-      if (md === 'angry') { hx += (Math.random() - 0.5) * 2.2; hy += (Math.random() - 0.5) * 1.5; }
-      if (md === 'tired') hy += 2 + Math.sin(now / 900) * 1.2;
-      g('head').style.transform = `translate(${(hx / W) * 100}%, ${(hy / H) * 100}%)`;
+      const md = moodNow(now);
+      if (md !== S.md) {
+        S.md = md; S.mdAt = now;
+        pet.classList.toggle('angry', md.id === 'fury'); pet.classList.toggle('tired', md.id === 'tired');
+        if (md.glow) glow.style.color = md.glow;
+        glow.classList.toggle('on', !!md.glow);
+      }
+      const go = MOVES[md.move], [mx, my, rot] = go && !reduced ? go(now) : [0, 0, 0], hx = mx, hy = my + S.bob * 2.5;
+      // новое движение подхватывается плавно, без рывка
+      S.hx = md.move === 'shake' || md.move === 'buzz' ? hx : (S.hx || 0) + (hx - (S.hx || 0)) * 0.35;
+      S.hy = (S.hy || 0) + (hy - (S.hy || 0)) * 0.45; S.rot = (S.rot || 0) + (rot - (S.rot || 0)) * 0.2;
+      g('head').style.transform = `translate(${(S.hx / W) * 100}%, ${(S.hy / H) * 100}%) rotate(${S.rot.toFixed(2)}deg)`;
       if (now > S.nextBlink) { S.blinkUntil = now + 120; S.nextBlink = now + 2500 + Math.random() * 3500; }
-      const closed = sleeping || now < S.blinkUntil;
-      const eyes = md === 'angry' && L.eyesAngry ? 'eyesAngry' : md === 'tired' && L.eyesTired ? 'eyesTired' : 'eyesOpen';
-      for (const k of ['eyesOpen', 'eyesAngry', 'eyesTired']) show(k, !closed && k === eyes);
-      show('eyesClosed', closed);
-      const mouth = { sleep: 'mouthSleep', angry: 'mouthAngry', tired: 'mouthTired', happy: 'mouthHappy' }[md];
-      for (const k of ['mouthHappy', 'mouthAngry', 'mouthTired', 'mouthSleep']) show(k, k === (L[mouth] ? mouth : 'mouthHappy'));
-      pet.classList.toggle('angry', md === 'angry'); pet.classList.toggle('tired', md === 'tired');
+      // лицо: пары меняются каждые 2,4 с; нет рисунка или он ещё грузится — обычное
+      const pair = md.faces[Math.floor((now - S.mdAt) / 2400) % md.faces.length].map(layer);
+      const eyes = now < S.blinkUntil ? 'eyesClosed' : L[pair[0]] ? pair[0] : 'eyesOpen', mouth = L[pair[1]] ? pair[1] : 'mouthHappy';
+      const extra = [...(md.acc || []), ...(now - S.mdAt < 2600 ? md.burst || [] : [])];
+      for (const k of faces.length ? faces : ['eyesOpen', 'eyesClosed', 'mouthHappy', 'mouthSleep']) show(k, k === eyes || k === mouth || extra.includes(k));
       const look = man.eyeLook || 3;
       if (L.eyesOpen) L.eyesOpen.style.transform = `translate(${((S.cx - 0.5) * 2 * look / W) * 100}%, ${((S.cy - 0.5) * 1.2 * look / H) * 100}%)`;
       const mh = man.mouseHand === 'left' ? 'left' : 'right';

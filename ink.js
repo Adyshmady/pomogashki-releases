@@ -60,7 +60,15 @@ window.makeInk = (page, sheet, clickWord) => {
   }
   // demo — помогашка «работает» сама; когда за клавиши берётся посетитель, листок начинается заново
   function own(demo) { if (textDemo && !demo) lines = [[]]; textDemo = demo; }
-  function key(code, mood, demo) {
+  // почерк настроения: насколько закорючка выше строки (dy) и крупнее (k)
+  const HANDS = {
+    bounce: (n) => ({ dy: n % 2 ? 0.16 : 0, k: 1.05 }),
+    wave: (n) => ({ dy: 0.14 + Math.sin(n * 0.8) * 0.2, k: 1 }),
+    neat: () => ({ dy: 0, k: 0.85 }),
+    wild: () => ({ dy: (Math.random() - 0.4) * 0.35, k: 1.15 + Math.random() * 0.35 }),
+    droop: (n) => ({ dy: -0.08 - (n % 5) * 0.045, k: 0.7 }),
+  };
+  function key(code, mood, demo, hand) {
     own(demo);
     if (code === 'Enter' || code === 'NumpadEnter') { newLine(); textDirty = true; return; }
     if (code === 'Backspace') {
@@ -73,9 +81,9 @@ window.makeInk = (page, sheet, clickWord) => {
       return;
     }
     let h = 0; for (const c of code) h = (h * 31 + c.charCodeAt(0)) >>> 0; // одна клавиша — всегда одна и та же закорючка
-    const t = performance.now(), n = count++;
+    const t = performance.now(), n = count++, way = HANDS[hand] ? HANDS[hand](n) : { dy: 0, k: 1 };
     if (hero.signs.length && n % 7 === 4) { put({ sign: hero.signs[(n - 4) / 7 % hero.signs.length], t }); return; }
-    put({ shape: hero.shapes[h % hero.shapes.length], tall: 0.85 + (h % 7) * 0.05, color: hero.ink[mood] || hero.ink.happy, t });
+    put({ shape: hero.shapes[h % hero.shapes.length], dy: way.dy, tall: (hand === 'neat' ? 1 : 0.85 + (h % 7) * 0.05) * way.k, color: hero.ink[mood] || hero.ink.happy, t });
   }
 
   // сменился герой — чистый листок и его чернила
@@ -143,7 +151,7 @@ window.makeInk = (page, sheet, clickWord) => {
       }
       const n = Math.max(2, Math.ceil(g.shape.length * part));
       c.strokeStyle = g.color; c.beginPath();
-      for (let k = 0; k < n; k++) c.lineTo(pad + (i + g.shape[k][0]) * adv, base(r) - g.shape[k][1] * tall * g.tall);
+      for (let k = 0; k < n; k++) c.lineTo(pad + (i + g.shape[k][0]) * adv, base(r) - (g.shape[k][1] * g.tall + g.dy) * tall);
       c.stroke();
     }));
     if (caret) {
