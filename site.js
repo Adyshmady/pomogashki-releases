@@ -293,29 +293,44 @@
   try { if (a && localStorage.getItem('sb-fymylwjwwxvjqliqufkl-auth-token')) { a.href = a.dataset.acc; a.textContent = a.dataset.accLabel; } } catch (_) {}
 })();
 
-// карусель серий: вкладки, стрелки, свайп, автопереключение до первого касания
+// герои поколения = вкладки серий: нажатие, стрелки на экране и на клавиатуре, свайп по карточке, автопереключение до первого выбора
 (() => {
-  const view = document.querySelector('.series-view'); if (!view) return;
-  const track = view.querySelector('.series-track'), cards = track.children, tabs = document.querySelectorAll('.stab');
-  let i = 0, auto = true;
+  const nav = document.querySelector('.gen-heroes'), view = document.querySelector('.series-view'); if (!nav || !view) return;
+  const track = view.querySelector('.series-track'), cards = [...track.children], tabs = [...nav.querySelectorAll('.gen-hero')];
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, auto = true, hover = false;
   const go = (n) => {
     i = (n + cards.length) % cards.length;
-    track.style.transform = `translateX(${-100 * i}%)`;
-    tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
-    [...cards].forEach((c, k) => c.inert = k !== i);
+    track.style.transform = `translateX(calc(${-i} * (100% + 16px)))`; // 16px — gap у .series-track
+    view.style.setProperty('--at', i); // уголок карточки показывает на выбранного героя
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+    cards.forEach((c, k) => { c.inert = k !== i; });
   };
   const user = (n) => { auto = false; go(n); };
-  tabs.forEach((t) => t.addEventListener('click', () => user(+t.dataset.i)));
-  document.querySelector('.series-nav .prev').addEventListener('click', () => user(i - 1));
-  document.querySelector('.series-nav .next').addEventListener('click', () => user(i + 1));
+  tabs.forEach((t, k) => t.addEventListener('click', () => user(k)));
+  document.querySelector('.gen-pick .prev').addEventListener('click', () => user(i - 1));
+  document.querySelector('.gen-pick .next').addEventListener('click', () => user(i + 1));
+  nav.addEventListener('keydown', (e) => {
+    const n = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1 }[e.key]; if (n === undefined) return;
+    e.preventDefault(); user(n); tabs[i].focus();
+  });
   let x0 = null;
   view.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
   view.addEventListener('pointerup', (e) => { if (x0 != null && Math.abs(e.clientX - x0) > 40) user(i + (e.clientX < x0 ? 1 : -1)); x0 = null; });
-  let hover = false;
-  view.addEventListener('mouseenter', () => { hover = true; });
-  view.addEventListener('mouseleave', () => { hover = false; });
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (auto && !hover && !document.hidden) go(i + 1); }, 7000);
+  for (const el of [nav.parentElement, view]) {
+    el.addEventListener('mouseenter', () => { hover = true; });
+    el.addEventListener('mouseleave', () => { hover = false; });
+  }
   go(0);
+  // «Выбери меня!» у тех, кого сейчас не показывают
+  const bubbles = tabs.map((t) => { const b = document.createElement('span'); b.className = 'pick-bubble'; b.textContent = nav.dataset.pick; b.setAttribute('aria-hidden', 'true'); t.append(b); return b; });
+  if (RM) return;
+  setInterval(() => { if (auto && !hover && !document.hidden) go(i + 1); }, 7000);
+  let turn = 0;
+  setInterval(() => {
+    const rest = bubbles.filter((_, k) => k !== i), b = rest[turn++ % rest.length];
+    b.classList.add('show'); setTimeout(() => b.classList.remove('show'), 1800);
+  }, 4200);
 })();
 
 // сцена серии: показывает помогашек по очереди, они печатают и моргают
@@ -386,38 +401,6 @@
     // по очереди выглядывают все
     setInterval(() => { if (visible && !hover && !card.inert && !document.hidden) show(i + 1); }, 3400);
   });
-})();
-
-// мини-герои на вкладках серий
-(() => {
-  const nav = document.querySelector('.series-nav'); if (!nav) return;
-  const ROOT = (window.SITE && window.SITE.root) || './', V = `?v=${(window.SITE && window.SITE.v) || ''}`;
-  nav.querySelectorAll('.stab[data-hero]').forEach(async (tab) => {
-    const id = tab.dataset.hero, base = `${ROOT}skins/${id}/`;
-    const m = await fetch(`${base}skin.json${V}`).then((r) => r.json());
-    const peek = document.createElement('span'); peek.className = 'peek'; peek.setAttribute('aria-hidden', 'true');
-    const head = document.createElement('span'); head.className = 'head';
-    const open = [], shut = [];
-    for (const k of ['body', 'mouthHappy', 'eyesOpen', 'eyesClosed']) {
-      const img = new Image(); img.alt = ''; img.src = `${base}${m.layers[k]}${V}`; head.append(img);
-      if (k === 'eyesClosed') { img.style.opacity = 0; shut.push(img); } if (k === 'eyesOpen') open.push(img);
-    }
-    peek.append(head);
-    const bubble = document.createElement('span'); bubble.className = 'pick-bubble'; bubble.textContent = nav.dataset.pick; bubble.setAttribute('aria-hidden', 'true');
-    tab.append(peek, Object.assign(document.createElement('span'), { className: 'peek-paw l' }), Object.assign(document.createElement('span'), { className: 'peek-paw r' }), bubble);
-    // моргает; выбранный щурится от радости
-    setInterval(() => {
-      const sel = tab.getAttribute('aria-selected') === 'true';
-      if (sel) { open[0].style.opacity = 0; shut[0].style.opacity = 1; return; }
-      open[0].style.opacity = 1; shut[0].style.opacity = 0;
-      if (Math.random() < 0.25) { open[0].style.opacity = 0; shut[0].style.opacity = 1; setTimeout(() => { open[0].style.opacity = 1; shut[0].style.opacity = 0; }, 140); }
-    }, 600);
-  });
-  // «Выбери меня!» у того, кого сейчас не показывают
-  setInterval(() => {
-    const t = nav.querySelector('.stab[aria-selected="false"] .pick-bubble'); if (!t) return;
-    t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1800);
-  }, 4200);
 })();
 
 // ---------- живые карточки: Мика печатает с разными лицами, клавиши отзываются ----------
