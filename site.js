@@ -480,12 +480,15 @@
     track.style.transform = `translateX(calc(${-100 * i}% - ${i * 40}px))`;
     need(i); need((i + 1) % cards.length); need((i + cards.length - 1) % cards.length);
     tabs.forEach((t, k) => t.setAttribute('aria-selected', k === i ? 'true' : 'false'));
-    tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+    tabs[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
   };
   tabs.forEach((t, k) => t.addEventListener('click', () => go(k)));
   // питомцы над вкладками играют друг с другом: кидают мячик, обнимаются, здороваются
   const row = sec.querySelector('.pt-tabs'), SAY = (row.dataset.say || '').split('|');
   const peeks = tabs.map((t) => t.querySelector('.pt-peek'));
+  // лента не помещается целиком — у края, за которым есть ещё питомцы, она плавно тает
+  const nav = row.parentElement, fades = () => { nav.classList.toggle('more-l', row.scrollLeft > 4); nav.classList.toggle('more-r', row.scrollLeft + row.clientWidth < row.scrollWidth - 4); };
+  row.addEventListener('scroll', fades, { passive: true }); addEventListener('resize', fades); if (document.fonts) document.fonts.ready.then(fades); fades();
   const at = (el, dy = 0) => { const r = el.getBoundingClientRect(), b = row.getBoundingClientRect(); return { x: r.left - b.left + row.scrollLeft + r.width / 2, y: r.top - b.top + dy }; };
   const say = (el, text, heart) => { const p = at(el, 4), s = document.createElement('span'); s.className = 'pt-say' + (heart ? ' h' : ''); s.textContent = text; s.style.left = p.x + 'px'; s.style.top = p.y + 'px'; row.append(s); setTimeout(() => s.remove(), 1800); };
   const pulse = (el, c, ms) => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); setTimeout(() => el.classList.remove(c), ms); };

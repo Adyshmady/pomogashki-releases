@@ -1172,15 +1172,20 @@ div.slot { cursor: default; }
 
 /* Питомцы готовы: как блок серий — вкладки с выглядывающими питомцами, слева текст и окрасы, справа большой живой питомец */
 .pets .sub { margin-bottom: 20px; max-width: 64ch; }
-.pt-nav { display: flex; align-items: flex-end; gap: 8px; margin: 40px 0 18px; }
-.pt-nav .sw { margin-bottom: 6px; flex: none; }
+/* лента шире карточки: на компьютере все десять стоят целиком, на узком экране лента идёт до края экрана и там тает */
+.pt-nav { position: relative; display: flex; align-items: flex-end; gap: 8px; margin: 28px calc(8px - clamp(16px, 5vw, 56px)) 18px; }
+.pt-nav::before, .pt-nav::after { content: ""; position: absolute; z-index: 4; top: 0; bottom: 0; width: 56px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.pt-nav::before { left: 49px; background: linear-gradient(90deg, var(--bg) 10%, transparent); }
+.pt-nav::after { right: 49px; background: linear-gradient(-90deg, var(--bg) 10%, transparent); }
+.pt-nav.more-l::before, .pt-nav.more-r::after { opacity: 1; }
+.pt-nav .sw { position: relative; z-index: 5; margin-bottom: 4px; flex: none; }
 /* питомцы стоят на своих вкладках целиком и играют друг с другом над карточкой */
-.pt-tabs { position: relative; display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; padding: 112px 6px 6px; scrollbar-width: none; flex: 1; min-width: 0; }
+.pt-tabs { position: relative; display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; padding: 124px 6px 6px; scrollbar-width: none; flex: 1; min-width: 0; }
 .pt-tabs::-webkit-scrollbar { display: none; }
 .pt-tab { position: relative; flex: none; font: 700 15px/1 "Onest"; border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 999px; padding: 10px 16px; cursor: pointer; min-width: 92px; }
 .pt-tab[aria-selected="true"] { background: var(--ink); color: #fff; }
 .pt-tab:hover { box-shadow: 0 3px 0 var(--pink); }
-.pt-peek { position: absolute; left: 50%; bottom: calc(100% - 12px); width: 84px; height: 84px; margin-left: -42px; pointer-events: none; transition: transform .3s; transform-origin: 50% 100%; }
+.pt-peek { position: absolute; left: 50%; bottom: calc(100% - 12px); width: 96px; height: 96px; margin-left: -48px; pointer-events: none; transition: transform .3s; transform-origin: 50% 100%; }
 .pt-peek .pe-svg { width: 100%; height: 100%; overflow: visible; }
 .pt-peek .pe-shadow { display: none; }
 /* каждая анимация внутри SVG стоит работы на каждом кадре, поэтому: на вкладках моргают по очереди (класс wink ставит site.js),
@@ -1203,14 +1208,19 @@ div.slot { cursor: default; }
 @keyframes pt-say { 0% { opacity: 0; transform: translate(-50%, -80%) scale(.6); } 15% { opacity: 1; transform: translate(-50%, -100%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -130%); } }
 .pt-view { overflow: hidden; padding: 0 2px 12px; margin: 0 -2px; }
 .pt-track { display: flex; gap: 40px; transition: transform .55s cubic-bezier(.6,.05,.25,1); }
-.pt-card { flex: 0 0 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(20px, 4vw, 44px); align-items: center; background: #fff; border: 2px solid var(--ink); border-radius: 28px; padding: clamp(20px, 3.4vw, 36px); box-shadow: 0 8px 0 var(--lav); }
-.pt-card h3 { font: 700 clamp(22px, 2.6vw, 30px)/1.15 "Unbounded"; margin: 0 0 10px; }
+.pt-card { flex: 0 0 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: minmax(43px, auto) minmax(0, 1fr); gap: 16px clamp(20px, 3.4vw, 40px); align-items: stretch; background: #fff; border: 2px solid var(--ink); border-radius: 28px; padding: clamp(18px, 2.4vw, 26px) clamp(20px, 3.4vw, 36px) clamp(20px, 2.8vw, 30px); box-shadow: 0 8px 0 var(--lav); }
+/* имя и описание в одну строку: описание стоит над картинкой; низ списка «Что умеет» всегда вровень с низом картинки */
+.pt-card h3 { font: 700 clamp(22px, 2.6vw, 30px)/1.15 "Unbounded"; margin: 0; align-self: center; }
+.pt-desc { margin: 0; align-self: center; font-size: 16px; line-height: 1.35; }
+.pt-text { display: flex; flex-direction: column; align-items: flex-start; }
+.pt-text .pt-emos { margin-top: 0; }
+.pt-card .pt-text h4 { margin-top: auto; padding-top: 14px; }
 .pt-card h4 { font: 700 14px/1.2 "Onest"; margin: 16px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
 .pt-text p { margin: 0 0 14px; max-width: 46ch; }
 .pt-badge { display: inline-block; font: 700 13px/1 "Onest"; padding: 7px 12px; border-radius: 999px; background: #ffe6c2; }
 .pt-badge.on { background: #d6f5e6; }
 .pt-note { color: var(--muted); font-size: 15px; margin-top: 12px !important; }
-.pt-coats { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.pt-coats { width: 100%; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .pt-coat { aspect-ratio: 1; padding: 0; border: 2px solid transparent; border-radius: 12px; background: #f6f2ff; cursor: pointer; overflow: hidden; transition: transform .2s, border-color .2s; }
 .pt-coat svg { display: block; width: 100%; height: 100%; }
 .pt-coat:hover { transform: translateY(-3px); }
@@ -1219,19 +1229,31 @@ div.slot { cursor: default; }
 .pt-emos { display: flex; flex-wrap: wrap; gap: 6px; }
 .pt-emo { font: 600 13px/1 "Onest"; border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 10px; cursor: pointer; }
 .pt-emo.on { background: var(--ink); color: #fff; }
-.pt-stage { position: relative; aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; cursor: pointer; background: radial-gradient(90% 70% at 50% 100%, #fff 0%, #e8defd 70%); -webkit-tap-highlight-color: transparent; }
-.pt-pet { position: absolute; left: 50%; bottom: 2%; height: 94%; aspect-ratio: 1; transform: translateX(-50%); }
+.pt-stage { position: relative; container-type: size; min-height: 300px; border-radius: 24px; overflow: hidden; cursor: pointer; background: radial-gradient(90% 70% at 50% 100%, #fff 0%, #e8defd 70%); -webkit-tap-highlight-color: transparent; }
+.pt-pet { position: absolute; left: 50%; bottom: 2%; height: min(94cqh, 96cqw); aspect-ratio: 1; transform: translateX(-50%); }
 .pt-pet .pe-svg { width: 100%; height: 100%; }
 .pt-stage:hover .pe-bob { animation: pe-hop .7s ease-out infinite; }
 .pt-card.pe-tap .pe-bob { animation: pe-squish .5s ease-out; }
 .pt-card[data-pet="oblachko"] .pe-bob { animation-name: pe-float; }
+@media (min-width: 1220px) {
+  .pt-nav { left: 50%; width: min(100vw - 48px, 1240px); margin-inline: 0; transform: translateX(-50%); }
+  .pt-tabs { overflow: visible; justify-content: space-between; gap: 6px; }
+  .pt-tab { padding-inline: 14px; }
+}
 @media (max-width: 760px) {
-  .pt-card { grid-template-columns: minmax(0, 1fr); }
-  .pt-stage { order: -1; }
+  .pt-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; align-content: start; gap: 12px; }
+  .pt-stage { order: 1; min-height: 0; aspect-ratio: 4 / 3; max-height: 380px; width: 100%; }
+  .pt-text { order: 2; }
   .pt-coats { gap: 4px; }
 }
+@media (max-width: 520px) {
+  .pt-nav { margin-inline: calc(-1 * clamp(16px, 5vw, 56px)); }
+  .pt-nav .sw { display: none; }
+  .pt-nav::before { left: 0; } .pt-nav::after { right: 0; }
+  .pt-tabs { padding-inline: clamp(16px, 5vw, 56px); }
+}
 @media (prefers-reduced-motion: reduce) { .pt-track { transition: none; } .pt-peek .pe-bob, .pt-peek .pe-blink { animation: none !important; } }
-.pt-how { margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink); opacity: .8; }
+.pt-text .pt-how { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink); opacity: .8; }
 
 /* ---------- поколение: лист альбома, герои выглядывают из-за вкладок, под ними карточка выбранной серии ---------- */
 .gen-sheet { position: relative; border: 2px solid var(--ink); border-radius: 28px; padding: clamp(24px, 3.4vw, 40px) clamp(14px, 4vw, 48px) clamp(20px, 3vw, 34px);
